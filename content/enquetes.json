@@ -1,0 +1,85 @@
+{
+  "_note": "Positions sur la cartographie (code et politique, de 0 à 1) reprises de la description de la partie 1.2 : à recaler sur votre graphique d'origine.",
+  "personnes": [
+    {
+      "id": "julien", "nom": "Julien Bidoret", "role": "Designer-développeur, enseignant (PrePostPrint)",
+      "statut": "Fonctionnaire", "porte": "Technico-politique", "contribution": "Code publié et pédagogie",
+      "ia": "Refus politique", "iaCamp": "contre", "code": 0.92, "politique": 0.93, "etiquette": "surplomb",
+      "verbatims": [
+        {"texte": "Faire de la glaise entre les mains, ça fait pas de toi un potier, mais c'est une connaissance du médium [...] de mon point de vue le code et en particulier le HTML/CSS [...] c'est véritablement de l'ordre de la glaise.", "partie": "2.1"},
+        {"texte": "J'agis depuis une posture de privilégié : j'ai 47 ans, un boulot fixe en tant que fonctionnaire territorial, donc un salaire fixe, et une clientèle nombreuse.", "partie": "3.2"}
+      ]
+    },
+    {
+      "id": "eriol", "nom": "Eriol Fox", "role": "Designer, recherche utilisateur, Open Source Design",
+      "statut": "Indépendant·e", "porte": "Embauche dans une ONG open source", "contribution": "Web, maquettes, recherche utilisateur, communauté",
+      "ia": "Refus (sécurité, énergie, eau)", "iaCamp": "contre", "code": 0.74, "politique": 0.86, "etiquette": "surplomb",
+      "verbatims": [
+        {"texte": "Any client that is concerned about data being trained by AI, or intellectual property being taken, they will prefer me to use Penpot or GIMP or Inkscape.", "partie": "3.2"},
+        {"texte": "I would need 512 gigabytes of RAM to run the local models.", "partie": "3.2"}
+      ]
+    },
+    {
+      "id": "jan-c", "nom": "Jan C. Borchardt", "role": "Design lead chez Nextcloud, cofondateur d'Open Source Design",
+      "statut": "Salarié (60 %)", "porte": "Traduction bénévole (2009)", "contribution": "Direction design, gouvernance, job board, ToS;DR",
+      "ia": "Ambivalent : prototypage, crainte des « îles »", "iaCamp": "ambivalent", "code": 0.66, "politique": 0.8, "etiquette": "surplomb",
+      "verbatims": [
+        {"texte": "When I started in open source, I worked as a translator, basically. That was my first steps because that's much less daunting than participating as a designer.", "partie": "1.1"},
+        {"texte": "My worry is sort of that it will split stuff into islands, that everyone on their own will work with an assistant.", "partie": "3.2"}
+      ]
+    },
+    {
+      "id": "louis", "nom": "Louis", "role": "Développeur front et web designer",
+      "statut": "Indépendant", "porte": "Éthique des données (Framasoft)", "contribution": "Aucune déclarée",
+      "ia": "Modèles locaux écartés faute de carte graphique", "iaCamp": "ambivalent", "code": 0.84, "politique": 0.36, "etiquette": "pratique installée",
+      "verbatims": [
+        {"texte": "Le déclencheur, c'est l'envie d'avoir un peu plus de contrôle sur les données et puis aussi pour mes clients d'éviter d'être dépendant de certaines entreprises.", "partie": "1.1"}
+      ]
+    },
+    {
+      "id": "jan-d", "nom": "Jan D", "role": "Designer et chercheur, réseau Open Source Design",
+      "statut": "Salarié", "porte": "Affinité avec la programmation et la recherche", "contribution": "Recherche d'utilisabilité, réseau Open Source Design",
+      "ia": "Non précisé", "iaCamp": "nc", "code": 0.78, "politique": 0.26, "etiquette": "pratique installée",
+      "verbatims": [
+        {"texte": "Only few open source software is developed with and for people who work as designers or artists. This leads to software often being more like a toolbox than a particular tool that supports your workflow.", "partie": "1.2"},
+        {"texte": "The main barrier is infrastructural, i.e. clients and fellow designers assume you use certain tools (which are usually not open source). It needs effort to go against this.", "partie": "2.1"}
+      ]
+    },
+    {
+      "id": "anne-sophie", "nom": "Anne-Sophie", "role": "Ex-développeuse devenue designeuse",
+      "statut": "Salariée", "porte": "Confort de Linux, puis rejet de l'enfermement", "contribution": "Correctifs de code (CSS, contenu)",
+      "ia": "Usage très faible, consigné dans un journal", "iaCamp": "ambivalent", "code": 0.62, "politique": 0.52, "etiquette": "arbitrage",
+      "verbatims": [
+        {"texte": "Comme j'ai les compétences, des fois ça va plus vite de récupérer le truc, le lancer, modifier mon CSS ou le contenu. Et franchement si je savais pas faire ça, il y a plein de trucs, ça verrait jamais le jour.", "partie": "1.2"},
+        {"texte": "Entre nous deux, c'est ne pas partager qui gagne.", "partie": "3.2"}
+      ]
+    },
+    {
+      "id": "adelaide", "nom": "Adélaïde", "role": "Graphiste, impression artisanale",
+      "statut": "Indépendante", "porte": "Bidouillage et pairs", "contribution": "Documentation d'impression",
+      "ia": "Non précisé", "iaCamp": "nc", "code": 0.32, "politique": 0.66, "etiquette": "exploration",
+      "verbatims": [
+        {"texte": "Je ne partage pas [mes outils] parce que j'ai pas un niveau technique qui permet d'avoir du code suffisamment propre et j'ai pas le temps disponible à la documentation, qui est hyper long.", "partie": "1.2"},
+        {"texte": "Les logiciels propriétaires, ils sont enfin, ils nous maintiennent captifs [...] c'est extrêmement politique et en même temps dans la pratique, la réalité fait que ça se fait vraiment plus doucement.", "partie": "2.1"}
+      ]
+    },
+    {
+      "id": "julia", "nom": "Julia", "role": "Graphiste en coopérative",
+      "statut": "Salariée, puis sans emploi", "porte": "Imposée par l'employeur", "contribution": "Aucune déclarée",
+      "ia": "Boycott radical", "iaCamp": "contre", "code": 0.22, "politique": 0.78, "etiquette": "frustration",
+      "verbatims": [
+        {"texte": "Il y a un effort à faire du côté de la vulgarisation de GitHub, GitLab et de la documentation qui soit pas faite juste pour des devs [...] parce que sinon c'est un enfer quoi.", "partie": "1.2"},
+        {"texte": "Si déjà je suis contre le propriétaire, je peux pas être pro IA, même si c'est une IA libre.", "partie": "3.2"}
+      ]
+    },
+    {
+      "id": "freecad", "nom": "Ingénieur anonyme", "role": "Ingénieur CAO, Design Working Group de FreeCAD",
+      "statut": "Bénévole sur FreeCAD", "porte": "Besoin d'améliorer l'outil", "contribution": "Signalements UI/UX, cadrage fonctionnel",
+      "ia": "Favorable", "iaCamp": "pour", "code": 0.12, "politique": 0.14, "etiquette": "« comme un tournevis »",
+      "verbatims": [
+        {"texte": "Alors moi je ne suis pas du tout développeur. [...] Finalement je fais partie du groupe de travail sur le design, donc UI/UX.", "partie": "1.1"},
+        {"texte": "Il y a même des choses qui sont arrivées dans FreeCAD qui n'auraient pas été possibles sans l'intelligence artificielle, parce que des gens qui ont pu avoir des idées ont pu les mettre en œuvre.", "partie": "3.2"}
+      ]
+    }
+  ]
+}

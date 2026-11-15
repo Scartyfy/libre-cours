@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Installation — Libre Cours</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="installer.css">
+</head>
+<body class="ecran">
+  <!-- Affichage VHS sur l'écran bleu -->
+  <div class="osd" id="osd-hg">▶ PLAY</div>
+  <div class="osd" id="osd-hd">SP <span id="chrono">0:00:00</span></div>
+  <div class="osd" id="osd-bg">SUIVANT : ENTRÉE &nbsp; RETOUR : ÉCHAP</div>
+  <div class="osd" id="osd-bd">CH <span id="osd-ch">01</span>/06</div>
+  <div class="osd-fenetre" data-nodrag>
+    <button class="osd-btn" data-fenetre="reduire" title="Réduire">—</button>
+    <button class="osd-btn" id="btn-fermer-fenetre" title="Fermer">✕</button>
+  </div>
+
+  <main class="assistant" id="assistant">
+    <header class="entete">
+      <span class="etiquette">Installation</span>
+      <span class="etiquette" id="entete-version">Libre Cours</span>
+    </header>
+    <nav class="etapes" id="etapes" aria-label="Étapes"></nav>
+
+    <section class="corps-etape" id="corps"></section>
+
+    <footer class="pied">
+      <span class="pied-info" id="pied-info"></span>
+      <button class="w95" id="btn-precedent">&lt; Précédent</button>
+      <button class="w95 principal" id="btn-suivant">Suivant &gt;</button>
+      <button class="w95" id="btn-annuler">Annuler</button>
+    </footer>
+  </main>
+
+  <!-- Lecteur plein écran (fenêtres empilées) -->
+  <div class="lecteur" id="lecteur" hidden>
+    <div class="lecteur-ombre retro"></div>
+    <div class="lecteur-fenetre retro">
+      <div class="retro-barre">
+        <button class="retro-btn" id="lecteur-fermer" title="Fermer">✕</button>
+        <span class="retro-btn" aria-hidden="true">□</span>
+        <span class="retro-btn" aria-hidden="true">—</span>
+        <span class="titre" id="lecteur-titre">libre-cours/lecture</span>
+      </div>
+      <article class="lecteur-texte scroll texte" id="lecteur-texte"></article>
+    </div>
+  </div>
+
+  <!-- Confirmation d'annulation -->
+  <div class="voile" id="voile-annuler" hidden>
+    <div class="dialogue retro">
+      <div class="retro-barre"><span class="titre">Installation de Libre Cours</span></div>
+      <div class="corps">
+        <div class="icone-alerte">?</div>
+        <div>Voulez-vous vraiment quitter l'installation ?<br><span class="discret">Le commun ne sera pas installé sur cet ordinateur.</span></div>
+      </div>
+      <div class="actions">
+        <button class="w95" id="annuler-oui">Oui</button>
+        <button class="w95 principal" id="annuler-non">Non</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/marked.umd.js"></script>
+  <script src="common.js"></script>
+  <script src="installer.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "name": "libre-cours",
+  "productName": "Libre Cours",
+  "version": "1.0.0",
+  "description": "Enquête SHS sur le design et les logiciels libres, livrée sous forme d'installateur.",
+  "main": "src/main.js",
+  "author": "Théa Henny, Alec Mignot, Alann Samson, Arthur Chauvin, Joschka Mayer",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "start:reinstaller": "electron . --reinstaller"
+  },
+  "devDependencies": {
+    "electron": "^45.3.2",
+    "electron-builder": "^26.18.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/vt323": "^5.3.0",
+    "marked": "^18.2.0"
+  },
+  "build": {
+    "appId": "fr.shs.librecours",
+    "productName": "Libre Cours",
+    "copyright": "© 2026 Groupe SHS — logiciel libre (GPL-3.0)",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "content/**/*",
+      "LICENSE",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "Libre-Cours-Setup.exe"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "identity": "-"
+    },
+    "dmg": {
+      "title": "Libre Cours",
+      "artifactName": "Libre-Cours.dmg",
+      "background": "build/background.png",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 150,
+          "y": 200,
+          "type": "file"
+        },
+        {
+          "x": 390,
+          "y": 200,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "icon": "build/icon.png",
+      "synopsis": "Enquête SHS livrée sous forme d'installateur"
+    },
+    "appImage": {
+      "artifactName": "Libre-Cours.AppImage"
+    },
+    "publish": null
+  }
+}

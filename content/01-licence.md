@@ -1,0 +1,42 @@
+## CONTRAT DE LICENCE DE L'ENQUÊTE
+
+Version 1.0 — automne 2026. Veuillez lire attentivement les conditions suivantes. Comme toute licence libre, ce contrat ne vous retire rien : il décrit comment le savoir qui suit a été produit, par qui, et dans quelles limites.
+
+### Article 1 — Parties au contrat
+
+- **Auteur·ices :** Théa Henny, Alec Mignot, Alann Samson, Arthur Chauvin, Joschka Mayer.
+- **Responsable :** Anthony Ferretti.
+- **Cadre :** cours de SHS — Axe 2, « Design avec les logiciels libres et les communs numériques ».
+- **Durée :** du 3 septembre 2026 au 4 janvier 2027.
+
+### Article 2 — Méthode
+
+L'enquête repose sur **neuf entretiens semi-directifs**, menés en septembre et octobre 2026, d'une durée de 30 minutes à 1 h 20. L'échantillon est volontairement contrasté : parcours, pays de résidence, niveau de contribution au libre.
+
+L'analyse a été structurée par une **grille de codage commune** de douze dimensions, réparties en trois blocs :
+
+1. parcours et position des enquêté·es ;
+2. chaîne de travail ;
+3. contribution et conditions de contribution.
+
+### Article 3 — Personnes enquêtées
+
+Les personnes suivantes ont accepté de partager leur pratique. Leurs propos sont cités avec leur accord ; une personne a souhaité rester anonyme.
+
+:::enquetes
+:::
+
+### Article 4 — Limites de garantie
+
+L'enquête est fournie « en l'état », sans garantie d'exhaustivité. En particulier :
+
+- **Biais du survivant :** nous n'avons rencontré que des personnes encore engagées dans le libre ou à son contact.
+- **Pratiques déclarées :** nous n'avons pas observé en direct leur méthode de travail ; tout repose sur du déclaratif.
+- **Temps de fabrication :** le temps effectif de fabrication des outils par les communautés n'est pas documenté.
+- **Régime juridique :** les licences et droits sur les fichiers remis aux clients sont peu documentés.
+
+### Article 5 — Vos libertés
+
+Ce dossier et le code de ce programme sont distribués sous licence libre. Vous êtes libre de **l'utiliser**, de **l'étudier**, de **le modifier** et de **le redistribuer**, à condition de partager vos modifications dans les mêmes conditions.
+
+En cochant « J'accepte », vous reconnaissez avoir lu les conditions dans lesquelles ce savoir a été produit.

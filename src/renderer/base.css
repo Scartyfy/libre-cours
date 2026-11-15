@@ -1,0 +1,155 @@
+/* Libre Cours — base commune : polices, couleurs, éléments rétro */
+@font-face { font-family: 'VT323'; src: url(fonts/vt323-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'VT323'; src: url(fonts/vt323-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Plex Mono'; font-weight: 400; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Mono'; font-weight: 400; src: url(fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: 'Plex Mono'; font-weight: 500; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Sans'; font-weight: 400; src: url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Sans'; font-weight: 400; font-style: italic; src: url(fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Sans'; font-weight: 600; src: url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Sans'; font-weight: 400; src: url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF; }
+
+:root {
+  --bleu: #1d17ff;          /* bleu VHS / fond du mood board */
+  --bleu-fonce: #120ea8;
+  --bleu-clair: #e9e8ff;
+  --papier: #fbfbf8;
+  --gris: #f0efeb;
+  --gris-2: #e3e2dd;
+  --trait: #d6d5cf;
+  --encre: #101014;
+  --encre-2: #55555e;
+  --encre-3: #8b8b93;
+  --chrome: #cbc8ef;        /* barres de titre lavande (immaterial/collection) */
+  --chrome-fonce: #7f7abf;
+  --rose: #e2457c;
+  --rose-clair: #fde7ef;
+  --orange: #f2661c;
+  --vert: #22b45e;
+  --w95: #c3c3c3;           /* boutons Windows 95 */
+  --mono: 'Plex Mono', ui-monospace, Menlo, monospace;
+  --sans: 'Plex Sans', system-ui, sans-serif;
+  --osd: 'VT323', 'Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--sans);
+  color: var(--encre);
+  background: var(--bleu);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+button, input, a, label, select, textarea, .scroll, [data-nodrag] { -webkit-app-region: no-drag; }
+::selection { background: var(--bleu); color: #fff; }
+
+/* Écran VHS : lignes de balayage + vignette */
+.ecran::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,40,.45) 100%);
+}
+.osd {
+  position: fixed; z-index: 1; color: #fff; font-family: var(--osd);
+  font-size: 22px; line-height: 1; letter-spacing: .04em;
+  text-shadow: 2px 0 0 rgba(255,40,120,.55), -2px 0 0 rgba(0,240,255,.45);
+  pointer-events: none; white-space: nowrap;
+}
+
+/* ---------- Fenêtre rétro (barre lavande, boutons ✕ □ —) ---------- */
+.retro {
+  background: var(--papier);
+  border: 2px solid var(--chrome-fonce);
+  box-shadow: 6px 6px 0 rgba(10, 8, 90, .35);
+}
+.retro-barre {
+  display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px;
+  background: var(--chrome); border-bottom: 2px solid var(--chrome-fonce);
+  font-family: var(--osd); font-size: 21px; color: #2a2670;
+}
+.retro-barre .titre { margin-left: auto; letter-spacing: .02em; }
+.retro-btn {
+  width: 20px; height: 20px; display: grid; place-items: center;
+  border: 2px solid var(--chrome-fonce); background: var(--papier);
+  font-family: var(--osd); font-size: 18px; line-height: 1; color: #2a2670; padding: 0; cursor: pointer;
+}
+.retro-btn:hover { background: #fff; }
+
+/* ---------- Boutons Windows 95 ---------- */
+.w95 {
+  font-family: var(--mono); font-size: 13px; color: #000;
+  background: var(--w95); min-width: 104px; height: 32px; padding: 0 14px; cursor: pointer; white-space: nowrap; flex: none;
+  border: 0; outline: 0; border-radius: 0;
+  box-shadow: inset -2px -2px 0 #404040, inset 2px 2px 0 #fff, inset -3px -3px 0 #808080, inset 3px 3px 0 #dfdfdf;
+}
+.w95:active:not(:disabled) { box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #fff, inset 3px 3px 0 #808080; padding-top: 2px; }
+.w95:focus-visible { outline: 1px dotted #000; outline-offset: -7px; }
+.w95.principal { box-shadow: 0 0 0 1px #000, inset -2px -2px 0 #404040, inset 2px 2px 0 #fff, inset -3px -3px 0 #808080, inset 3px 3px 0 #dfdfdf; }
+.w95:disabled { color: #8a8a8a; text-shadow: 1px 1px 0 #fff; cursor: default; }
+.creux {
+  background: #fff;
+  box-shadow: inset 2px 2px 0 #808080, inset -2px -2px 0 #fff, inset 3px 3px 0 #404040, inset -3px -3px 0 #dfdfdf;
+}
+
+/* ---------- Pastilles (tags du mood board) ---------- */
+.tag {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px;
+  font-family: var(--mono); font-size: 12px; background: var(--bleu-clair); color: var(--bleu);
+}
+.tag.rose { background: var(--rose-clair); color: var(--rose); }
+.tag.gris { background: var(--gris); color: var(--encre-2); }
+.etiquette { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-2); }
+
+/* ---------- Barre de défilement rétro ---------- */
+.scroll { overflow: auto; user-select: text; }
+.scroll::-webkit-scrollbar { width: 16px; height: 16px; }
+.scroll::-webkit-scrollbar-track { background: repeating-conic-gradient(#e6e6e6 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
+.scroll::-webkit-scrollbar-thumb { background: var(--w95); box-shadow: inset -1px -1px 0 #404040, inset 1px 1px 0 #fff, inset -2px -2px 0 #808080; }
+.scroll::-webkit-scrollbar-button:single-button { background: var(--w95); height: 16px; box-shadow: inset -1px -1px 0 #404040, inset 1px 1px 0 #fff; }
+
+/* ---------- Typo de lecture (texte du dossier) ---------- */
+.texte { font-size: 14.5px; line-height: 1.62; color: var(--encre); }
+.texte h1 { font-family: var(--sans); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 14px; }
+.texte h2 { font-family: var(--osd); font-weight: 400; font-size: 32px; line-height: 1; color: var(--bleu); margin: 4px 0 14px; }
+.texte h3 { font-weight: 600; font-size: 17px; margin: 26px 0 8px; }
+.texte h4 { font-weight: 600; font-size: 14.5px; margin: 22px 0 6px; padding-left: 10px; border-left: 3px solid var(--bleu); }
+.texte h5 { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); margin: 20px 0 8px; }
+.texte p { margin: 0 0 12px; }
+.texte ul, .texte ol { margin: 0 0 12px; padding-left: 20px; }
+.texte li { margin: 0 0 6px; }
+.texte a { color: var(--bleu); }
+.texte strong { font-weight: 600; }
+.texte blockquote {
+  margin: 10px 0 14px; padding: 12px 14px; background: var(--bleu-clair); border-radius: 10px;
+  font-size: 14px; color: #1b1880;
+}
+.texte blockquote p:last-child { margin: 0; }
+.texte blockquote strong { font-family: var(--mono); font-weight: 500; font-size: 12px; color: var(--bleu); }
+.texte table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 8px 0 16px; }
+.texte th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--encre-2); border-bottom: 2px solid var(--encre); padding: 6px 8px; }
+.texte td { border-bottom: 1px solid var(--trait); padding: 8px; vertical-align: top; }
+.texte td.num { font-family: var(--osd); font-size: 20px; color: var(--bleu); }
+.discret { color: var(--encre-3); font-size: 12px; }
+.a-venir {
+  position: relative; margin: 18px 0; padding: 16px 16px 6px; border: 2px dashed var(--orange);
+  background: repeating-linear-gradient(-45deg, #fff6f0 0 10px, #fff 10px 20px); border-radius: 8px; font-size: 13.5px;
+}
+.a-venir-tag {
+  position: absolute; top: -11px; left: 12px; background: var(--orange); color: #fff;
+  font-family: var(--osd); font-size: 17px; line-height: 1; padding: 3px 7px 2px;
+}
+
+/* Fenêtre de dialogue (confirmation) */
+.voile { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(10, 8, 80, .35); }
+.voile[hidden] { display: none; }
+.dialogue { width: 420px; }
+.dialogue .corps { padding: 20px 20px 16px; display: flex; gap: 16px; font-size: 14px; line-height: 1.5; }
+.dialogue .actions { display: flex; justify-content: flex-end; gap: 8px; padding: 0 16px 16px; }
+.icone-alerte { flex: none; width: 38px; height: 38px; background: var(--bleu); color: #fff; display: grid; place-items: center; font-family: var(--osd); font-size: 30px; }
+
+@keyframes clignote { 50% { opacity: 0; } }
+.clignote { animation: clignote 1s steps(1) infinite; }

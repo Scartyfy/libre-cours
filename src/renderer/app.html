@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>Libre Cours</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="ecran">
+  <header class="barre-app">
+    <div class="logo"><span class="logo-carre">LC</span><span id="logo-nom">LIBRE COURS</span></div>
+    <nav class="onglets" id="onglets">
+      <button data-vue="carte" class="actif">Cartographie</button>
+      <button data-vue="personnes">Enquêté·es</button>
+      <button data-vue="dossier">Dossier</button>
+      <button data-vue="sources">Sources &amp; crédits</button>
+    </nav>
+    <div class="fenetre-btns">
+      <button class="osd-btn" data-fenetre="reduire" title="Réduire">—</button>
+      <button class="osd-btn" data-fenetre="agrandir" title="Agrandir">□</button>
+      <button class="osd-btn" data-fenetre="fermer" title="Fermer">✕</button>
+    </div>
+  </header>
+
+  <main class="feuille" id="feuille">
+    <!-- Cartographie -->
+    <section class="vue" id="vue-carte">
+      <div class="carte-zone">
+        <div class="carte-entete">
+          <div>
+            <h1 class="titre-vue">Capital-code × politisation</h1>
+            <p class="sous-titre">Neuf designers, placé·es selon leur maîtrise du code et leur rapport politique au libre. Cliquez sur un nom.</p>
+          </div>
+          <div class="bascule" id="bascule-couleur">
+            <span class="etiquette">Couleur</span>
+            <button data-couleur="ia" class="actif">IA</button>
+            <button data-couleur="statut">Statut</button>
+          </div>
+        </div>
+        <div class="carte-cadre"><svg id="carte" viewBox="0 0 760 520" preserveAspectRatio="xMidYMid meet"></svg></div>
+        <div class="carte-pied">
+          <div class="legende" id="legende"></div>
+          <span class="discret" id="note-carte"></span>
+        </div>
+      </div>
+      <aside class="fiche retro" id="fiche"></aside>
+    </section>
+
+    <!-- Enquêté·es -->
+    <section class="vue" id="vue-personnes" hidden>
+      <div class="personnes-zone scroll">
+        <h1 class="titre-vue">Les neuf entretiens</h1>
+        <p class="sous-titre">Grille de codage résumée : porte d'entrée, statut, forme de contribution et position sur l'IA.</p>
+        <div class="grille-personnes" id="grille-personnes"></div>
+      </div>
+    </section>
+
+    <!-- Dossier -->
+    <section class="vue" id="vue-dossier" hidden>
+      <nav class="sommaire scroll" id="sommaire"></nav>
+      <article class="lecture scroll texte" id="lecture"></article>
+    </section>
+
+    <!-- Sources -->
+    <section class="vue" id="vue-sources" hidden>
+      <div class="sources-zone scroll">
+        <div class="sources-grille">
+          <article class="texte" id="annexes"></article>
+          <aside class="credits">
+            <div class="retro">
+              <div class="retro-barre"><span class="retro-btn">✕</span><span class="retro-btn">□</span><span class="retro-btn">—</span><span class="titre">a-propos.txt</span></div>
+              <div class="credits-corps" id="credits"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="vendor/marked.umd.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
