@@ -7,21 +7,14 @@
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="installer.css">
 </head>
-<body class="ecran">
-  <!-- Affichage VHS sur l'écran bleu -->
-  <div class="osd" id="osd-hg">▶ PLAY</div>
-  <div class="osd" id="osd-hd">SP <span id="chrono">0:00:00</span></div>
-  <div class="osd" id="osd-bg">SUIVANT : ENTRÉE &nbsp; RETOUR : ÉCHAP</div>
-  <div class="osd" id="osd-bd">CH <span id="osd-ch">01</span>/06</div>
-  <div class="osd-fenetre" data-nodrag>
-    <button class="osd-btn" data-fenetre="reduire" title="Réduire">—</button>
-    <button class="osd-btn" id="btn-fermer-fenetre" title="Fermer">✕</button>
-  </div>
-
-  <main class="assistant" id="assistant">
-    <header class="entete">
-      <span class="etiquette">Installation</span>
-      <span class="etiquette" id="entete-version">Libre Cours</span>
+<body>
+  <main class="assistant bloc" id="assistant">
+    <header class="bloc-entete">
+      <span class="etiquette" id="entete-version">Installation</span>
+      <div class="fenetre-btns">
+        <button class="w95 carre" data-fenetre="reduire" title="Réduire">_</button>
+        <button class="w95 carre" id="btn-fermer-fenetre" title="Fermer">×</button>
+      </div>
     </header>
     <nav class="etapes" id="etapes" aria-label="Étapes"></nav>
 
@@ -37,8 +30,7 @@
 
   <!-- Lecteur plein écran (fenêtres empilées) -->
   <div class="lecteur" id="lecteur" hidden>
-    <div class="lecteur-ombre retro"></div>
-    <div class="lecteur-fenetre retro">
+        <div class="lecteur-fenetre retro">
       <div class="retro-barre">
         <button class="retro-btn" id="lecteur-fermer" title="Fermer">✕</button>
         <span class="retro-btn" aria-hidden="true">□</span>

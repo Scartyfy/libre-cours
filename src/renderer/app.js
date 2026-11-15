@@ -57,12 +57,12 @@
     for (const p of personnes) {
       const x = X(p.code), y = Y(p.politique), c = couleur(p);
       const texte = `${p.nom}`, etq = p.etiquette ? ` · ${p.etiquette}` : '';
-      const larg = (texte.length + etq.length) * 7.25 + 34;
+      const larg = (texte.length + etq.length) * 7.2 + 34;
       const aGauche = x + larg > W - 4;
       const rx = aGauche ? x - larg - 6 : x + 6;
       s += `<g class="point ${choisi === p.id ? 'choisi' : ''}" data-id="${p.id}">
-        <rect class="fond" x="${rx}" y="${y - 13}" width="${larg}" height="26" rx="7" fill="${c.f}"/>
-        <circle class="pastille" cx="${x}" cy="${y}" r="6.5" fill="${c.c}"/>
+        <rect class="fond" x="${rx}" y="${y - 13}" width="${larg}" height="26" fill="${c.f}"/>
+        <rect class="pastille" x="${x - 6}" y="${y - 6}" width="12" height="12" fill="${c.c}"/>
         <text x="${rx + (aGauche ? 12 : 16)}" y="${y + 4}" fill="${c.c}">${echapper(texte)}<tspan class="etq" fill="#55555e">${echapper(etq)}</tspan></text>
       </g>`;
     }
@@ -84,7 +84,7 @@
     if (!p) return;
     const c = couleur(p);
     $('#fiche').innerHTML = `
-      <div class="retro-barre"><button class="retro-btn" id="fiche-fermer" title="Fermer">✕</button><span class="retro-btn">□</span><span class="retro-btn">—</span><span class="titre">fiches/${p.id}.txt</span></div>
+      <div class="retro-barre"><button class="retro-btn" id="fiche-fermer" title="Fermer">×</button><span class="retro-btn">□</span><span class="retro-btn">_</span><span class="titre">fiches/${p.id}.txt</span></div>
       <div class="fiche-corps scroll">
         <h2 class="fiche-nom">${echapper(p.nom)}</h2>
         <p class="fiche-role">${echapper(p.role)}</p>
@@ -95,14 +95,14 @@
           <div class="trait"><span class="etiquette">IA</span><span><span class="tag" style="background:${IA[p.iaCamp].f};color:${IA[p.iaCamp].c}">${echapper(p.ia)}</span></span></div>
         </div>
         <h3>Verbatims</h3>
-        ${p.verbatims.map(v => `<div class="citation">« ${echapper(v.texte)} »<br><button class="lien-partie" data-partie="${v.partie}">Lire dans la partie ${v.partie} →</button></div>`).join('')}
+        ${p.verbatims.map(v => `<div class="citation">« ${echapper(v.texte)} »<br><button class="w95 petit lien-partie" data-partie="${v.partie}">Lire la partie ${v.partie}</button></div>`).join('')}
       </div>`;
     $('#fiche-fermer').onclick = () => { choisi = null; ficheVide(); dessinerCarte(); };
     $('#fiche').querySelectorAll('.lien-partie').forEach(b => b.onclick = () => allerPartie(b.dataset.partie));
   }
   function ficheVide() {
-    $('#fiche').innerHTML = `<div class="retro-barre"><span class="retro-btn">✕</span><span class="retro-btn">□</span><span class="retro-btn">—</span><span class="titre">fiches/</span></div>
-      <div class="fiche-vide">SÉLECTIONNEZ<br>UN·E ENQUÊTÉ·E<br><span class="clignote">▮</span></div>`;
+    $('#fiche').innerHTML = `<div class="retro-barre"><span class="retro-btn">×</span><span class="retro-btn">□</span><span class="retro-btn">_</span><span class="titre">fiches/</span></div>
+      <div class="fiche-vide">SÉLECTIONNEZ<br>UN·E ENQUÊTÉ·E<br></div>`;
   }
 
   document.querySelectorAll('#bascule-couleur button').forEach(b => b.onclick = () => {
@@ -128,7 +128,7 @@
   // ---------- Dossier complet ----------
   const installes = installation?.composants ? projet.composants.filter(c => installation.composants.includes(c.id)) : projet.composants;
   const ordre = [projet.etapes.bienvenue, projet.etapes.licence, ...installes.map(c => c.fichier)];
-  $('#lecture').innerHTML = [...new Set(ordre)].map(f => rendre(fichiers[f] || '', ctx)).join('<div class="separateur">■ ■ ■</div>');
+  $('#lecture').innerHTML = [...new Set(ordre)].map(f => rendre(fichiers[f] || '', ctx)).join('<hr class="separateur">');
   const titres = [...$('#lecture').querySelectorAll('h1, h2, h3')];
   titres.forEach((h, k) => { h.id = 't' + k; });
   $('#sommaire').innerHTML = '<span class="etiquette">Sommaire</span>' + titres.map(h => {

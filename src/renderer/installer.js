@@ -28,21 +28,12 @@
   };
 
   document.title = `Installation — ${projet.nom}`;
-  $('#entete-version').textContent = `${projet.nom} ${projet.version}`;
-
-  // ---------- OSD : chronomètre façon magnétoscope ----------
-  const t0 = Date.now();
-  setInterval(() => {
-    const s = Math.floor((Date.now() - t0) / 1000);
-    $('#chrono').textContent = `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-  }, 1000);
+  $('#entete-version').textContent = `Installation — ${projet.nom} ${projet.version}`;
 
   // ---------- Barre d'étapes ----------
   function dessinerEtapes() {
     $('#etapes').innerHTML = ETAPES.map((e, k) =>
-      `<span class="etape ${k === etat.i ? 'active' : ''} ${k < etat.i ? 'faite' : ''}"><span class="point"></span>${e.nom}</span>`).join('');
-    $('#osd-ch').textContent = String(etat.i + 1).padStart(2, '0');
-    $('#osd-hg').textContent = etat.i === 4 && !etat.installee ? '● REC' : '▶ PLAY';
+      `<span class="etape ${k === etat.i ? 'active' : ''} ${k < etat.i ? 'faite' : ''}"><span class="num">${String(k + 1).padStart(2, '0')}</span>${e.nom}</span>`).join('');
   }
 
   // ---------- Visuels tramés ----------
@@ -50,7 +41,7 @@
   function visuel(type, legende) {
     return `<div class="visuel">
       <div class="retro">
-        <div class="retro-barre"><span class="retro-btn">✕</span><span class="retro-btn">□</span><span class="retro-btn">—</span><span class="titre">${type}.png</span></div>
+        <div class="retro-barre"><span class="retro-btn">×</span><span class="retro-btn">□</span><span class="retro-btn">_</span><span class="titre">${type}.png</span></div>
         <canvas data-visuel="${type}" width="460" height="560"></canvas>
       </div>
       <div class="legende">${legende}</div>
@@ -90,9 +81,9 @@
       corps.className = 'corps-etape';
       corps.innerHTML = visuel('globe', 'BIENVENUE<br>DANS LE COMMUN') + `
         <div class="colonne">
-          <h1 class="titre-etape">Bienvenue dans l'installation de ${echapper(projet.nom)}</h1>
+          <h1 class="titre-vt">Bienvenue dans l'installation de ${echapper(projet.nom)}</h1>
           <p class="chapo">Cet assistant va installer sur votre ordinateur une enquête sur les designers et les logiciels libres. Lisez chaque étape : c'est le dossier lui-même.</p>
-          <div class="boite scroll texte" style="background:#fff;border:1px solid var(--trait);border-radius:12px">${rendre(fichiers[projet.etapes.bienvenue], ctx)}</div>
+          <div class="boite cadre scroll texte">${rendre(fichiers[projet.etapes.bienvenue], ctx)}</div>
         </div>`;
       $('#pied-info').textContent = `Par ${projet.auteurs.join(', ')}`;
     },
@@ -101,12 +92,12 @@
       corps.className = 'corps-etape';
       corps.innerHTML = visuel('copyleft', 'UTILISER · ÉTUDIER<br>MODIFIER · PARTAGER') + `
         <div class="colonne">
-          <h1 class="titre-etape">Contrat de licence</h1>
+          <h1 class="titre-vt">Contrat de licence</h1>
           <p class="chapo">Veuillez lire le contrat suivant. Vous devez l'accepter pour poursuivre l'installation.</p>
           <div class="boite creux scroll licence texte" id="licence">${rendre(fichiers[projet.etapes.licence], ctx)}</div>
           <div class="choix">
             <label class="${etat.licenceLue ? '' : 'desactive'}" id="lab-ok"><input type="radio" name="lic" value="ok" ${etat.licenceAcceptee ? 'checked' : ''} ${etat.licenceLue ? '' : 'disabled'}> J'accepte les termes du contrat de licence
-              ${etat.licenceLue ? '' : '<span class="indice clignote" id="indice">▼ FAITES DÉFILER JUSQU\'EN BAS</span>'}</label>
+              ${etat.licenceLue ? '' : '<span class="indice" id="indice">Lire jusqu\'en bas</span>'}</label>
             <label><input type="radio" name="lic" value="non" ${etat.licenceAcceptee ? '' : 'checked'}> Je n'accepte pas les termes du contrat de licence</label>
           </div>
         </div>`;
@@ -131,7 +122,7 @@
       corps.className = 'corps-etape';
       corps.innerHTML = visuel('dossier', 'OÙ DÉPOSER<br>LE COMMUN ?') + `
         <div class="colonne">
-          <h1 class="titre-etape">Dossier de destination</h1>
+          <h1 class="titre-vt">Dossier de destination</h1>
           <p class="chapo">${echapper(projet.nom)} va être installé dans le dossier suivant. Pour choisir un autre dossier, cliquez sur Parcourir.</p>
           <div class="champ"><div class="valeur creux" id="valeur-dossier">${echapper(etat.dossier)}</div><button class="w95" id="parcourir">Parcourir…</button></div>
           <div class="mesures">
@@ -171,12 +162,12 @@
       const totalChoisi = projet.composants.filter(c => etat.composants.has(c.id)).reduce((n, c) => n + mots(fichiers[c.fichier] || ''), 0);
       corps.innerHTML = `
         <div class="colonne">
-          <h1 class="titre-etape">Choisir les composants</h1>
+          <h1 class="titre-vt">Choisir les composants</h1>
           <p class="chapo">Sélectionnez une partie pour lire sa description complète. Les trois parties et la conclusion sont requises ; les annexes sont facultatives.</p>
           <div class="composants">
             <div class="arbre creux scroll">${arbre}</div>
             <div class="description">
-              <div class="description-barre"><span class="etiquette">Description · ${echapper(titre)}</span><button class="btn-plat" id="agrandir">Lire en grand ⤢</button></div>
+              <div class="description-barre"><span class="etiquette">Description · ${echapper(titre)}</span><button class="w95 petit" id="agrandir">Lire en grand</button></div>
               <article class="texte scroll" id="desc">${rendre(contenu, ctx)}</article>
             </div>
           </div>
@@ -198,10 +189,10 @@
       corps.className = 'corps-etape pleine';
       corps.innerHTML = `
         <div class="installation">
-          <h1 class="titre-etape">Installation de ${echapper(projet.nom)}</h1>
+          <h1 class="titre-vt">Installation de ${echapper(projet.nom)}</h1>
           <p class="chapo" style="margin-bottom:10px">Veuillez patienter pendant que l'enquête est installée sur votre ordinateur.</p>
           <div class="statut" id="statut">Préparation…</div>
-          <div class="progression creux" id="barre">${'<span class="bloc"></span>'.repeat(32)}</div>
+          <div class="progression creux" id="barre">${'<span class="bloc-p"></span>'.repeat(32)}</div>
           <div class="temps"><span id="pourcent">0 %</span><span>Temps restant estimé : <span id="restant">non déterminé…</span></span></div>
           <div class="verbatim">
             <div class="haut"><span id="v-num">VERBATIM 01</span><span id="v-partie"></span></div>
@@ -209,8 +200,8 @@
             <div class="qui" id="v-qui"></div>
           </div>
           <div class="commandes-install">
-            <button class="btn-plat" id="details">Afficher les détails</button>
-            <button class="btn-plat" id="avance">⏩ Avance rapide</button>
+            <button class="w95 petit" id="details">Afficher les détails</button>
+            <button class="w95 petit" id="avance">Avance rapide</button>
           </div>
           <div class="journal creux scroll" id="journal"></div>
         </div>`;
@@ -223,7 +214,7 @@
       corps.className = 'corps-etape';
       corps.innerHTML = visuel('globe', 'INSTALLATION<br>TERMINÉE') + `
         <div class="colonne">
-          <h1 class="titre-etape">Fin de l'installation de ${echapper(projet.nom)}</h1>
+          <h1 class="titre-vt">Fin de l'installation de ${echapper(projet.nom)}</h1>
           <p class="chapo">${echapper(projet.nom)} a été installé dans <strong>${echapper(etat.dossier)}</strong>. Voici ce que l'enquête vous laisse.</p>
           <div class="fin-texte scroll texte">${rendre(fichiers[projet.etapes.fin], ctx)}</div>
           <div class="fin-options">
@@ -252,8 +243,8 @@
     const fichiersEcrits = resultat.ecrits.length ? resultat.ecrits : [{ fichier: 'aperçu (navigateur)', octets: 0 }];
     const DUREE = 42000; // ms, durée de la mise en scène à vitesse normale
     let vitesse = 1, ecoule = 0, dernier = performance.now(), vIndex = -1, journalIndex = 0;
-    $('#avance').onclick = () => { vitesse = vitesse === 1 ? 5 : 1; $('#avance').textContent = vitesse === 1 ? '⏩ Avance rapide' : '▶ Vitesse normale'; };
-    const blocs = [...document.querySelectorAll('#barre .bloc')];
+    $('#avance').onclick = () => { vitesse = vitesse === 1 ? 5 : 1; $('#avance').textContent = vitesse === 1 ? 'Avance rapide' : 'Vitesse normale'; };
+    const blocs = [...document.querySelectorAll('#barre .bloc-p')];
     const journal = $('#journal');
     const ajouterJournal = l => { journal.insertAdjacentHTML('beforeend', `<div>${echapper(l)}</div>`); journal.scrollTop = journal.scrollHeight; };
     ajouterJournal(`Dossier de destination : ${etat.dossier}`);
