@@ -254,6 +254,7 @@
       const els = ['#v-texte', '#v-qui'].map(s => $(s));
       els.forEach(e => e.classList.add('fondu'));
       setTimeout(() => {
+        if (!$('#v-texte')) return;
         $('#v-texte').textContent = `« ${c.texte} »`;
         $('#v-qui').textContent = `— ${c.nom}`;
         $('#v-num').textContent = `VERBATIM ${String(k % citations.length + 1).padStart(2, '0')}/${citations.length}`;
