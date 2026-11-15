@@ -47,7 +47,7 @@
 /* ---------- Enquêté·es ---------- */
 .personnes-zone { position: absolute; inset: 0; padding: 22px 28px 30px; }
 .grille-personnes { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
-.carte-personne { background: #fff; border: 1px solid var(--trait); padding: 16px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; box-shadow: 4px 4px 0 transparent; transition: box-shadow .12s, border-color .12s; }
+.carte-personne { background: #fff; border: 1px solid var(--trait); padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 4px 0 transparent; transition: box-shadow .12s, border-color .12s; }
 .carte-personne:hover { border-color: var(--encre); box-shadow: 4px 4px 0 var(--bleu); }
 .cp-haut { display: flex; gap: 12px; align-items: center; }
 .initiales { width: 46px; height: 46px; flex: none; display: grid; place-items: center; background: var(--bleu); color: #fff; font-family: var(--vt); font-size: 28px; }
@@ -80,3 +80,11 @@
 .credits-corps .etiquette:first-child { margin-top: 0; }
 .credits-corps code { font-family: var(--mono); font-size: 11px; word-break: break-all; background: var(--gris); padding: 2px 5px; }
 .credits-corps .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* ---------- Lecteur d'entretien ---------- */
+.lecteur { position: fixed; inset: 0; z-index: 40; background: rgba(10, 8, 80, .3); -webkit-app-region: no-drag; }
+.lecteur[hidden] { display: none; }
+.lecteur-fenetre { position: absolute; left: 8vw; top: 6vh; right: 8vw; bottom: 6vh; display: flex; flex-direction: column; }
+.lecteur-texte { flex: 1; min-height: 0; padding: 30px max(30px, calc((100% - 720px) / 2)) 60px; }
+.cp-actions { display: flex; gap: 6px; }
+.fiche-actions { margin: -4px 0 18px; }

@@ -1,11 +1,11 @@
 /* Libre Cours — application installée : cartographie, fiches, lecture du dossier */
 (async function () {
-  const { api, rendre, echapper } = window.LC;
+  const { api, rendre, echapper, infosEntretien } = window.LC;
   const $ = s => document.querySelector(s);
-  const { projet, enquetes, fichiers } = await api.contenu();
+  const { projet, enquetes, fichiers, transcriptions = {} } = await api.contenu();
   const installation = await api.etat();
   const personnes = enquetes.personnes;
-  const ctx = { enquetes };
+  const ctx = { enquetes, transcriptions };
   document.title = projet.nom;
   $('#logo-nom').textContent = projet.nom.toUpperCase();
 
@@ -76,6 +76,18 @@
     $('#note-carte').textContent = 'Positions indicatives, d’après la partie 1.2';
   }
 
+  // ---------- Lecteur d'entretien ----------
+  function lireEntretien(id) {
+    const p = personnes.find(x => x.id === id); if (!p || !transcriptions[id]) return;
+    $('#lecteur-titre').textContent = `entretiens/${id}.md`;
+    $('#lecteur-texte').innerHTML = rendre(transcriptions[id], ctx);
+    $('#lecteur-texte').scrollTop = 0;
+    $('#lecteur').hidden = false;
+  }
+  $('#lecteur-fermer').onclick = () => { $('#lecteur').hidden = true; };
+  $('#lecteur').addEventListener('click', e => { if (e.target.id === 'lecteur') $('#lecteur').hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#lecteur').hidden = true; });
+
   // ---------- Fiche personne ----------
   function choisir(id) {
     choisi = id;
@@ -94,10 +106,12 @@
           <div class="trait"><span class="etiquette">Contribue</span><span>${echapper(p.contribution)}</span></div>
           <div class="trait"><span class="etiquette">IA</span><span><span class="tag" style="background:${IA[p.iaCamp].f};color:${IA[p.iaCamp].c}">${echapper(p.ia)}</span></span></div>
         </div>
+        ${transcriptions[p.id] ? `<div class="fiche-actions"><button class="w95 petit" id="fiche-entretien">Lire l'entretien complet</button> <span class="discret">${echapper(infosEntretien(transcriptions[p.id]))}</span></div>` : ''}
         <h3>Verbatims</h3>
         ${p.verbatims.map(v => `<div class="citation">« ${echapper(v.texte)} »<br><button class="w95 petit lien-partie" data-partie="${v.partie}">Lire la partie ${v.partie}</button></div>`).join('')}
       </div>`;
     $('#fiche-fermer').onclick = () => { choisi = null; ficheVide(); dessinerCarte(); };
+    $('#fiche-entretien')?.addEventListener('click', () => lireEntretien(p.id));
     $('#fiche').querySelectorAll('.lien-partie').forEach(b => b.onclick = () => allerPartie(b.dataset.partie));
   }
   function ficheVide() {
@@ -122,12 +136,17 @@
         <span class="tag" style="background:${IA[p.iaCamp].f};color:${IA[p.iaCamp].c}">IA : ${echapper(p.ia)}</span>
       </div>
       <div class="cp-citation">« ${echapper(p.verbatims[0].texte)} »</div>
+      <div class="cp-actions">
+        <button class="w95 petit" data-carte="${p.id}">Voir sur la carte</button>
+        ${transcriptions[p.id] ? `<button class="w95 petit" data-entretien="${p.id}">Lire l'entretien</button>` : ''}
+      </div>
     </div>`).join('');
-  document.querySelectorAll('.carte-personne').forEach(c => c.onclick = () => { montrer('carte'); choisir(c.dataset.id); });
+  document.querySelectorAll('[data-carte]').forEach(b => b.onclick = () => { montrer('carte'); choisir(b.dataset.carte); });
+  document.querySelectorAll('[data-entretien]').forEach(b => b.onclick = () => lireEntretien(b.dataset.entretien));
 
   // ---------- Dossier complet ----------
   const installes = installation?.composants ? projet.composants.filter(c => installation.composants.includes(c.id)) : projet.composants;
-  const ordre = [projet.etapes.bienvenue, projet.etapes.licence, ...installes.map(c => c.fichier)];
+  const ordre = [projet.etapes.bienvenue, projet.etapes.licence, ...installes.filter(c => c.fichier).map(c => c.fichier)];
   $('#lecture').innerHTML = [...new Set(ordre)].map(f => rendre(fichiers[f] || '', ctx)).join('<hr class="separateur">');
   const titres = [...$('#lecture').querySelectorAll('h1, h2, h3')];
   titres.forEach((h, k) => { h.id = 't' + k; });
@@ -172,4 +191,5 @@
   const q = new URLSearchParams(location.search);
   if (q.get('vue')) montrer(q.get('vue'));
   if (q.get('choisir')) choisir(q.get('choisir'));
+  if (q.get('entretien')) lireEntretien(q.get('entretien'));
 })();

@@ -21,7 +21,7 @@ L'analyse a été structurée par une **grille de codage commune** de douze dime
 
 ### Article 3 — Personnes enquêtées
 
-Les personnes suivantes ont accepté de partager leur pratique. Leurs propos sont cités avec leur accord ; une personne a souhaité rester anonyme.
+Les personnes suivantes ont accepté de partager leur pratique. Leurs propos sont cités avec leur accord ; une personne a souhaité rester anonyme. Les transcriptions complètes peuvent être installées avec le composant facultatif « Transcriptions des 9 entretiens ».
 
 :::enquetes
 :::

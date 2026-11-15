@@ -3,7 +3,13 @@
   "sousTitre": "Design, logiciels libres et communs numériques",
   "version": "1.0.0",
   "editeur": "Groupe SHS · Axe 2",
-  "auteurs": ["Théa Henny", "Alec Mignot", "Alann Samson", "Arthur Chauvin", "Joschka Mayer"],
+  "auteurs": [
+    "Théa Henny",
+    "Alec Mignot",
+    "Alann Samson",
+    "Arthur Chauvin",
+    "Joschka Mayer"
+  ],
   "responsable": "Anthony Ferretti",
   "etapes": {
     "bienvenue": "00-bienvenue.md",
@@ -11,10 +17,41 @@
     "fin": "90-conclusion.md"
   },
   "composants": [
-    { "id": "p1", "titre": "Entrer dans le libre, une affaire de code ?", "fichier": "10-partie-1.md", "requis": true },
-    { "id": "p2", "titre": "La chaîne de production, espace fragile", "fichier": "20-partie-2.md", "requis": true },
-    { "id": "p3", "titre": "Conditions de contribution : temps, statut, IA", "fichier": "30-partie-3.md", "requis": true },
-    { "id": "conclusion", "titre": "Conclusion", "fichier": "90-conclusion.md", "requis": true },
-    { "id": "annexes", "titre": "Annexes et sources", "fichier": "95-annexes.md", "requis": false }
+    {
+      "id": "p1",
+      "titre": "Entrer dans le libre, une affaire de code ?",
+      "fichier": "10-partie-1.md",
+      "requis": true
+    },
+    {
+      "id": "p2",
+      "titre": "La chaîne de production, espace fragile",
+      "fichier": "20-partie-2.md",
+      "requis": true
+    },
+    {
+      "id": "p3",
+      "titre": "Conditions de contribution : temps, statut, IA",
+      "fichier": "30-partie-3.md",
+      "requis": true
+    },
+    {
+      "id": "conclusion",
+      "titre": "Conclusion",
+      "fichier": "90-conclusion.md",
+      "requis": true
+    },
+    {
+      "id": "annexes",
+      "titre": "Annexes et sources",
+      "fichier": "95-annexes.md",
+      "requis": false
+    },
+    {
+      "id": "transcriptions",
+      "titre": "Transcriptions des 9 entretiens",
+      "dossier": "transcriptions",
+      "requis": false
+    }
   ]
 }

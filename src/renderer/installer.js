@@ -1,10 +1,12 @@
 /* Libre Cours — logique de l'assistant d'installation */
 (async function () {
-  const { api, rendre, sections, mots, echapper, trame, dessinGlobe, dessinLibertes } = window.LC;
+  const { api, rendre, sections, mots, echapper, trame, dessinGlobe, dessinLibertes, mdTranscriptions } = window.LC;
   const $ = s => document.querySelector(s);
   const data = await api.contenu();
-  const { projet, enquetes, fichiers } = data;
-  const ctx = { enquetes };
+  const { projet, enquetes, fichiers, transcriptions } = data;
+  const ctx = { enquetes, transcriptions };
+  // Les composants « dossier » (transcriptions) sont lus comme un fichier virtuel
+  for (const c of projet.composants) if (c.dossier === 'transcriptions') { c.fichier = '__transcriptions.md'; fichiers[c.fichier] = mdTranscriptions(enquetes, transcriptions); }
 
   const ETAPES = [
     { id: 'bienvenue', nom: 'Bienvenue' },
@@ -163,12 +165,12 @@
       corps.innerHTML = `
         <div class="colonne">
           <h1 class="titre-vt">Choisir les composants</h1>
-          <p class="chapo">Sélectionnez une partie pour lire sa description complète. Les trois parties et la conclusion sont requises ; les annexes sont facultatives.</p>
+          <p class="chapo">Sélectionnez une partie pour lire sa description complète. Les trois parties et la conclusion sont requises ; les annexes et les transcriptions sont facultatives.</p>
           <div class="composants">
             <div class="arbre creux scroll">${arbre}</div>
             <div class="description">
               <div class="description-barre"><span class="etiquette">Description · ${echapper(titre)}</span><button class="w95 petit" id="agrandir">Lire en grand</button></div>
-              <article class="texte scroll" id="desc">${rendre(contenu, ctx)}</article>
+              <article class="texte scroll ${comp.dossier ? 'entretien' : ''}" id="desc">${rendre(contenu, ctx)}</article>
             </div>
           </div>
         </div>`;

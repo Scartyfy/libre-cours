@@ -8,8 +8,10 @@
       const enquetes = await (await fetch(base + 'enquetes.json')).json();
       const noms = ['00-bienvenue.md', '01-licence.md', ...projet.composants.map(c => c.fichier)];
       const fichiers = {};
-      for (const n of [...new Set(noms)]) fichiers[n] = await (await fetch(base + n)).text();
-      return { projet, enquetes, fichiers, plateforme: 'web' };
+      for (const n of [...new Set(noms)].filter(Boolean)) fichiers[n] = await (await fetch(base + n)).text();
+      const transcriptions = {};
+      for (const p of enquetes.personnes) { try { const r = await fetch(base + 'transcriptions/' + p.id + '.md'); if (r.ok) transcriptions[p.id] = await r.text(); } catch {} }
+      return { projet, enquetes, fichiers, transcriptions, plateforme: 'web' };
     },
     async etat() { try { return JSON.parse(localStorage.getItem('lc-etat')); } catch { return null; } },
     async dossierDefaut() { return '~/Documents/Libre Cours'; },
@@ -32,15 +34,26 @@
     return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   }
 
-  function tableEnquetes(enquetes) {
+  // Ligne d'infos d'un entretien (3e ligne de la transcription : *date · mode · durée · mené par*)
+  function infosEntretien(md) {
+    const m = (md || '').match(/^\*(.+)\*$/m);
+    return m ? m[1] : '';
+  }
+
+  function tableEnquetes(enquetes, transcriptions = {}) {
     const lignes = enquetes.personnes.map((p, i) => `
       <tr>
         <td class="num">${String(i + 1).padStart(2, '0')}</td>
         <td><strong>${echapper(p.nom)}</strong><br><span class="discret">${echapper(p.role)}</span></td>
-        <td>${echapper(p.statut)}</td>
-        <td>${echapper(p.porte)}</td>
+        <td>${echapper(infosEntretien(transcriptions[p.id]))}</td>
       </tr>`).join('');
-    return `<table class="enquetes"><thead><tr><th>#</th><th>Personne</th><th>Statut</th><th>Porte d'entrée</th></tr></thead><tbody>${lignes}</tbody></table>`;
+    return `<table class="enquetes"><thead><tr><th>#</th><th>Personne</th><th>Entretien</th></tr></thead><tbody>${lignes}</tbody></table>`;
+  }
+
+  // Fichier virtuel regroupant les transcriptions (une sous-partie ### par personne)
+  function mdTranscriptions(enquetes, transcriptions = {}) {
+    return '## Transcriptions des entretiens\n\n' + enquetes.personnes.filter(p => transcriptions[p.id])
+      .map(p => transcriptions[p.id].replace(/^# Entretien — .*$/m, `### ${p.nom}`)).join('\n\n');
   }
 
   function rendre(md, ctx = {}) {
@@ -48,7 +61,7 @@
     const blocs = [];
     md = md.replace(/^:::([\w-]+)\n([\s\S]*?)^:::\s*$/gm, (_, nom, interieur) => {
       let html = '';
-      if (nom === 'enquetes' && ctx.enquetes) html = tableEnquetes(ctx.enquetes);
+      if (nom === 'enquetes' && ctx.enquetes) html = tableEnquetes(ctx.enquetes, ctx.transcriptions);
       else if (nom === 'a-venir') html = `<div class="a-venir"><span class="a-venir-tag">EN ATTENTE</span>${marked.parse(interieur)}</div>`;
       else html = `<div class="bloc-${nom}">${marked.parse(interieur)}</div>`;
       blocs.push(html);
@@ -157,5 +170,5 @@
     if (b) api.fenetre(b.dataset.fenetre);
   });
 
-  window.LC = { api, rendre, sections, mots, echapper, trame, dessinGlobe, dessinLibertes };
+  window.LC = { api, rendre, sections, mots, echapper, mdTranscriptions, infosEntretien, trame, dessinGlobe, dessinLibertes };
 })();

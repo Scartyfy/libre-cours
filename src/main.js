@@ -14,7 +14,12 @@ function readContent() {
   for (const f of fs.readdirSync(CONTENT_DIR)) {
     if (f.endsWith('.md')) fichiers[f] = fs.readFileSync(path.join(CONTENT_DIR, f), 'utf8');
   }
-  return { projet, enquetes, fichiers, plateforme: process.platform };
+  const transcriptions = {};
+  const TDIR = path.join(CONTENT_DIR, 'transcriptions');
+  if (fs.existsSync(TDIR)) for (const f of fs.readdirSync(TDIR)) {
+    if (f.endsWith('.md')) transcriptions[f.replace(/\.md$/, '')] = fs.readFileSync(path.join(TDIR, f), 'utf8');
+  }
+  return { projet, enquetes, fichiers, transcriptions, plateforme: process.platform };
 }
 
 function readState() {
@@ -75,8 +80,9 @@ ipcMain.handle('choisir-dossier', async (e, actuel) => {
 // Installation réelle : on copie les sources du dossier (le « code source » de l'enquête)
 // dans le dossier choisi. Chaque fichier écrit est renvoyé au renderer pour la barre de progression.
 ipcMain.handle('installer', async (e, { dossier, composants }) => {
-  const { projet } = readContent();
-  const choisis = projet.composants.filter(c => composants.includes(c.id));
+  const { projet, transcriptions } = readContent();
+  const choisis = projet.composants.filter(c => composants.includes(c.id) && c.fichier);
+  const avecTranscriptions = composants.includes('transcriptions');
   const plan = [
     ['LISEZMOI.md', lisezMoi(projet)],
     ['LICENCE.txt', fs.readFileSync(path.join(__dirname, '..', 'LICENSE'), 'utf8')],
@@ -85,6 +91,7 @@ ipcMain.handle('installer', async (e, { dossier, composants }) => {
     ...choisis.map(c => [`composants/${c.fichier}`, fs.readFileSync(path.join(CONTENT_DIR, c.fichier), 'utf8')]),
     ['donnees/enquetes.json', fs.readFileSync(path.join(CONTENT_DIR, 'enquetes.json'), 'utf8')],
     ['donnees/projet.json', fs.readFileSync(path.join(CONTENT_DIR, 'projet.json'), 'utf8')],
+    ...(avecTranscriptions ? Object.entries(transcriptions).map(([id, md]) => [`transcriptions/${id}.md`, md]) : []),
   ];
   fs.mkdirSync(dossier, { recursive: true });
   const ecrits = [];
