@@ -1,5 +1,12 @@
 ## Annexes
 
+### Grille de codage complète
+
+Une même grille appliquée aux neuf entretiens. Faire défiler horizontalement pour voir chaque personne.
+
+:::grille tout
+:::
+
 
 
 ### Réseau de citations

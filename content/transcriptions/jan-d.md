@@ -1,6 +1,6 @@
 # Entretien — Jan D
 
-*octobre 2026 · entretien écrit, en anglais*
+*octobre 2026 · entretien écrit, en anglais · mené par Joschka Mayer*
 
 Cet entretien à été fait par écrit par **Jan D (Dittrich)** c’est de ce que j’ai compris le dev du site du réseau Open Source Design. Il apporte une analyse précise sur les barrières infrastructurelles, expliquant que les clients exigent par défaut l'utilisation d'outils propriétaires. Il met également en évidence la façon dont l'usage d'outils libres pousse parfois les designers à adopter des préoccupations d'ingénieurs (comme la sémantique du code ou les formats en texte brut), tout en s'appuyant sur des références académiques (Aria.dog, Superbloom, Andrew Abbott) pour appuyer son propos.
 

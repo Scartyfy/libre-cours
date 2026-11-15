@@ -6,12 +6,13 @@
       const base = '../../content/';
       const projet = await (await fetch(base + 'projet.json')).json();
       const enquetes = await (await fetch(base + 'enquetes.json')).json();
+      const grille = await (await fetch(base + 'grille.json')).json();
       const noms = ['00-bienvenue.md', '01-licence.md', ...projet.composants.map(c => c.fichier)];
       const fichiers = {};
       for (const n of [...new Set(noms)].filter(Boolean)) fichiers[n] = await (await fetch(base + n)).text();
       const transcriptions = {};
       for (const p of enquetes.personnes) { try { const r = await fetch(base + 'transcriptions/' + p.id + '.md'); if (r.ok) transcriptions[p.id] = await r.text(); } catch {} }
-      return { projet, enquetes, fichiers, transcriptions, plateforme: 'web' };
+      return { projet, enquetes, grille, fichiers, transcriptions, plateforme: 'web' };
     },
     async etat() { try { return JSON.parse(localStorage.getItem('lc-etat')); } catch { return null; } },
     async dossierDefaut() { return '~/Documents/Libre Cours'; },
@@ -59,9 +60,14 @@
   function rendre(md, ctx = {}) {
     // Blocs personnalisés :::nom ... :::
     const blocs = [];
-    md = md.replace(/^:::([\w-]+)\n([\s\S]*?)^:::\s*$/gm, (_, nom, interieur) => {
+    md = md.replace(/^:::([\w-]+(?:[ \t][^\n]*)?)\n([\s\S]*?)^:::\s*$/gm, (_, nom, interieur) => {
+      nom = nom.trim();
       let html = '';
       if (nom === 'enquetes' && ctx.enquetes) html = tableEnquetes(ctx.enquetes, ctx.transcriptions);
+      else if (nom.startsWith('grille')) html = tableGrille(nom.slice(6).trim() || 'tout', ctx);
+      else if (nom === 'dimensions') html = listeDimensions(ctx);
+      else if (nom === 'carte' && ctx.enquetes) { const presents = new Set(ctx.enquetes.personnes.map(p => p.iaCamp)); html = `<figure class="figure"><svg class="carte-statique" viewBox="0 0 760 520">${carteSVG(ctx.enquetes.personnes)}</svg><div class="legende-carte">${Object.entries(IA).filter(([k]) => presents.has(k)).map(([, v]) => `<span class="tag" style="background:${v.f};color:${v.c}">■ ${v.lib}</span>`).join(' ')}</div><figcaption>${marked.parseInline(interieur.trim() || 'Cartographie capital-code × politisation.')}</figcaption></figure>`; }
+      else if (nom === 'figure') html = `<figure class="figure">${marked.parse(interieur)}</figure>`;
       else if (nom === 'a-venir') html = `<div class="a-venir"><span class="a-venir-tag">EN ATTENTE</span>${marked.parse(interieur)}</div>`;
       else html = `<div class="bloc-${nom}">${marked.parse(interieur)}</div>`;
       blocs.push(html);
@@ -69,6 +75,8 @@
     });
     let html = marked.parse(md, { breaks: false });
     html = html.replace(/<div data-bloc="(\d+)"><\/div>/g, (_, i) => blocs[+i]);
+    // Images du dossier (content/images)
+    html = html.replace(/src="images\//g, 'src="../../content/images/');
     // Liens externes → navigateur
     html = html.replace(/<a href="(https?:[^"]+)"/g, '<a href="$1" data-externe');
     return html;
@@ -162,6 +170,76 @@
     t.strokeStyle = g2; t.beginPath(); t.arc(cx, cy, r * 0.42, -Math.PI * 0.72, Math.PI * 0.72); t.stroke();
   }
 
+  // ---------- Cartographie capital-code × politisation ----------
+  const IA = {
+    contre: { lib: 'Refus de l\u2019IA', c: '#e2457c', f: '#fde7ef' },
+    reticent: { lib: 'Réticence, usage très limité', c: '#f2661c', f: '#fff0e6' },
+    usage: { lib: 'Usage (ponctuel à favorable)', c: '#1d17ff', f: '#e9e8ff' },
+    nc: { lib: 'Non documenté', c: '#8b8b93', f: '#f0efeb' },
+  };
+  const STATUT = {
+    salarie: { lib: 'Salarié·e', c: '#1d17ff', f: '#e9e8ff' },
+    independant: { lib: 'Indépendant·e / freelance', c: '#f2661c', f: '#fff0e6' },
+    fonctionnaire: { lib: 'Fonctionnaire', c: '#1a9a52', f: '#e2f6ea' },
+  };
+  const categorieStatut = s => /fonctionnaire/i.test(s) ? 'fonctionnaire' : /indépendant|freelance/i.test(s) ? 'independant' : 'salarie';
+
+  function carteSVG(personnes, { mode = 'ia', choisi = null } = {}) {
+    const W = 760, H = 520, M = { g: 70, d: 24, h: 24, b: 56 };
+    const X = v => M.g + v * (W - M.g - M.d);
+    const Y = v => H - M.b - v * (H - M.h - M.b);
+    let s = '';
+    for (let k = 1; k < 4; k++) {
+      s += `<line class="grille" x1="${X(k / 4)}" y1="${Y(0)}" x2="${X(k / 4)}" y2="${Y(1)}"/>`;
+      s += `<line class="grille" x1="${X(0)}" y1="${Y(k / 4)}" x2="${X(1)}" y2="${Y(k / 4)}"/>`;
+    }
+    s += `<line class="axe" x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(0)}"/><line class="axe" x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(1)}"/>`;
+    s += `<path d="M${X(1)} ${Y(0)} l-8 -5 v10z M${X(0)} ${Y(1)} l-5 8 h10z" fill="#101014"/>`;
+    s += `<text class="lib-axe" x="${X(0)}" y="${Y(0) + 26}">faible</text><text class="lib-axe" x="${X(1)}" y="${Y(0) + 26}" text-anchor="end">fort</text>`;
+    s += `<text class="lib-axe" x="${X(0.5)}" y="${Y(0) + 44}" text-anchor="middle" style="fill:#101014">Capital-code →</text>`;
+    s += `<text class="lib-axe" transform="translate(${X(0) - 44} ${Y(0.5)}) rotate(-90)" text-anchor="middle" style="fill:#101014">Politisation →</text>`;
+    s += `<text class="lib-axe" transform="translate(${X(0) - 22} ${Y(0)}) rotate(-90)">utilitaire</text>`;
+    s += `<text class="lib-axe" transform="translate(${X(0) - 22} ${Y(1)}) rotate(-90)" text-anchor="end">militant</text>`;
+    for (const p of personnes) {
+      const x = X(p.code), y = Y(p.politique);
+      const c = mode === 'ia' ? (IA[p.iaCamp] || IA.nc) : STATUT[categorieStatut(p.statut)];
+      const texte = p.nom, etq = p.etiquette ? ` · ${p.etiquette}` : '';
+      const larg = (texte.length + etq.length) * 7.2 + 34;
+      const aGauche = x + larg > W - 4;
+      const rx = aGauche ? x - larg - 6 : x + 6;
+      s += `<g class="point ${choisi === p.id ? 'choisi' : ''}" data-id="${p.id}">
+        <rect class="fond" x="${rx}" y="${y - 13}" width="${larg}" height="26" fill="${c.f}"/>
+        <rect class="pastille" x="${x - 6}" y="${y - 6}" width="12" height="12" fill="${c.c}"/>
+        <text x="${rx + (aGauche ? 12 : 16)}" y="${y + 4}" fill="${c.c}">${echapper(texte)}<tspan class="etq" fill="#55555e">${echapper(etq)}</tspan></text>
+      </g>`;
+    }
+    return s;
+  }
+
+  // ---------- Grille de codage ----------
+  // :::grille 01,03  → personnes en lignes, dimensions choisies en colonnes
+  // :::grille tout   → grille complète (dimensions en lignes, personnes en colonnes)
+  function tableGrille(arg, ctx) {
+    const g = ctx.grille, personnes = ctx.enquetes?.personnes || [];
+    if (!g) return '';
+    const nomCourt = p => p.id === 'freecad' ? 'Anonyme (FreeCAD)' : p.nom;
+    if (arg === 'tout') {
+      const tete = `<tr><th>Dimension</th>${personnes.map(p => `<th>${echapper(nomCourt(p))}</th>`).join('')}</tr>`;
+      const corps = g.blocs.map(b => `<tr class="bloc-ligne"><td colspan="${personnes.length + 1}">${b.num} · ${echapper(b.titre)}</td></tr>` +
+        b.dimensions.map(d => `<tr><td class="dim"><span class="num-dim">${d}</span> ${echapper(g.dimensions[d])}</td>${personnes.map(p => `<td>${echapper(g.valeurs[p.id]?.[d] || '')}</td>`).join('')}</tr>`).join('')).join('');
+      return `<div class="grille-defile scroll"><table class="grille grille-complete">${tete}${corps}</table></div>`;
+    }
+    const dims = arg.split(/[ ,]+/).filter(d => g.dimensions[d]);
+    const tete = `<tr><th>Personne</th>${dims.map(d => `<th><span class="num-dim">${d}</span> ${echapper(g.dimensions[d])}</th>`).join('')}</tr>`;
+    const corps = personnes.map(p => `<tr><td><strong>${echapper(nomCourt(p))}</strong></td>${dims.map(d => `<td>${echapper(g.valeurs[p.id]?.[d] || '')}</td>`).join('')}</tr>`).join('');
+    return `<figure class="figure"><table class="grille">${tete}${corps}</table><figcaption>Grille de codage, dimension${dims.length > 1 ? 's' : ''} ${dims.join(', ')}.</figcaption></figure>`;
+  }
+
+  function listeDimensions(ctx) {
+    const g = ctx.grille; if (!g) return '';
+    return `<div class="dimensions">${g.blocs.map(b => `<div class="dim-bloc"><div class="dim-titre">${b.num} · ${echapper(b.titre)}</div>${b.dimensions.map(d => `<div><span class="num-dim">${d}</span> ${echapper(g.dimensions[d])}</div>`).join('')}</div>`).join('')}</div>`;
+  }
+
   // Liens externes et boutons de fenêtre
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-externe]');
@@ -170,5 +248,5 @@
     if (b) api.fenetre(b.dataset.fenetre);
   });
 
-  window.LC = { api, rendre, sections, mots, echapper, mdTranscriptions, infosEntretien, trame, dessinGlobe, dessinLibertes };
+  window.LC = { api, IA, STATUT, categorieStatut, carteSVG, rendre, sections, mots, echapper, mdTranscriptions, infosEntretien, trame, dessinGlobe, dessinLibertes };
 })();

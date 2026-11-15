@@ -4,11 +4,12 @@
   "version": "1.0.0",
   "editeur": "Groupe SHS · Axe 2",
   "auteurs": [
-    "Théa Henny",
-    "Alec Mignot",
     "Alann Samson",
+    "Alec Mignot",
     "Arthur Chauvin",
-    "Joschka Mayer"
+    "Bastien Meunier",
+    "Joschka Mayer",
+    "Théa Henny"
   ],
   "responsable": "Anthony Ferretti",
   "etapes": {
@@ -25,7 +26,7 @@
     },
     {
       "id": "p2",
-      "titre": "La chaîne de production, espace fragile",
+      "titre": "La chaîne de production, un espace fragile",
       "fichier": "20-partie-2.md",
       "requis": true
     },

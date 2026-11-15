@@ -15,7 +15,7 @@ Chaque étape de l'installation fait partie du dossier :
 
 Une fois « installée », l'application s'ouvre : cartographie capital-code × politisation, fiches des enquêté·es, lecture complète du dossier, sources.
 
-Par Théa Henny, Alec Mignot, Alann Samson, Arthur Chauvin, Joschka Mayer. Responsable : Anthony Ferretti.
+Par Alann Samson, Alec Mignot, Arthur Chauvin, Bastien Meunier, Joschka Mayer, Théa Henny. Responsable : Anthony Ferretti.
 
 ---
 
@@ -39,7 +39,7 @@ Repères de mise en forme :
 - Un verbatim : `> « citation »` puis `>` puis `> — **Nom**`.
 - Un texte pas encore rédigé : entourer de `:::a-venir` et `:::` (affiché en orange « EN ATTENTE »).
 
-**Parties encore en attente :** 3.1 (sécurité économique) et la conclusion rédigée.
+Le dossier est complet ; la grille de codage est dans `content/grille.json`, les images dans `content/images/`.
 
 Les transcriptions des entretiens sont dans `content/transcriptions/` (un fichier par personne, même identifiant que dans `enquetes.json`).
 

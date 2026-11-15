@@ -4,7 +4,7 @@ Version 1.0 — automne 2026. Veuillez lire attentivement les conditions suivant
 
 ### Article 1 — Parties au contrat
 
-- **Auteur·ices :** Théa Henny, Alec Mignot, Alann Samson, Arthur Chauvin, Joschka Mayer.
+- **Auteur·ices :** Alann Samson, Alec Mignot, Arthur Chauvin, Bastien Meunier, Joschka Mayer, Théa Henny.
 - **Responsable :** Anthony Ferretti.
 - **Cadre :** cours de SHS — Axe 2, « Design avec les logiciels libres et les communs numériques ».
 - **Durée :** du 3 septembre 2026 au 4 janvier 2027.
@@ -13,11 +13,12 @@ Version 1.0 — automne 2026. Veuillez lire attentivement les conditions suivant
 
 L'enquête repose sur **neuf entretiens semi-directifs**, menés en septembre et octobre 2026, d'une durée de 30 minutes à 1 h 20. L'échantillon est volontairement contrasté : parcours, pays de résidence, niveau de contribution au libre.
 
-L'analyse a été structurée par une **grille de codage commune** de douze dimensions, réparties en trois blocs :
+L'analyse a été structurée par une **grille de codage commune** de douze dimensions, réparties en trois blocs, appliquée aux neuf entretiens pour comparer les trajectoires, les usages et les points de friction :
 
-1. parcours et position des enquêté·es ;
-2. chaîne de travail ;
-3. contribution et conditions de contribution.
+:::dimensions
+:::
+
+La grille complète, renseignée pour chaque personne, est installée avec les annexes et consultable dans l'application.
 
 ### Article 3 — Personnes enquêtées
 

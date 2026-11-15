@@ -10,6 +10,7 @@ const STATE_FILE = () => path.join(app.getPath('userData'), 'installation.json')
 function readContent() {
   const projet = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'projet.json'), 'utf8'));
   const enquetes = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'enquetes.json'), 'utf8'));
+  const grille = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'grille.json'), 'utf8'));
   const fichiers = {};
   for (const f of fs.readdirSync(CONTENT_DIR)) {
     if (f.endsWith('.md')) fichiers[f] = fs.readFileSync(path.join(CONTENT_DIR, f), 'utf8');
@@ -19,7 +20,7 @@ function readContent() {
   if (fs.existsSync(TDIR)) for (const f of fs.readdirSync(TDIR)) {
     if (f.endsWith('.md')) transcriptions[f.replace(/\.md$/, '')] = fs.readFileSync(path.join(TDIR, f), 'utf8');
   }
-  return { projet, enquetes, fichiers, transcriptions, plateforme: process.platform };
+  return { projet, enquetes, grille, fichiers, transcriptions, plateforme: process.platform };
 }
 
 function readState() {
@@ -90,15 +91,18 @@ ipcMain.handle('installer', async (e, { dossier, composants }) => {
     ['01-contrat-de-licence.md', fs.readFileSync(path.join(CONTENT_DIR, projet.etapes.licence), 'utf8')],
     ...choisis.map(c => [`composants/${c.fichier}`, fs.readFileSync(path.join(CONTENT_DIR, c.fichier), 'utf8')]),
     ['donnees/enquetes.json', fs.readFileSync(path.join(CONTENT_DIR, 'enquetes.json'), 'utf8')],
+    ['donnees/grille-de-codage.json', fs.readFileSync(path.join(CONTENT_DIR, 'grille.json'), 'utf8')],
     ['donnees/projet.json', fs.readFileSync(path.join(CONTENT_DIR, 'projet.json'), 'utf8')],
     ...(avecTranscriptions ? Object.entries(transcriptions).map(([id, md]) => [`transcriptions/${id}.md`, md]) : []),
   ];
+  const IMG = path.join(CONTENT_DIR, 'images');
+  if (fs.existsSync(IMG)) for (const f of fs.readdirSync(IMG)) plan.push([`images/${f}`, fs.readFileSync(path.join(IMG, f))]);
   fs.mkdirSync(dossier, { recursive: true });
   const ecrits = [];
   for (const [rel, contenu] of plan) {
     const cible = path.join(dossier, rel);
     fs.mkdirSync(path.dirname(cible), { recursive: true });
-    fs.writeFileSync(cible, contenu, 'utf8');
+    fs.writeFileSync(cible, contenu);
     ecrits.push({ fichier: rel, octets: Buffer.byteLength(contenu) });
   }
   const etat = { dossier, composants, date: new Date().toISOString(), version: projet.version, machine: os.hostname() };

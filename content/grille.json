@@ -1,0 +1,69 @@
+{
+  "_source": "Grille de codage, restitution SHS (slides 13–14). Une même grille appliquée aux 9 entretiens.",
+  "blocs": [
+    { "num": 1, "titre": "Parcours et position", "dimensions": ["01", "02", "03", "04"] },
+    { "num": 2, "titre": "Chaîne de travail", "dimensions": ["05", "06", "07", "08"] },
+    { "num": 3, "titre": "Contribution et conditions", "dimensions": ["09", "10", "11", "12"] }
+  ],
+  "dimensions": {
+    "01": "Porte d'entrée au libre",
+    "02": "Antériorité dans le milieu du libre",
+    "03": "Capital-code",
+    "04": "Degré d'exclusivité libre / propriétaire",
+    "05": "Localisation de la frontière libre / propriétaire",
+    "06": "Point de rupture de la chaîne",
+    "07": "Effet déclaré sur la forme",
+    "08": "Rapport aux clients et tiers",
+    "09": "Contribution au commun",
+    "10": "Frein à la contribution",
+    "11": "Position IA",
+    "12": "Statut économique"
+  },
+  "valeurs": {
+    "adelaide": {
+      "01": "bidouillage / pairs", "02": "en cours de bascule", "03": "scripts maison", "04": "mixte assumé",
+      "05": "InDesign", "06": "Scribus", "07": "sur la relation", "08": "invisible",
+      "09": "documentation d'impression", "10": "temps non payé / légitimité", "11": "réticence non argumentée, tests seulement", "12": "indépendante"
+    },
+    "julien": {
+      "01": "technico-politique", "02": "converti", "03": "développeur", "04": "quasi-total avec exceptions",
+      "05": "éditeur de code", "06": "Scribus", "07": "sur la forme", "08": "non documenté",
+      "09": "code publié / pédagogie", "10": "non documenté", "11": "boycott politique", "12": "fonctionnaire + clientèle"
+    },
+    "julia": {
+      "01": "imposée par l'employeur", "02": "convertie", "03": "HTML-CSS", "04": "total au travail",
+      "05": "personnel et bénévolat", "06": "Scribus", "07": "sur la compétence", "08": "imposé par l'employeur",
+      "09": "aucune", "10": "compétence / opacité des forges", "11": "boycott radical", "12": "salariée puis sans emploi"
+    },
+    "anne-sophie": {
+      "01": "idéologique", "02": "sortie puis retour", "03": "développeuse", "04": "mixte assumé",
+      "05": "Figma", "06": "export Penpot", "07": "négatif", "08": "non documenté",
+      "09": "correctifs de code", "10": "non documenté", "11": "usage très encadré", "12": "salariée"
+    },
+    "louis": {
+      "01": "éthique des données", "02": "converti ancien", "03": "développeur", "04": "quasi-total",
+      "05": "communication / rapidité", "06": "compatibilité Adobe", "07": "non posé", "08": "annoncé sans insister",
+      "09": "aucune", "10": "non documenté", "11": "usage ponctuel", "12": "indépendant"
+    },
+    "eriol": {
+      "01": "embauche dans une ONG open source", "02": "convertie", "03": "HTML, CSS, Git", "04": "mixte assumé",
+      "05": "exigence de sécurité des clients vs exigence de rapidité", "06": "fichiers propriétaires pour l'impression (stickers)", "07": "influe sur la structure", "08": "propose toujours le libre en premier mais s'adapte au client",
+      "09": "web (HTML/CSS), recherche utilisateur, graphisme, maintien de communauté", "10": "contribution en partie réservée aux ingénieurs", "11": "rejet éthique et sécuritaire, sauf résumé d'informations", "12": "missions pour des ONG / freelance"
+    },
+    "jan-d": {
+      "01": "affinité avec la programmation et la recherche", "02": "converti ancien", "03": "élevé (formats texte brut, structure sémantique)", "04": "quasi-total (organisations logicielles dédiées)",
+      "05": "vérification des exports vers les formats clients (.fig, .ai)", "06": "GIMP (boîte à outils) et interopérabilité client", "07": "déplace l'attention vers des soucis de développeurs (standards)", "08": "pression infrastructurelle des clients pour les outils fermés",
+      "09": "recherche d'utilisabilité, réseau Open Source Design", "10": "protection des territoires professionnels (devs vs designers)", "11": "non documenté", "12": "salarié dans des organisations logicielles"
+    },
+    "jan-c": {
+      "01": "traduction bénévole (moins intimidant que le design)", "02": "depuis 2009, cofondateur d'Open Source Design (2014)", "03": "moyen à fort (GitHub, prototypage via IA / code)", "04": "mixte pragmatique (GIMP, Inkscape, Penpot + outils modernes)",
+      "05": "complexité des fonctions avancées (Figma / Sketch plus en avance)", "06": "ergonomie des menus (absence de recherche globale) et Penpot", "07": "différence visuelle aujourd'hui quasi invisible avec le propriétaire", "08": "communication directe et informelle avec les développeurs",
+      "09": "direction design (Nextcloud), gouvernance, job board, ToS;DR", "10": "concurrence salariale des géants de la Tech", "11": "ambivalente : crainte d'isolement (« îles »), mais très efficace pour l'UI", "12": "salarié (Design Lead chez Nextcloud)"
+    },
+    "freecad": {
+      "01": "découverte étudiante puis retour par besoin d'améliorer l'outil", "02": "utilisateur pro propriétaire, contributeur libre depuis 3–4 ans", "03": "nul en développement, mais forte expertise métier CAO", "04": "mixte (CATIA V5 au travail, FreeCAD en contribution)",
+      "05": "fonctionnalités métiers industrielles (exigences aéronautiques)", "06": "manque de cohérence globale de l'UI (25 ans d'empilement)", "07": "interface proche mais meilleure que certains vieux standards (CATIA V5)", "08": "rôle consultatif mais toujours écouté par les développeurs",
+      "09": "signalement de bugs UI/UX, cadrage fonctionnel (Design Working Group)", "10": "100 % bénévole, dépendance aux développeurs ou aux grants pour coder", "11": "autorisée si maîtrisée (levier pour non-codeurs), critique écologique / politique", "12": "salarié de l'industrie (ingénieur mécanique)"
+    }
+  }
+}

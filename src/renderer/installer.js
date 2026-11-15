@@ -3,8 +3,8 @@
   const { api, rendre, sections, mots, echapper, trame, dessinGlobe, dessinLibertes, mdTranscriptions } = window.LC;
   const $ = s => document.querySelector(s);
   const data = await api.contenu();
-  const { projet, enquetes, fichiers, transcriptions } = data;
-  const ctx = { enquetes, transcriptions };
+  const { projet, enquetes, grille, fichiers, transcriptions } = data;
+  const ctx = { enquetes, grille, transcriptions };
   // Les composants « dossier » (transcriptions) sont lus comme un fichier virtuel
   for (const c of projet.composants) if (c.dossier === 'transcriptions') { c.fichier = '__transcriptions.md'; fichiers[c.fichier] = mdTranscriptions(enquetes, transcriptions); }
 
@@ -120,7 +120,6 @@
     },
 
     dossier() {
-      const total = projet.composants.reduce((n, c) => n + mots(fichiers[c.fichier] || ''), 0);
       corps.className = 'corps-etape';
       corps.innerHTML = visuel('dossier', 'OÙ DÉPOSER<br>LE COMMUN ?') + `
         <div class="colonne">
@@ -129,7 +128,7 @@
           <div class="champ"><div class="valeur creux" id="valeur-dossier">${echapper(etat.dossier)}</div><button class="w95" id="parcourir">Parcourir…</button></div>
           <div class="mesures">
             <div class="mesure"><div class="chiffre">${enquetes.personnes.length}</div><span class="etiquette">entretiens</span></div>
-            <div class="mesure"><div class="chiffre">${(total / 1000).toFixed(1).replace('.', ',')}k</div><span class="etiquette">mots à installer</span></div>
+            <div class="mesure"><div class="chiffre">12</div><span class="etiquette">dimensions d'analyse</span></div>
             <div class="mesure"><div class="chiffre">4</div><span class="etiquette">libertés incluses</span></div>
           </div>
           <p class="note-dossier">Contrairement à beaucoup d'installateurs, celui-ci copie vraiment ses <strong>sources</strong> sur votre disque : les textes de l'enquête en Markdown (<code>.md</code>) et les données des entretiens (<code>.json</code>). Vous pourrez les ouvrir, les lire, les modifier et les redistribuer.</p>
@@ -150,18 +149,17 @@
         const sel = etat.selection.comp === c.id && !etat.selection.sec;
         const sous = s.sections.map((x, k) => {
           const selS = etat.selection.comp === c.id && etat.selection.sec === k;
-          return `<div class="noeud sous ${selS ? 'choisi' : ''}" data-comp="${c.id}" data-sec="${k}"><span class="lib">${echapper(x.titre)}</span><span class="poids">${mots(x.md)} mots</span></div>`;
+          return `<div class="noeud sous ${selS ? 'choisi' : ''}" data-comp="${c.id}" data-sec="${k}"><span class="lib">${echapper(x.titre)}</span></div>`;
         }).join('');
         return `<div class="noeud ${sel ? 'choisi' : ''}" data-comp="${c.id}">
             <input type="checkbox" data-coche="${c.id}" ${coche ? 'checked' : ''} ${c.requis ? 'disabled title="Composant requis"' : ''}>
-            <span class="lib">${echapper(c.titre)}</span><span class="poids">${c.requis ? 'requis' : mots(md) + ' mots'}</span>
+            <span class="lib">${echapper(c.titre)}</span><span class="poids">${c.requis ? 'requis' : 'facultatif'}</span>
           </div>${sous}`;
       }).join('');
       const comp = projet.composants.find(c => c.id === etat.selection.comp);
       const md = fichiers[comp.fichier] || '';
       const contenu = etat.selection.sec == null ? md : sections(md).sections[etat.selection.sec].md;
       const titre = etat.selection.sec == null ? comp.titre : sections(md).sections[etat.selection.sec].titre;
-      const totalChoisi = projet.composants.filter(c => etat.composants.has(c.id)).reduce((n, c) => n + mots(fichiers[c.fichier] || ''), 0);
       corps.innerHTML = `
         <div class="colonne">
           <h1 class="titre-vt">Choisir les composants</h1>
@@ -184,7 +182,7 @@
         vues.composants();
       }));
       $('#agrandir').onclick = () => ouvrirLecteur(titre, contenu);
-      $('#pied-info').textContent = `Espace requis : ${totalChoisi.toLocaleString('fr-FR')} mots ≈ ${Math.round(totalChoisi / 230)} min de lecture`;
+      $('#pied-info').textContent = `${projet.composants.filter(c => etat.composants.has(c.id)).length} composants sur ${projet.composants.length} sélectionnés`;
     },
 
     installation() {

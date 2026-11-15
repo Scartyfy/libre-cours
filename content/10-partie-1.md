@@ -34,7 +34,8 @@ Troisièmement, des entrées par le besoin ou l'engagement progressif : l'ingé
 
 ##### Appuis visuels
 
-Capture à intégrer : tableaux de la grille de codage, dimension 01 (Porte d'entrée) — slide 13 du PDF (récapitulatif en annexe).
+:::grille 01 02
+:::
 
 ##### Bibliographie
 
@@ -64,7 +65,10 @@ D'une part, la porte d'entrée « douce » : Jan C (Design Lead chez Nextclou
 
 ##### Appuis visuels
 
-Cas d'usage : captures d'écran d'interfaces de traduction collaborative (ex. Weblate / Transifex), du forum / GitHub du Design Working Group de FreeCAD ou des maquettes d'Eriol.
+:::grille 03 09
+:::
+
+La grille montre que la contribution ne suit pas le capital-code : l'ingénieur de FreeCAD, sans aucune compétence de développement, contribue à l'interface, tandis que Louis, développeur, ne déclare aucune contribution.
 
 ##### Synthèse de la sous-partie 1.1
 
@@ -92,7 +96,9 @@ En croisant le niveau de maîtrise technique (capital-code, en abscisse, de faib
 
 ##### Appuis visuels
 
-Capture à intégrer : le graphique de la cartographie (slide 4 du PDF : axe degré de politisation vs axe capital-code).
+:::carte
+Cartographie des neuf enquêté·es : capital-code (abscisse) et degré de politisation (ordonnée).
+:::
 
 #### Observation 2 : La souffrance et la frustration naissent du déficit de code, pas du manque de conviction
 
@@ -117,6 +123,11 @@ Le constat majeur de cette cartographie est que la souffrance déclarée par les
 > « Je ne partage pas [mes outils] parce que j'ai pas un niveau technique qui permet d'avoir du code suffisamment propre et j'ai pas le temps disponible à la documentation, qui est hyper long. [...] Me dire, en dehors de tout projet, je m'assieds sur Scribus et je vais essayer de voir comment ça marche, j'arrive pas à fonctionner comme ça : j'ai besoin que ça soit pour des vrais projets. »
 >
 > — **Adélaïde (temps non payé et légitimité)**
+
+##### Appuis visuels
+
+:::grille 03 10
+:::
 
 ##### Bibliographie et références
 

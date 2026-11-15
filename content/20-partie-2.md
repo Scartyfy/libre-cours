@@ -1,4 +1,4 @@
-## Partie 2 : La chaîne de production, espace fragile
+## Partie 2 : La chaîne de production, un espace fragile
 
 *La frontière libre/propriétaire se loge-t-elle dans les outils ou dans les formats d’échange ?*
 
@@ -36,7 +36,10 @@ Deuxièmement, les limites d'intuitivité et de rendu : l'ergonomie de Scribus 
 
 ##### Appuis visuels
 
-Captures d'écran de Scribus et d'un export HTML/CSS pour impression.
+:::grille 05 06
+:::
+
+Trois des cinq premiers entretiens situent la rupture au même endroit : Scribus. Le test d'installation présenté en 2.2 en donne un aperçu.
 
 #### Observation 2 : Les formats fermés imposent leur loi. Export vers .fig et .ai pour les clients (Jan D), fichiers propriétaires pour l'impression de stickers (Eriol), compatibilité Adobe (Louis).
 
@@ -60,7 +63,8 @@ D'une part, la soumission aux exigences des clients et des plateformes tierces 
 
 ##### Appuis visuels
 
-Exemples de flux de travail montrant les points d'exportation vers des formats propriétaires (.ai, .fig).
+:::grille 08
+:::
 
 ##### Synthèse de la sous-partie 2.1
 
@@ -72,52 +76,132 @@ Question soulevée : la frontière libre/propriétaire se loge-t-elle dans les 
 
 ### 2.2 L'ergonomie et la cohérence des interfaces
 
-*Le cas de FreeCAD, et ce qu'il dit des outils libres de design.*
+*Le problème vient-il de l'outil ou de la culture de développement ?*
 
-#### Du reproche esthétique à la question de la conception
+Quand la chaîne de production casse (2.1), c'est souvent sur l'objet que l'on touche à chaque geste : l'interface. C'est aussi ce que nos enquêtés critiquent le plus spontanément. Pourtant, en les écoutant de près, le reproche se déplace. On part d'un « les interfaces libres sont laides », et l'on arrive à un « personne n'est chargé de les penser ». Cette sous-partie suit ce déplacement, en prenant le cas de FreeCAD, que nous avons pu documenter de l'intérieur, comme fil conducteur.
 
-Quand la chaîne de production casse (2.1), c’est souvent sur l’objet que l’on touche à chaque geste : l’interface. C’est aussi ce que nos enquêtés critiquent le plus spontanément. Pourtant, en les écoutant de près, le reproche se déplace. On part d’un « les interfaces libres sont laides », et l’on arrive à un « personne n’est chargé de les penser ». Cette partie suit ce déplacement. Elle demande d’où vient l’incohérence des interfaces libres : des outils eux-mêmes, de la licence, ou de la manière dont les projets se gouvernent ? Le cas de FreeCAD, que nous avons pu documenter de l’intérieur, sert de fil conducteur.
+#### Observation 1 : Des interfaces libres vues comme difficiles, parce qu'elles n'ont pas été conçues
 
-#### Un constat d’abord frontal, puis nuancé
+Le premier mouvement est celui du choc. Julia arrive dans une coopérative après une formation entièrement Adobe, et ce qui la frappe en premier est l'écart d'interface. Elle précise à propos de Scribus qu'il n'y a ni nuancier ni roue chromatique. Julien décrit le même inconfort avec GIMP, qui ne permettait pas, jusqu'à récemment, de déplacer deux calques en même temps. Jan C, lui, regrette l'absence de recherche dans les menus, comme l'aide de macOS qui surligne l'entrée cherchée. Trois enquêtés sur neuf au moins formulent ce type de critique.
 
-Le premier mouvement est celui du choc. Julia arrive dans une coopérative après une formation entièrement Adobe, et ce qui la frappe en premier est l’écart d’interface : « les logiciels libres ils sont pas très beaux quoi. Alors les interfaces elles sont assez vite difficiles à comprendre je pense et elles ont l’air très datées ». Elle précise à propos de Scribus que, « pour choisir des couleurs, t’as pas vraiment de nuancier ou de roue chromatique, il faut que tu crées toi-même ton nuancier ». Julien décrit le même inconfort avec GIMP : « jusqu’à il y a 6 mois on pouvait pas déplacer 2 calques en même temps […] Ça fait 20 ans que Photoshop sait faire ça ». Trois enquêtés sur neuf au moins formulent ce type de critique : Julia, Julien et Anne-Sophie, sur laquelle nous reviendrons. Mais le tableau se nuance vite. Les mêmes enquêtés sont élogieux sur d’autres outils : Julien juge qu’« Inkscape est un outil plus puissant qu’Illustrator de [son] point de vue », et Louis, qui travaille quasi exclusivement avec Penpot, ne ressent aucun manque : « quand on connaissait Figma, on trouvait ses marques dans Penpot ». Le problème tient donc moins au libre en général qu’à certains outils. Louis donne d’ailleurs une explication de cette réussite, qui est aussi sa limite : « il y a pas mal de logiciels libres qui veulent proposer une alternative justement à un logiciel populaire propriétaire et qui du coup essaie de copier une interface utilisateur assez proche pour éviter de perdre justement du monde ». Il précise toutefois que son « cœur de métier c’est pas le design non plus », ce qui invite à relativiser son jugement. Un projet qui copie un standard propriétaire échappe à la critique, mais au prix de sa différence.
+Le cas FreeCAD montre comment une telle interface se fabrique. Notre interlocuteur est ingénieur mécanique dans l'aéronautique et contributeur bénévole depuis trois à quatre ans. Il siège au groupe de travail sur l'interface sans être ni développeur ni designer de formation. Son diagnostic porte sur la cohérence : FreeCAD a été créé il y a vingt-cinq ans, mais n'a jamais été conçu comme un ensemble. Le mécanisme est celui d'une dette de cohérence : une fonctionnalité est intégrée dès lors que le code passe, sans regard sur l'ensemble, au point que deux fonctions différentes créent le même objet sans faire la même chose (les outils d'esquisse). Ce n'est donc pas un problème de goût, que l'on réglerait en repeignant l'interface, mais une conséquence de la façon dont les décisions se prennent : c'est le code qui décide, et personne ne chapeaute l'ensemble.
 
-Le point de comparaison compte aussi. L’ingénieur de FreeCAD estime que « FreeCAD c’est quand même mieux en termes d’interface que CATIA », standard industriel dont la version V5 date de 1998 ; ce qui lui manque tient aux « fonctionnalités métiers », non à l’interface. Enfin, plusieurs enquêtés déplacent la question. Anne-Sophie quitte le libre en devenant designeuse parce que « c’était pas à la hauteur », puis y revient, en évoquant le coût de l’enfermement dans les outils propriétaires et le fait que « les logiciels libres ont évolué ». Adélaïde est plus catégorique : « Ça prend pas plus de temps d’apprendre un logiciel libre plutôt qu’un autre, c’est le changement qui est long ». Eriol dit la même chose à sa façon : son choix « ne tenait pas à la difficulté d’usage, mais plutôt à la vitesse » acquise avec les années sur les outils Adobe. Jan C, lui, estime qu’il est aujourd’hui « presque invisible » qu’un produit soit open source ou non,
+Le groupe de travail tente de remettre de l'ordre, mais sa position est fragile : son rôle reste consultatif, même s'il est souvent suivi, et il est entièrement bénévole. Un système de design « avec des tokens », proposé dans le cadre d'une demande de financement, est à l'étude pour rationaliser le thème et l'organisation de l'interface ; il n'est pas, à ce jour, intégré.
 
-tout en reconnaissant que ce n’est « toujours pas parfait » : il regrette notamment l’absence d’une recherche dans les menus, comme l’aide de macOS qui surligne l’entrée cherchée (« je ne pense pas que ça existe dans un outil open source »). L’interface est donc un frein réel, mais pas toujours le premier : le coût du changement pèse autant que la difficulté de l’outil.
+Les autres entretiens décrivent le même mécanisme ailleurs : l'interface suit ce qui intéresse ceux qui codent. Julia observe qu'il y a peu de designers dans les contributions et beaucoup d'interfaces produites par des développeurs (elle précise qu'il s'agit d'une supposition). Eriol constate que les projets open source peinent à communiquer avec les designers parce qu'ils parlent le langage de l'ingénierie.
 
-#### FreeCAD : une interface qui n’a jamais été conçue
+##### Verbatims
 
-C’est ici que le cas FreeCAD prend sa valeur, car il montre comment une interface se fabrique. Notre interlocuteur est ingénieur mécanique dans l’aéronautique et contributeur bénévole depuis trois à quatre ans, après une première découverte du logiciel comme étudiant. Il est arrivé sur le projet en lisant les rapports de bugs sur GitHub, et il siège au groupe de travail sur l’interface sans être ni développeur ni designer de formation : il se dit lui-même « pas du tout un professionnel du design d’interface ». Son diagnostic est sans appel : « Le plus gros problème de l’interface de FreeCAD aujourd’hui, même si ça s’améliore, c’est la cohérence. Parce que FreeCAD, ça a été créé il y a 25 ans maintenant, mais ça n’a pas été conçu ».
+> « Le plus gros problème de l'interface de FreeCAD aujourd'hui, même si ça s'améliore, c'est la cohérence. Parce que FreeCAD, ça a été créé il y a 25 ans maintenant, mais ça n'a pas été conçu. »
+>
+> — **Ingénieur anonyme (FreeCAD)**
 
-Le mécanisme qu’il décrit est celui d’une dette de cohérence. « Quelqu’un arrive, propose une fonctionnalité, si du point de vue code ça passe […] elle va être intégrée. Mais sans aucun regard de la cohérence d’ensemble ». L’exemple qu’il donne est parlant : « pour créer un même objet finalement, il y a deux fonctions différentes qui font même pas la même chose » (il parle des outils de création d’esquisse). Ce n’est donc pas un problème de goût, que l’on réglerait en repeignant l’interface, mais une conséquence de la façon dont les décisions se prennent : c’est le code qui décide, et personne ne chapeaute l’ensemble.
+> « Quelqu'un arrive, propose une fonctionnalité, si du point de vue code ça passe […] elle va être intégrée. Mais sans aucun regard de la cohérence d'ensemble. »
+>
+> — **Ingénieur anonyme (FreeCAD)**
 
-Le groupe de travail tente de remettre de l’ordre, mais sa position est fragile. Son rôle « reste consultatif », même si « on est souvent suivis », et les groupes sont « 100 % bénévoles ». Un remède est à l’étude : un système de design « avec des tokens », proposé par un contributeur dans le cadre d’une demande de financement, qui rationaliserait le thème et l’organisation de l’interface, avec pour objectif « de remettre tout ça d’équerre ». Il a été discuté avec le groupe, mais il n’est pas, à ce jour, intégré à FreeCAD. Le guide de design du projet, lui, ne mentionne pas les tokens et classe encore le thème parmi les chantiers « en cours de développement ».
+> « Les logiciels libres ils sont pas très beaux quoi. Alors les interfaces elles sont assez vite difficiles à comprendre je pense et elles ont l'air très datées. »
+>
+> — **Julia**
 
-#### Un mécanisme qui n’est pas propre à FreeCAD
+> « Jusqu'à il y a 6 mois on pouvait pas déplacer 2 calques en même temps […] Ça fait 20 ans que Photoshop sait faire ça. »
+>
+> — **Julien Bidoret**
 
-Les autres entretiens décrivent le même mécanisme ailleurs : l’interface suit ce qui intéresse ceux qui codent. Julien le formule avec cynisme à propos de GIMP : « Personne les paye pour faire ce qu’ils ont envie de faire, autant qu’ils fassent ce qui les amuse ». Julia observe qu’il y a « pas beaucoup de designers qui travaillent sur les contributions » et « beaucoup d’interfaces qui sont produites par des développeurs », avant de préciser elle-même : « C’est une pure supposition ». Plus loin, elle en tire la conclusion : « c’est un monde de dev fait par des devs pour des devs et donc bah c’est hyper difficile d’y rentrer ». Jan D va dans le même sens : peu de logiciels open source sont développés « avec et pour des gens qui travaillent comme designers ou artistes », d’où des logiciels « plus proches d’une boîte à outils que d’un outil qui soutient votre flux de travail ». À cette absence s’ajoute un problème de langage. Eriol observe que « les projets open source ont beaucoup de mal à communiquer avec les designers parce qu’ils ont l’habitude de parler le langage de l’ingénierie », et prévient les designers qu’ils vivront « une expérience très difficile » où ils ne seront « pas vraiment respectés ni écoutés ». Anne-Sophie en donne une illustration concrète sur Penpot : l’export des images est « hyper galère », et le développeur ne peut pas récupérer facilement la taille de la police ou la couleur du texte, alors qu’elle avait préparé un design system complet. Face aux développeurs, la réaction est parfois brutale : « ils sont en mode
+> « C'est un monde de dev fait par des devs pour des devs et donc bah c'est hyper difficile d'y rentrer. »
+>
+> — **Julia**
 
-qu’est-ce que tu me fais chier avec ton padding ».
+> « Les projets open source ont beaucoup de mal à communiquer avec les designers parce qu'ils ont l'habitude de parler le langage de l'ingénierie. » (traduit de l'anglais)
+>
+> — **Eriol Fox**
 
-#### Contourner ou conquérir : deux stratégies de designers
+##### Cas d'usage : test comparatif Inkscape / Scribus
 
-Face à cette situation, deux stratégies émergent. La première est celle du contournement. Sans ses compétences en code, dit Anne-Sophie, « il y a plein de trucs, ça verrait jamais le jour parce que les devs voient pas l’importance de ce que je vais leur remonter en design » : elle modifie donc le CSS elle-même. Le code redevient ici un levier d’influence sur l’interface, ce qui renvoie à la première partie. La seconde est celle de la conquête. Jan C mise sur le fait que le designer doit « gagner le respect des développeurs », et que ce n’est « pas tant une question d’outils de design que de maintenir la communication ». Jan D nuance enfin la portée du constat : l’absence de collaboration entre designers et développeurs existe aussi hors du libre, et il l’attribue à des identités professionnelles distinctes, en citant Andrew Abbott (1981).
+Pour éprouver ces critiques, nous avons mené un test sur deux outils libres de la chaîne graphique.
 
-#### Ce que le terrain permet d’avancer
+**Protocole.** Scénario comparable : création d'un mini-dossier de deux pages, avec une couverture vectorielle sur Inkscape et une mise en page éditoriale sur Scribus. Critères d'évaluation : qualité, contrôle, gouvernance, licence, coût, temps, accessibilité, sobriété.
 
-Ces matériaux appuient trois hypothèses. D’abord, l’incohérence des interfaces libres est un effet de gouvernance (le code décide, personne ne pilote l’ensemble) et de langage d’ingénieur, bien plus qu’un effet de licence ; FreeCAD et GIMP l’illustrent. Ensuite, l’ergonomie dépend moins de la licence que de la présence de designers et d’un cadre de décision : Penpot et Inkscape nuancent le constat, mais ils sont bien perçus surtout parce qu’ils copient des standards propriétaires, ce qui les protège de la critique et limite leur originalité. Julia suppose d’ailleurs, tout en parlant de « pure supposition », qu’une partie minoritaire « se veut être subversif et […] ne veut pas ressembler au propriétaire », et qu’il y a des libristes qui « détestent » faire des équivalents d’outils propriétaires. Enfin, le designer qui sait coder contourne le problème, ce qui fait du capital-code un levier d’influence sur l’interface et non seulement une porte d’entrée.
+**Les deux outils.** Inkscape est un éditeur vectoriel, alternative directe à Adobe Illustrator ; son format natif est le SVG, lisible et pérenne. Il est soutenu par la Software Freedom Conservancy et publié sous licence GNU GPL v3. Scribus est un logiciel de mise en page (grilles, typographie, exports) ; son format .sla est un XML ouvert et la gestion des couleurs passe par LittleCMS. Il est publié sous licence GNU GPL v2+.
 
-Reste une question que FreeCAD laisse ouverte : tout ce travail repose sur des bénévoles et, à propos des subventions, « ça ne va pas chercher bien loin », au point qu’il n’est « même pas sûr qu’on puisse payer le minimum légal ». Qui peut se permettre de consacrer du temps à l’ergonomie ? C’est l’objet de la partie 3.
+**Hypothèses du test.** L'écosystème combiné Inkscape + Scribus permet un livrable professionnel à coût nul. Les formats ouverts renforcent le contrôle, mais exigent une adaptation des méthodes.
+
+**1. L'étape d'installation.** Inkscape s'installe par simple glisser-déposer d'un fichier .dmg dans les Applications : aucune friction apparente pour un utilisateur habitué aux logiciels propriétaires grand public. Scribus demande d'installer au préalable un logiciel tiers, Ghostscript, pour la gestion avancée du PostScript et du PDF. La barrière d'entrée est plus haute, et montre un fossé entre une logique purement technique et les attentes d'utilisateurs formés aux suites Adobe.
+
+:::figure
+![Installation de Ghostscript, prérequis de Scribus](images/test-installation-ghostscript.png)
+:::
+
+:::figure
+![Installation de Scribus par glisser-déposer](images/test-installation-scribus.png)
+
+![Installation d'Inkscape par glisser-déposer](images/test-installation-inkscape.png)
+
+Installation sur macOS : Ghostscript (prérequis de Scribus), puis Scribus et Inkscape.
+:::
+
+**2. Les problèmes rencontrés à l'usage.**
+
+| | Inkscape | Scribus |
+|---|---|---|
+| Couleurs et polices | Difficile d'obtenir les bonnes teintes pour l'impression (mode CMJN), contrairement à Illustrator. | Très strict sur les polices, plante parfois si une police ne lui convient pas. |
+| Fichiers | Les PDF et fichiers venant d'autres logiciels s'ouvrent mal : textes déplacés, calques parfois disparus. | Une image liée déplacée dans les dossiers casse le lien, et il devient difficile de retrouver le fil. |
+| Prise en main | Ralentit dès que le dessin devient complexe ou détaillé. | Interface peu intuitive : il faut s'accrocher pour comprendre comment tout fonctionne. |
+
+Le test confirme la hiérarchie décrite par les enquêtés : Inkscape est jugé solide, Scribus reste le maillon faible, dès l'installation.
+
+##### Bibliographie
+
+Superbloom, projet USER, *Literature Review: Research on Usability and Open Source Software* : l'ergonomie y est décrite comme reléguée après le code, de façon structurelle. Aria.dog, article sur GIMP cité par Jan D. Designers Éthiques.
+
+#### Observation 2 : Un constat à nuancer, et deux stratégies de designers
+
+Le tableau se nuance vite. Les mêmes enquêtés sont élogieux sur d'autres outils : Julien juge Inkscape plus puissant qu'Illustrator, et Louis, qui travaille quasi exclusivement avec Penpot, ne ressent aucun manque. Il en donne une explication, qui est aussi une limite : beaucoup de logiciels libres copient l'interface du logiciel propriétaire qu'ils remplacent pour ne pas perdre d'utilisateurs. Il précise toutefois que son cœur de métier n'est pas le design, ce qui invite à relativiser son jugement. Un projet qui copie un standard propriétaire échappe à la critique, mais au prix de sa différence.
+
+Le point de comparaison compte aussi : l'ingénieur de FreeCAD estime que l'interface de FreeCAD est meilleure que celle de CATIA V5, standard industriel datant de 1998 ; ce qui lui manque tient aux fonctionnalités métiers. Plusieurs enquêtés déplacent enfin la question vers le coût du changement : pour Adélaïde, apprendre un logiciel libre ne prend pas plus de temps qu'un autre, c'est le changement qui est long ; Eriol dit que son choix tenait moins à la difficulté qu'à la vitesse acquise avec les années sur les outils Adobe.
+
+Face à cette situation, deux stratégies émergent. La première est le **contournement** : Anne-Sophie, qui sait coder, modifie elle-même le CSS quand les développeurs ne voient pas l'importance de ses retours. Le code redevient un levier d'influence sur l'interface, ce qui renvoie à la partie 1. La seconde est la **conquête** : pour Jan C, le designer doit gagner le respect des développeurs, et c'est moins une question d'outils que de communication. Jan D nuance enfin la portée du constat : l'absence de collaboration entre designers et développeurs existe aussi hors du libre, et tient à des identités professionnelles distinctes (Abbott, 1981).
+
+##### Verbatims
+
+> « Quand on connaissait Figma, on trouvait ses marques dans Penpot. »
+>
+> — **Louis**
+
+> « Il y a pas mal de logiciels libres qui veulent proposer une alternative justement à un logiciel populaire propriétaire et qui du coup essaie de copier une interface utilisateur assez proche pour éviter de perdre justement du monde. »
+>
+> — **Louis**
+
+> « Inkscape est un outil plus puissant qu'Illustrator de mon point de vue. »
+>
+> — **Julien Bidoret**
+
+> « Ça prend pas plus de temps d'apprendre un logiciel libre plutôt qu'un autre, c'est le changement qui est long. »
+>
+> — **Adélaïde**
+
+> « Il y a plein de trucs, ça verrait jamais le jour parce que les devs voient pas l'importance de ce que je vais leur remonter en design. »
+>
+> — **Anne-Sophie**
+
+##### Appuis visuels
+
+:::grille 07
+:::
+
+##### Bibliographie
+
+Abbott, A. (1981), référence citée par Jan D sur les identités professionnelles (très probablement *Status and Strain in the Professions*). Open Source Design, réseau de designers, développeurs et militants pour l'utilisabilité des logiciels open source (opensourcedesign.net).
+
+##### Synthèse de la sous-partie 2.2
+
+Question soulevée : l'incohérence des interfaces libres vient-elle de l'outil, de la licence, ou de la culture de développement qui le produit ?
+
+- Hypothèse 7 (H7) : l'incohérence des interfaces libres est un effet de gouvernance (le code décide, personne ne pilote l'ensemble) et de langage d'ingénieur, bien plus qu'un effet de licence ; FreeCAD et GIMP l'illustrent.
+- Hypothèse 8 (H8) : l'ergonomie dépend moins de la licence que de la présence de designers et d'un cadre de décision. Penpot et Inkscape nuancent le constat, mais ils sont bien perçus surtout parce qu'ils copient des standards propriétaires, ce qui les protège de la critique et limite leur originalité.
+
+Le designer qui sait coder contourne le problème : le capital-code devient un levier d'influence sur l'interface, et non seulement une porte d'entrée. Reste une question que FreeCAD laisse ouverte : tout ce travail repose sur des bénévoles. Qui peut se permettre de consacrer du temps à l'ergonomie ? C'est l'objet de la partie 3.
 
 ##### Note sur les sources
 
-verbatims issus de transcriptions automatiques, légèrement nettoyés (hésitations retirées, coupes signalées par […]). Les citations de Jan C, Jan D et Eriol sont traduites de l’anglais par nos soins.
-
-##### Références
-
-- Abbott, A. (1981). Référence citée par Jan D à propos des identités professionnelles. Il s’agit très probablement de « Status and Strain in the Professions ».
-- Aria.dog. Article sur GIMP cité par Jan D à propos de logiciels « plus proches d’une boîte à outils » : https://aria.dog/barks/gnu-imp-manipulation-program/.
-- Designers Éthiques. Association à but non lucratif de recherche-action sur les pratiques de design et de technologie responsables : https://designersethiques.org.
-- Open Source Design. Réseau de designers, développeurs et militants pour l’amélioration de l’utilisabilité des logiciels open source, fondé en 2015 : https://opensourcedesign.net.
-- Superbloom, projet USER (Usable Software Ecosystem Research). « Literature Review : Research on Usability and Open Source Software » : https://user-project.superbloom.design/process/literature-review/. Recherche menée de septembre 2022 à mai 2023 et financée par la fondation Alfred P. Sloan. Le projet porte sur les logiciels scientifiques, mais cette revue de littérature traite l’open source en général ; elle n’indique ni auteur ni date.
+Verbatims issus de transcriptions automatiques, légèrement nettoyés (hésitations retirées, coupes signalées par […]). Les citations de Jan C, Jan D et Eriol sont traduites de l'anglais par nos soins.

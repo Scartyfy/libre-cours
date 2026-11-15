@@ -14,6 +14,7 @@
       <nav class="onglets" id="onglets">
         <button class="w95 petit actif" data-vue="carte">Cartographie</button>
         <button class="w95 petit" data-vue="personnes">Enquêté·es</button>
+        <button class="w95 petit" data-vue="grille">Grille</button>
         <button class="w95 petit" data-vue="dossier">Dossier</button>
         <button class="w95 petit" data-vue="sources">Sources</button>
       </nav>
@@ -53,6 +54,15 @@
         <h1 class="titre-vt">Les neuf entretiens</h1>
         <p class="sous-titre">Grille de codage résumée : porte d'entrée, statut, forme de contribution et position sur l'IA.</p>
         <div class="grille-personnes" id="grille-personnes"></div>
+      </div>
+    </section>
+
+    <!-- Grille de codage -->
+    <section class="vue" id="vue-grille" hidden>
+      <div class="personnes-zone scroll">
+        <h1 class="titre-vt">Grille de codage</h1>
+        <p class="sous-titre">Une même grille de douze dimensions, en trois blocs, appliquée aux neuf entretiens pour comparer les trajectoires, les usages et les points de friction.</p>
+        <div class="texte" id="grille-complete"></div>
       </div>
     </section>
 

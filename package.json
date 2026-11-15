@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Enquête SHS sur le design et les logiciels libres, livrée sous forme d'installateur.",
   "main": "src/main.js",
-  "author": "Théa Henny, Alec Mignot, Alann Samson, Arthur Chauvin, Joschka Mayer",
+  "author": "Alann Samson, Alec Mignot, Arthur Chauvin, Bastien Meunier, Joschka Mayer, Théa Henny",
   "license": "GPL-3.0-or-later",
   "scripts": {
     "start": "electron .",

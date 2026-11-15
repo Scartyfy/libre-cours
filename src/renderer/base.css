@@ -129,3 +129,31 @@ button, input, a, label, select, textarea, .scroll, [data-nodrag] { -webkit-app-
 .entretien p > em:only-child { color: var(--encre-2); }
 .entretien code { font-family: var(--mono); font-size: 10.5px; color: var(--encre-3); background: none; }
 .entretien p strong:first-child { color: var(--bleu); }
+
+/* ---------- Figures, grille de codage, carte ---------- */
+.figure { margin: 14px 0 18px; padding: 0; }
+.figure figcaption { margin-top: 6px; font-size: 11px; color: var(--encre-3); }
+.texte img { max-width: 100%; display: block; border: 1px solid var(--trait); background: #fff; }
+.figure p { margin: 0 0 8px; }
+.texte table.grille { font-size: 11.5px; line-height: 1.45; }
+.texte table.grille th { font-size: 10px; vertical-align: bottom; }
+.texte table.grille td { padding: 6px 8px; }
+.num-dim { font-family: var(--vt); font-size: 17px; color: var(--bleu); letter-spacing: 0; }
+.grille-defile { margin: 10px 0 18px; border: 1px solid var(--trait); background: #fff; }
+.texte table.grille-complete { width: max-content; margin: 0; }
+.texte table.grille-complete th, .texte table.grille-complete td { width: 150px; min-width: 150px; }
+.texte table.grille-complete td.dim, .texte table.grille-complete th:first-child { width: 190px; min-width: 190px; position: sticky; left: 0; background: var(--gris); z-index: 1; font-weight: 500; }
+.texte table.grille-complete tr.bloc-ligne td { background: var(--bleu); color: #fff; font-family: var(--vt); font-size: 18px; padding: 4px 8px; position: static; }
+.dimensions { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--encre); margin: 10px 0 16px; font-size: 11.5px; }
+.dim-bloc { padding: 10px 12px; border-right: 1px solid var(--encre); line-height: 1.6; }
+.dim-bloc:last-child { border-right: 0; }
+.dim-titre { font-weight: 600; margin-bottom: 4px; }
+.carte-statique { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--trait); font-family: var(--mono); }
+.carte-statique .axe { stroke: var(--encre); stroke-width: 1.5; }
+.carte-statique .grille { stroke: var(--trait); stroke-dasharray: 2 5; }
+.carte-statique .lib-axe { font-size: 10.5px; letter-spacing: .12em; fill: var(--encre-2); text-transform: uppercase; }
+.carte-statique .point text { font-size: 12px; }
+.carte-statique .point .etq { font-size: 10px; }
+.carte-statique .pastille { stroke: #fff; stroke-width: 2; }
+.legende-carte { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.texte .figure img + img { margin-top: 8px; }

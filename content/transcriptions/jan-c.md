@@ -1,6 +1,6 @@
 # Entretien — Jan C. Borchardt
 
-*octobre 2026 · en anglais*
+*octobre 2026 · visio, en anglais · mené par Joschka Mayer*
 
 **Jan C. Borchardt**
 
