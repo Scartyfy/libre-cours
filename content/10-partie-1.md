@@ -68,7 +68,7 @@ D'une part, la porte d'entrée « douce » : Jan C (Design Lead chez Nextclou
 :::grille 03 09
 :::
 
-La grille montre que la contribution ne suit pas le capital-code : l'ingénieur de FreeCAD, sans aucune compétence de développement, contribue à l'interface, tandis que Louis, développeur, ne déclare aucune contribution.
+La grille montre que la contribution ne suit pas le capital-code : l'ingénieur de FreeCAD, sans aucune compétence de développement, contribue à l'interface, tandis que Louis, développeur, ne déclare aucune contribution.
 
 ##### Synthèse de la sous-partie 1.1
 
@@ -80,11 +80,13 @@ Question soulevée : le code est-il une condition d'accès absolue à la contri
 
 ### 1.2 Capital-code et politisation
 
+Nous appelons « capital-code » le niveau de compétence technique d'un designer : savoir lire, écrire ou modifier du code (HTML/CSS, scripts, Git), de la simple retouche à la programmation. La « politisation » désigne le degré de conviction avec lequel il ou elle aborde le libre, d'un usage purement utilitaire (l'outil comme instrument de travail) à une position militante (le libre comme engagement politique).
+
 #### Observation 1 : Une cartographie dispersée entre maîtrise technique et engagement militant
 
 En croisant le niveau de maîtrise technique (capital-code, en abscisse, de faible à fort) et le degré de politisation (de l'usage purement utilitaire à la position militante, en ordonnée), notre corpus de 9 répondants montre une forte dispersion.
 
-- En haut à droite (fort capital-code / forte politisation), on retrouve des profils en « surplomb » comme Julien (designer-développeur et enseignant très engagé), Eriol (militante pour la confidentialité / sécurité, maîtrisant HTML/CSS/Git) et Jan C (militant de longue date pour le design libre, à l'aise sur GitHub et le prototypage par code / IA).
+- En haut à droite (fort capital-code / forte politisation), on retrouve des profils en « surplomb » comme Julien (designer-développeur et enseignant très engagé), Eriol (engagé·e pour la confidentialité et la sécurité, maîtrisant HTML/CSS/Git) et Jan C (militant de longue date pour le design libre, à l'aise sur GitHub et le prototypage par code / IA).
 
 - En bas à droite (fort capital-code / approche plus pragmatique ou confort), Louis et Jan D maîtrisent parfaitement le code et les formats texte brut, avec une pratique fluide et installée.
 
@@ -97,7 +99,7 @@ En croisant le niveau de maîtrise technique (capital-code, en abscisse, de faib
 ##### Appuis visuels
 
 :::carte
-Cartographie des neuf enquêté·es : capital-code (abscisse) et degré de politisation (ordonnée).
+Cartographie des neuf enquêté·es : capital-code (abscisse) et degré de politisation (ordonnée).
 :::
 
 #### Observation 2 : La souffrance et la frustration naissent du déficit de code, pas du manque de conviction
@@ -135,8 +137,8 @@ Superbloom (projet USER, Literature Review) : documente comment l'ergonomie et 
 
 ##### Synthèse de la sous-partie 1.2
 
-Question soulevée : la barrière qui freine l'investissement des designers dans les communs numériques est-elle d'ordre idéologique ou structurellement technique ?
+Question soulevée : qu'est-ce qui limite la contribution des designers aux projets libres : leur niveau de compétence technique (capital-code) ou leur degré de conviction politique ?
 
-- Hypothèse 3 (H3) : le déficit de contribution et le sentiment d'illégitimité tiennent beaucoup plus au déficit de « capital-code » (et à l'opacité des outils de collaboration comme Git) qu'à un manque de conviction militante.
+- Hypothèse 3 (H3) : le déficit de contribution et le sentiment d'illégitimité (ne pas se sentir autorisé·e à contribuer, comme Adélaïde qui n'a pu entrer dans un premier projet qu'avec « quelqu'un qui se sentait plus légitime ») tiennent beaucoup plus au déficit de « capital-code » (et à l'opacité des outils de collaboration comme Git) qu'à un manque de conviction militante.
 
 - Hypothèse 4 (H4) : la politisation n'est pas corrélée au niveau de code : on observe des profils très politisés et très techniques (Julien, Eriol), des profils très politisés mais techniquement limités et donc frustrés (Julia), et des profils peu politisés et non-codeurs (Anonyme).
