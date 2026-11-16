@@ -61,36 +61,41 @@ button, input, a, label, select, textarea, .scroll, [data-nodrag], svg { -webkit
 a { color: var(--bleu); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 a:hover { background: var(--bleu-clair); }
 
-/* ---------- Le cœur de l'enquête : serif, hiérarchie marquée ---------- */
-.texte { font-family: var(--serif); font-size: 16px; line-height: 1.55; color: var(--encre); }
-.texte p { margin: 0 0 .75em; }
-.texte ul, .texte ol { margin: 0 0 .8em; padding-left: 1.2em; }
-.texte li { margin: 0 0 .35em; }
+/* ---------- Texte (même police que la version précédente : Plex Mono) ---------- */
+.texte { font-family: var(--mono); font-size: 13.5px; line-height: 1.65; color: var(--encre); }
+.texte p { margin: 0 0 .8em; }
+.texte ul, .texte ol { margin: 0 0 .8em; padding-left: 1.3em; }
+.texte li { margin: 0 0 .4em; }
 .texte li > p { margin: 0; }
 .texte strong { font-weight: 600; }
-.texte em { font-style: italic; }
-.texte h1 { font-family: var(--vt); font-weight: 400; font-size: 44px; line-height: .95; color: var(--bleu); margin: 0 0 .4em; }
-.texte h2 { font-family: var(--vt); font-weight: 400; font-size: 46px; line-height: .95; color: var(--bleu); margin: 1.6em 0 .5em; padding-top: .5em; border-top: 3px solid var(--encre); }
+.texte h1 { font-family: var(--vt); font-weight: 400; font-size: 40px; line-height: .95; color: var(--bleu); margin: 0 0 .4em; }
+.texte h2 { font-family: var(--vt); font-weight: 400; font-size: 42px; line-height: .95; color: var(--bleu); margin: 1.6em 0 .5em; padding-top: .5em; border-top: 3px solid var(--encre); }
 .texte h2:first-child { margin-top: 0; }
-.texte h3 { font-family: var(--serif); font-weight: 600; font-size: 25px; line-height: 1.2; margin: 1.6em 0 .5em; }
-.texte h4 { font-family: var(--serif); font-weight: 600; font-size: 19px; line-height: 1.3; margin: 1.5em 0 .4em; padding-left: 12px; border-left: 4px solid var(--bleu); }
+.texte h3 { font-family: var(--mono); font-weight: 600; font-size: 18px; line-height: 1.3; margin: 1.6em 0 .5em; }
+.texte h4 { font-family: var(--mono); font-weight: 600; font-size: 14.5px; line-height: 1.4; margin: 1.5em 0 .5em; padding-left: 10px; border-left: 4px solid var(--bleu); }
 .texte h5 { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); margin: 1.4em 0 .5em; }
-.texte h2 + p > em:only-child, .texte h3 + p > em:only-child { color: var(--encre-2); font-size: 17px; }
 
-/* Verbatims : pas d'encadré, un filet et une attribution */
-.texte blockquote { margin: .7em 0 1em; padding: 0 0 0 16px; border-left: 2px solid var(--encre); font-size: 15.5px; }
+/* Corps du texte de la partie Dossier uniquement : serif, plus lisible (titres inchangés) */
+#lecture p, #lecture li, #lecture blockquote { font-family: var(--serif); font-size: 16px; line-height: 1.6; }
+#lecture figcaption, #lecture .attribution, #lecture table, #lecture .dimensions, #lecture .chaine, #lecture .legende-carte { font-family: var(--mono); }
+#lecture p.attribution { font-size: 11.5px; line-height: 1.5; }
+
+/* Verbatims : texte blanc sur fond bleu */
+.texte blockquote { margin: .7em 0 1em; padding: 0 0 0 16px; border-left: 2px solid var(--encre); }
 .texte blockquote p { margin: 0 0 .3em; }
-.texte blockquote .attribution { font-family: var(--mono); font-size: 11.5px; color: var(--encre-2); }
-.texte blockquote .attribution strong { font-weight: 600; color: var(--encre); }
-.date-verbatim { color: var(--encre-3); }
-.lien-entretien { font-family: var(--mono); }
+.texte blockquote.verbatim-cite { background: var(--bleu); color: #fff; border: 0; padding: 14px 18px 12px; }
+.texte blockquote.verbatim-cite .attribution { font-family: var(--mono); font-size: 11.5px; color: #cfcdff; margin-top: 8px; }
+.texte blockquote.verbatim-cite .attribution strong { color: #fff; font-weight: 600; }
+.texte blockquote.verbatim-cite a { color: #fff; }
+.texte blockquote.verbatim-cite a:hover { background: rgba(255,255,255,.15); }
+.date-verbatim { opacity: .85; }
 
 /* Question et hypothèses : identité propre */
-.texte p.question { font-style: italic; font-size: 17px; margin: .4em 0 .9em; }
+.texte p.question { font-style: italic; margin: .4em 0 .9em; }
 .question-etiquette { font-family: var(--vt); font-style: normal; font-size: 19px; color: #fff; background: var(--encre); padding: 0 6px; margin-right: 8px; }
 .texte ul.hypotheses { list-style: none; padding: 0; margin: .4em 0 1.2em; }
 .texte li.hypothese { position: relative; padding: 2px 0 2px 58px; margin: 0 0 .7em; min-height: 30px; }
-.texte li.hypothese::before { content: attr(data-h); position: absolute; left: 0; top: 2px; width: 46px; height: 26px; display: grid; place-items: center; background: var(--bleu); color: #fff; font-family: var(--vt); font-size: 21px; line-height: 1; }
+.texte li.hypothese::before { content: attr(data-h); position: absolute; left: 0; top: 2px; width: 46px; height: 26px; display: grid; place-items: center; background: var(--encre); color: #fff; font-family: var(--vt); font-size: 21px; line-height: 1; }
 
 .texte table { border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: 12px; margin: .4em 0 1em; }
 .texte th { text-align: left; font-weight: 500; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--encre-2); border-bottom: 2px solid var(--encre); padding: 5px 8px; vertical-align: bottom; }
@@ -134,7 +139,7 @@ a:hover { background: var(--bleu-clair); }
 .chaine-fleche { align-self: center; font-family: var(--vt); font-size: 26px; color: var(--encre-3); padding: 0 8px; }
 
 /* Transcriptions */
-.entretien { font-size: 15px; }
+.entretien { font-size: 13.5px; }
 .entretien p > em:only-child { color: var(--encre-2); }
 .entretien code { font-family: var(--mono); font-size: 10.5px; color: var(--encre-3); background: none; }
 .entretien p > strong:first-child { font-family: var(--mono); font-size: 12px; color: var(--bleu); }

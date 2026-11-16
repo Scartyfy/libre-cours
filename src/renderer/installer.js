@@ -144,7 +144,6 @@
           <div class="phases" id="phases">${phases.map((p, k) => `<div class="phase" data-p="${k}">${String(k + 1).padStart(2, '0')} ${p}</div>`).join('')}</div>
           <div class="statut"><span id="statut-fichier">…</span><span id="compteur"></span></div>
           <div class="journal" id="journal"></div>
-          <div class="commandes-install"><button class="w95 petit" id="avance">${T('avance')}</button></div>
         </div>`;
       $('#pied-info').textContent = '';
       lancerInstallation();
@@ -159,11 +158,9 @@
           <ul class="fin-liste">${comp}</ul>
           <p class="chapo">${T('finSuite')}</p>
           <div class="fin-options">
-            <label><input type="checkbox" id="opt-lancer" ${etat.lancer ? 'checked' : ''}> ${echapper(T('lancer')(projet.nom))}</label>
             <label><input type="checkbox" id="opt-dossier" ${etat.ouvrirDossier ? 'checked' : ''}> ${T('ouvrirDossier')}</label>
           </div>
         </div>`;
-      $('#opt-lancer').onchange = e => { etat.lancer = e.target.checked; };
       $('#opt-dossier').onchange = e => { etat.ouvrirDossier = e.target.checked; };
       $('#pied-info').textContent = T('merci');
     },
@@ -174,20 +171,24 @@
   function detailComposant() {
     const c = projet.composants.find(x => x.id === etat.selection);
     const el = $('#plan-detail');
+    el.scrollTop = 0;
     if (c.dossier === 'transcriptions') {
-      el.innerHTML = `<h3>${echapper(c.titre)}</h3><div class="resume-texte">${enquetes.personnes.map(p => `<div class="sous-partie"><h4>${echapper(p.nom)}</h4><div class="discret">${echapper(LC.infosEntretien(p.id, ctx))}</div></div>`).join('')}</div>`;
+      el.innerHTML = `<h3>${echapper(c.titre)}</h3>` + enquetes.personnes.map((p, k) => `<div class="sous-partie"><span class="sp-num">${String(k + 1).padStart(2, '0')}</span><div><h4>${echapper(p.nom)}</h4><div class="discret">${echapper(LC.infosEntretien(p.id, ctx))}</div></div></div>`).join('');
       return;
     }
-    const md = fichiers[c.fichier] || '';
-    const plan = planPartie(md);
-    if (!plan.sous.some(s => s.question)) {
-      el.innerHTML = `<h3>${echapper(plan.titre || c.titre)}</h3>` + plan.sous.map(s => `<div class="sous-partie"><h4>${echapper(s.titre)}</h4></div>`).join('');
-      return;
-    }
-    el.innerHTML = `<h3>${echapper(plan.titre)}</h3>${plan.intro ? `<p class="intro">${echapper(plan.intro)}</p>` : ''}` +
-      plan.sous.map(s => `<div class="sous-partie"><h4>${echapper(s.titre)}</h4>
-        ${s.question ? `<p class="q"><span class="question-etiquette">${T('question')}</span>${echapper(s.question)}</p>` : ''}
-        ${s.hypotheses.length ? `<div class="badges">${s.hypotheses.map(h => `<span class="badge-h">${h}</span>`).join('')}</div>` : ''}</div>`).join('');
+    const plan = planPartie(fichiers[c.fichier] || '');
+    const avecQuestions = plan.sous.some(s => s.question);
+    el.innerHTML = `<h3>${echapper(plan.titre || c.titre)}</h3>${plan.intro ? `<p class="intro">${echapper(plan.intro)}</p>` : ''}` +
+      (avecQuestions
+        ? plan.sous.map(s => {
+            const m = s.titre.match(/^(\d\.\d)\s+(.*)$/);
+            return `<div class="sous-partie"><span class="sp-num">${m ? m[1] : ''}</span><div>
+              <h4>${echapper(m ? m[2] : s.titre)}</h4>
+              ${s.question ? `<p class="q"><span class="question-etiquette">${T('question')}</span>${echapper(s.question)}</p>` : ''}
+              ${s.hypotheses.length ? `<ul class="hyp-liste">${s.hypotheses.map(h => `<li><span class="badge-h">${h.h}</span><span>${echapper(h.texte)}</span></li>`).join('')}</ul>` : ''}
+            </div></div>`;
+          }).join('')
+        : `<ul class="simple">${plan.sous.map(s => `<li>${echapper(s.titre)}</li>`).join('')}</ul>`);
   }
 
   // ---------- Installation réelle, journal affiché en grand ----------
@@ -202,9 +203,7 @@
     etat.resultat = res;
     const fichiersE = res.ecrits;
     const phaseDe = f => f.startsWith('transcriptions/') ? 4 : f.startsWith('images/') ? 3 : f.startsWith('donnees/') ? 2 : /^(LISEZMOI|LICENCE)/.test(f) ? 0 : 1;
-    let vitesse = 1;
-    $('#avance').onclick = () => { vitesse = vitesse === 1 ? 6 : 1; $('#avance').textContent = vitesse === 1 ? T('avance') : T('normale'); };
-    const attendre = ms => new Promise(r => setTimeout(r, ms / vitesse));
+    const attendre = ms => new Promise(r => setTimeout(r, ms));
     const ko = o => `${(o / 1024).toFixed(1).replace('.', langue === 'fr' ? ',' : '.')} ${langue === 'fr' ? 'Ko' : 'KB'}`;
     for (let k = 0; k < fichiersE.length; k++) {
       if (etat.i !== 4) return;
@@ -213,10 +212,10 @@
       $('#statut-fichier').textContent = `${T('ecriture')} : ${f.fichier}`;
       $('#compteur').textContent = `${T('fichier')} ${k + 1}/${fichiersE.length} · ${Math.round(((k + 1) / fichiersE.length) * 100)} %`;
       ligne('l-fichier', `→ ${f.fichier}  (${ko(f.octets)})`);
-      if (f.apercu) for (const l of f.apercu) { ligne('l-apercu', '  │ ' + l.slice(0, 110)); await attendre(55); }
-      else { ligne('l-apercu', '  │ [binaire / binary]'); await attendre(140); }
+      if (f.apercu) for (const l of f.apercu) { ligne('l-apercu', '  │ ' + l.slice(0, 110)); await attendre(40); }
+      else { ligne('l-apercu', '  │ [binaire / binary]'); await attendre(90); }
       ligne('l-ok', '  ✓ OK');
-      await attendre(120);
+      await attendre(80);
     }
     document.querySelectorAll('.phase').forEach(p => { p.classList.remove('en-cours'); p.classList.add('faite'); });
     ligne('l-cmd', `$ ${T('termine')} ${fichiersE.length} ${T('fichier')}s → ${etat.dossier}`);
@@ -229,7 +228,7 @@
     const id = ETAPES[etat.i];
     const prec = $('#btn-precedent'), suiv = $('#btn-suivant'), ann = $('#btn-annuler');
     prec.textContent = T('precedent');
-    suiv.textContent = id === 'composants' ? T('installer') : id === 'fin' ? T('terminer') : T('suivant');
+    suiv.textContent = id === 'composants' ? T('installer') : id === 'fin' ? T('lancerBtn') : T('suivant');
     prec.disabled = etat.i === 0 || id === 'installation' || id === 'fin';
     suiv.disabled = (id === 'licence' && !etat.licenceAcceptee) || (id === 'installation' && !etat.installee);
     ann.disabled = id === 'fin' || etat.enCours;
@@ -242,7 +241,7 @@
   }
   async function terminer() {
     if (etat.ouvrirDossier && etat.resultat) await api.ouvrirDossier(etat.dossier);
-    if (etat.lancer) api.lancerApp(); else api.fenetre('fermer');
+    api.lancerApp();
   }
   $('#btn-suivant').onclick = () => { if ($('#btn-suivant').disabled) return; ETAPES[etat.i] === 'fin' ? terminer() : aller(etat.i + 1); };
   $('#btn-precedent').onclick = () => { if (!$('#btn-precedent').disabled) aller(etat.i - 1); };

@@ -8,7 +8,7 @@
 .vue { position: absolute; inset: 0; }
 .vue[hidden] { display: none !important; }
 .titre-vt { font-family: var(--vt); font-weight: 400; font-size: 42px; line-height: .95; color: var(--bleu); margin: 0 0 6px; }
-.sous-titre { margin: 0; font-family: var(--serif); font-size: 15.5px; color: var(--encre-2); line-height: 1.5; max-width: 64ch; }
+.sous-titre { margin: 0; font-size: 13.5px; color: var(--encre-2); line-height: 1.5; max-width: 64ch; }
 .zone { position: absolute; inset: 0; padding: 26px 32px 40px; }
 .zone-texte { max-width: 760px; margin: 0 auto; }
 
@@ -39,15 +39,16 @@
 .fiche { border-left: 1px solid var(--encre); padding: 22px 22px 30px; }
 .fiche-vide { margin-top: 40%; text-align: center; color: var(--encre-3); font-family: var(--vt); font-size: 24px; line-height: 1.1; }
 .fiche-nom { font-family: var(--vt); font-weight: 400; font-size: 46px; line-height: .9; color: var(--bleu); margin: 0 0 6px; }
-.fiche-role { font-family: var(--serif); font-size: 15.5px; color: var(--encre-2); margin: 0 0 6px; line-height: 1.4; }
+.fiche-role { font-size: 13.5px; color: var(--encre-2); margin: 0 0 6px; line-height: 1.4; }
 .fiche-entretien { font-size: 12px; margin: 0 0 16px; line-height: 1.5; }
 .fiche h3 { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); margin: 20px 0 8px; }
 .trait-bloc { margin-top: 10px; padding: 2px 0; border-bottom: 2px solid var(--bleu); color: var(--bleu); font-family: var(--vt); font-size: 18px; }
 .trait { display: grid; grid-template-columns: 128px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--trait); font-size: 12px; line-height: 1.45; }
 .trait .etiquette { font-size: 10px; letter-spacing: .06em; }
-.trait .valeur { font-family: var(--serif); font-size: 14px; }
-.citation { font-family: var(--serif); font-size: 15px; line-height: 1.5; margin: 0 0 14px; padding-left: 12px; border-left: 2px solid var(--encre); }
-.citation .meta { display: block; font-family: var(--mono); font-size: 11px; color: var(--encre-2); margin-top: 4px; }
+.trait .valeur { font-size: 12.5px; }
+.citation { font-size: 13px; line-height: 1.55; margin: 0 0 12px; padding: 12px 14px; background: var(--bleu); color: #fff; }
+.citation .meta { display: block; font-size: 11px; color: #cfcdff; margin-top: 6px; }
+.citation a { color: #fff; }
 
 /* Lecteur d'entretien */
 .lecteur { position: fixed; inset: 0; z-index: 40; background: rgba(10, 8, 80, .3); -webkit-app-region: no-drag; }

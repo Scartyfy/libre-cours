@@ -21,10 +21,10 @@
 .visuel .legende { margin-top: 8px; font-family: var(--vt); font-size: 20px; color: var(--bleu); line-height: 1; }
 .colonne { min-height: 0; display: flex; flex-direction: column; }
 .titre-vt { font-family: var(--vt); font-weight: 400; font-size: 40px; line-height: .95; color: var(--bleu); margin: 0 0 8px; }
-.chapo { font-family: var(--serif); font-size: 15.5px; color: var(--encre-2); line-height: 1.5; margin: 0 0 14px; max-width: 70ch; }
+.chapo { font-size: 13.5px; color: var(--encre-2); line-height: 1.5; margin: 0 0 14px; max-width: 70ch; }
 .lecture-zone { flex: 1; min-height: 0; padding: 14px 4px 14px 0; border-top: 1px solid var(--encre); border-bottom: 1px solid var(--encre); }
 .lecture-zone.texte h1 { font-size: 34px; }
-.lecture-zone.texte h2 { font-size: 30px; border: 0; padding: 0; margin: 0 0 .4em; color: var(--encre); font-family: var(--serif); font-weight: 600; font-size: 20px; letter-spacing: .02em; }
+.lecture-zone.texte h2 { font-size: 30px; border: 0; padding: 0; margin: 0 0 .4em; color: var(--encre); font-family: var(--mono); font-weight: 600; font-size: 16px; letter-spacing: .02em; }
 
 .choix { display: flex; flex-direction: column; gap: 6px; padding: 12px 2px 0; }
 .choix label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
@@ -39,7 +39,7 @@ input[type=radio], input[type=checkbox] { accent-color: var(--bleu); width: 14px
 .mesure { padding: 12px 0; }
 .mesure .chiffre { font-family: var(--vt); font-size: 48px; line-height: .9; color: var(--bleu); }
 .mesure .etiquette { margin-top: 6px; display: block; }
-.note-dossier { margin-top: 16px; font-family: var(--serif); font-size: 15px; line-height: 1.55; color: var(--encre-2); max-width: 70ch; }
+.note-dossier { margin-top: 16px; font-size: 13px; line-height: 1.55; color: var(--encre-2); max-width: 70ch; }
 
 /* Composants = plan de l'enquête */
 .plan { display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 0; flex: 1; border-top: 1px solid var(--encre); border-bottom: 1px solid var(--encre); }
@@ -52,16 +52,18 @@ input[type=radio], input[type=checkbox] { accent-color: var(--bleu); width: 14px
 .noeud .lib { flex: 1; min-width: 0; }
 .noeud .poids { font-size: 10.5px; color: var(--encre-3); white-space: nowrap; }
 .noeud input { margin-top: 2px; flex: none; }
-.plan-detail { padding: 6px 0 12px 24px; overflow: auto; }
-.plan-detail h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.25; margin: 6px 0 6px; }
-.plan-detail .intro { font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--encre-2); margin: 0 0 16px; line-height: 1.5; }
-.sous-partie { padding: 12px 0; border-top: 1px solid var(--trait); }
-.sous-partie h4 { font-family: var(--serif); font-weight: 600; font-size: 17px; margin: 0 0 6px; }
-.sous-partie .q { font-family: var(--serif); font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+.plan-detail { padding: 4px 4px 16px 24px; overflow: auto; user-select: text; }
+.plan-detail h3 { font-family: var(--vt); font-weight: 400; font-size: 30px; line-height: 1; color: var(--bleu); margin: 8px 0 8px; }
+.plan-detail .intro { font-size: 13.5px; line-height: 1.6; color: var(--encre-2); margin: 0 0 10px; }
+.sous-partie { display: grid; grid-template-columns: 52px 1fr; gap: 4px 12px; padding: 14px 0; border-top: 1px solid var(--trait); }
+.sous-partie .sp-num { font-family: var(--vt); font-size: 30px; line-height: .9; color: var(--bleu); }
+.sous-partie h4 { font-weight: 600; font-size: 14px; line-height: 1.4; margin: 0 0 8px; }
+.sous-partie .q { font-size: 13.5px; line-height: 1.6; margin: 0 0 10px; }
 .sous-partie .q .question-etiquette { font-size: 17px; }
-.badges { display: flex; flex-wrap: wrap; gap: 4px; }
-.badge-h { font-family: var(--vt); font-size: 19px; line-height: 1; padding: 3px 6px 2px; background: var(--bleu); color: #fff; }
-.plan-detail .resume-texte { font-family: var(--serif); font-size: 15px; line-height: 1.55; }
+.hyp-liste { list-style: none; padding: 0; margin: 0; }
+.hyp-liste li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; margin: 0 0 8px; font-size: 13px; line-height: 1.5; }
+.badge-h { font-family: var(--vt); font-size: 19px; line-height: 1; height: 22px; display: grid; place-items: center; background: var(--encre); color: #fff; }
+.plan-detail .simple li { margin: 0 0 6px; font-size: 13.5px; }
 
 /* Installation : le journal réel en grand */
 .installation { display: flex; flex-direction: column; min-height: 0; flex: 1; }
@@ -80,7 +82,7 @@ input[type=radio], input[type=checkbox] { accent-color: var(--bleu); width: 14px
 .commandes-install { display: flex; gap: 8px; margin-top: 10px; }
 
 /* Fin */
-.fin-liste { font-family: var(--serif); font-size: 15.5px; line-height: 1.6; margin: 0 0 14px; padding-left: 1.2em; }
+.fin-liste { font-size: 13.5px; line-height: 1.6; margin: 0 0 14px; padding-left: 1.2em; }
 .fin-options { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--encre); margin-top: auto; }
 .fin-options label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 

@@ -20,7 +20,7 @@
       fichier: 'fichier', ecriture: 'Écriture', termine: 'Installation terminée.', avance: 'Avance rapide', normale: 'Vitesse normale',
       finTitre: n => `${n} est installé`, finChapo: d => `Les sources de l’enquête ont été copiées dans ${d}.`,
       finSuite: 'L’application va s’ouvrir : vous y lirez le dossier complet, puis la cartographie des enquêté·es, la grille de codage et les sources.',
-      lancer: n => `Lancer ${n}`, ouvrirDossier: 'Ouvrir le dossier installé', merci: 'Merci aux neuf personnes enquêtées.',
+      lancerBtn: 'Lancer', ouvrirDossier: 'Ouvrir le dossier installé', merci: 'Merci aux neuf personnes enquêtées.',
       quitter: 'Voulez-vous vraiment quitter l’installation ?', quitterNote: 'Le commun ne sera pas installé sur cet ordinateur.', oui: 'Oui', non: 'Non',
       // app
       onglets: { dossier: 'Dossier', carte: 'Cartographie', grille: 'Grille', sources: 'Sources', making: 'Making-of' },
@@ -54,7 +54,7 @@
       fichier: 'file', ecriture: 'Writing', termine: 'Installation complete.', avance: 'Fast forward', normale: 'Normal speed',
       finTitre: n => `${n} is installed`, finChapo: d => `The survey's sources were copied to ${d}.`,
       finSuite: 'The application will open: you will read the full survey there, then the map of interviewees, the coding grid and the sources.',
-      lancer: n => `Launch ${n}`, ouvrirDossier: 'Open the installed folder', merci: 'Thanks to the nine interviewees.',
+      lancerBtn: 'Launch', ouvrirDossier: 'Open the installed folder', merci: 'Thanks to the nine interviewees.',
       quitter: 'Do you really want to quit the setup?', quitterNote: 'The commons will not be installed on this computer.', oui: 'Yes', non: 'No',
       onglets: { dossier: 'Survey', carte: 'Map', grille: 'Grid', sources: 'Sources', making: 'Making-of' },
       carteTitre: 'Code capital × politicisation', carteChapo: 'Nine designers, placed according to their command of code and their political relationship to free software. Click a name.',
@@ -321,7 +321,12 @@
       sous: s.sections.map(x => ({
         titre: x.titre,
         question: ((x.md.match(/^Question (?:soulevée|raised)\s*\S?\s*:\s*(.+?\?)/m) || [])[1] || ''),
-        hypotheses: [...x.md.matchAll(/\((H\d+[ab]?)\)/g)].map(m => m[1]).filter((v, i, a) => a.indexOf(v) === i),
+        hypotheses: [...x.md.matchAll(/^- Hypoth(?:è|e)s[ei]s?\s+\d+[ab]?\s*\((H\d+[ab]?)\)\s*\S?\s*:\s*(.+)$/gm)].map(m => {
+          let t = m[2].replace(/\*\*/g, '').replace(/\s*\(.*?\)/g, '');
+          const fin = t.search(/[.;](\s|$)/); if (fin > 40) t = t.slice(0, fin);
+          if (t.length > 170) t = t.slice(0, 167).replace(/\s+\S*$/, '') + '…';
+          return { h: m[1], texte: t.charAt(0).toUpperCase() + t.slice(1) };
+        }),
       })),
     };
   }
