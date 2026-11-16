@@ -1,7 +1,8 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('api', {
-  contenu: () => ipcRenderer.invoke('contenu'),
+  contenu: (langue) => ipcRenderer.invoke('contenu', langue),
   etat: () => ipcRenderer.invoke('etat'),
+  langue: (l) => ipcRenderer.invoke('langue', l),
   dossierDefaut: () => ipcRenderer.invoke('dossier-defaut'),
   choisirDossier: (actuel) => ipcRenderer.invoke('choisir-dossier', actuel),
   installer: (opts) => ipcRenderer.invoke('installer', opts),

@@ -1,0 +1,208 @@
+{
+  "_note": "Positions (code, politics from 0 to 1) based on the written description in section 1.2. Other fields come from the coding grid.",
+  "personnes": [
+    {
+      "id": "julien",
+      "nom": "Julien Bidoret",
+      "role": "Designer-developer, teacher (PrePostPrint)",
+      "statut": "Civil servant + clients",
+      "porte": "Technical-political",
+      "contribution": "Published code / teaching",
+      "ia": "Political boycott",
+      "iaCamp": "contre",
+      "code": 0.92,
+      "politique": 0.93,
+      "etiquette": "overview",
+      "verbatims": [
+        {
+          "texte": "Having clay in your hands doesn't make you a potter, but it's knowledge of the medium [...] from my point of view code, and HTML/CSS in particular [...] really is like clay.",
+          "partie": "2.1"
+        },
+        {
+          "texte": "I act from a privileged position: I'm 47, I have a stable job as a local-government civil servant, so a fixed salary, and many clients.",
+          "partie": "3.2"
+        }
+      ]
+    },
+    {
+      "id": "eriol",
+      "nom": "Eriol Fox",
+      "role": "Designer, user research, Open Source Design",
+      "statut": "Missions for NGOs / freelance",
+      "porte": "Hired by an open source NGO",
+      "contribution": "Web (HTML/CSS), user research, graphic design, community upkeep",
+      "ia": "Ethical and security rejection, except summarising information",
+      "iaCamp": "contre",
+      "code": 0.74,
+      "politique": 0.86,
+      "etiquette": "confidentiality",
+      "verbatims": [
+        {
+          "texte": "Any client that is concerned about data being trained by AI, or intellectual property being taken, they will prefer me to use Penpot or GIMP or Inkscape.",
+          "partie": "3.2"
+        },
+        {
+          "texte": "Open source projects really struggle to communicate with designers because they're very used to talking like engineering language.",
+          "partie": "2.2"
+        }
+      ]
+    },
+    {
+      "id": "jan-c",
+      "nom": "Jan C. Borchardt",
+      "role": "Design lead at Nextcloud, co-founder of Open Source Design",
+      "statut": "Employed (Design Lead at Nextcloud)",
+      "porte": "Volunteer translation (less intimidating than design)",
+      "contribution": "Design direction (Nextcloud), governance, job board, ToS;DR",
+      "ia": "Ambivalent: fear of isolation (\"islands\"), but very effective for UI",
+      "iaCamp": "usage",
+      "code": 0.66,
+      "politique": 0.8,
+      "etiquette": "",
+      "verbatims": [
+        {
+          "texte": "When I started in open source, I worked as a translator, basically. That was my first steps because that's much less daunting than participating as a designer.",
+          "partie": "1.1"
+        },
+        {
+          "texte": "My worry is sort of that it will split stuff into islands, that everyone on their own will work with an assistant.",
+          "partie": "3.2"
+        }
+      ]
+    },
+    {
+      "id": "louis",
+      "nom": "Louis",
+      "role": "Front-end developer and web designer",
+      "statut": "Freelance",
+      "porte": "Data ethics",
+      "contribution": "None",
+      "ia": "Occasional use",
+      "iaCamp": "usage",
+      "code": 0.84,
+      "politique": 0.36,
+      "etiquette": "comfort",
+      "verbatims": [
+        {
+          "texte": "The trigger is wanting a bit more control over data, and also for my clients, avoiding dependence on certain companies.",
+          "partie": "1.1"
+        }
+      ]
+    },
+    {
+      "id": "jan-d",
+      "nom": "Jan D",
+      "role": "Designer and researcher, Open Source Design network",
+      "statut": "Employed in software organisations",
+      "porte": "Affinity with programming and research",
+      "contribution": "Usability research, Open Source Design network",
+      "ia": "Not documented",
+      "iaCamp": "nc",
+      "code": 0.78,
+      "politique": 0.26,
+      "etiquette": "",
+      "verbatims": [
+        {
+          "texte": "Only few open source software is developed with and for people who work as designers or artists. This leads to software often being more like a toolbox than a particular tool that supports your workflow.",
+          "partie": "1.2"
+        },
+        {
+          "texte": "The main barrier is infrastructural, i.e. clients and fellow designers assume you use certain tools (which are usually not open source). It needs effort to go against this.",
+          "partie": "2.1"
+        }
+      ]
+    },
+    {
+      "id": "anne-sophie",
+      "nom": "Anne-Sophie",
+      "role": "Former developer turned designer",
+      "statut": "Employed",
+      "porte": "Ideological",
+      "contribution": "Code fixes",
+      "ia": "Very controlled use",
+      "iaCamp": "reticent",
+      "code": 0.62,
+      "politique": 0.52,
+      "etiquette": "trade-off",
+      "verbatims": [
+        {
+          "texte": "Since I have the skills, sometimes it's faster to grab the thing, run it, change my CSS or the content. And frankly, if I didn't know how to do that, there are loads of things that would never see the light of day.",
+          "partie": "1.2"
+        },
+        {
+          "texte": "Between the two of us, not sharing wins.",
+          "partie": "3.2"
+        }
+      ]
+    },
+    {
+      "id": "adelaide",
+      "nom": "Adélaïde",
+      "role": "Graphic designer, artisanal printing",
+      "statut": "Freelance",
+      "porte": "Tinkering / peers",
+      "contribution": "Print documentation",
+      "ia": "Unargued reluctance, tests only",
+      "iaCamp": "reticent",
+      "code": 0.32,
+      "politique": 0.66,
+      "etiquette": "exploration",
+      "verbatims": [
+        {
+          "texte": "I don't share [my tools] because I don't have the technical level to write clean enough code and I don't have the time available for documentation, which takes ages.",
+          "partie": "1.2"
+        },
+        {
+          "texte": "Proprietary software, well, it keeps us captive [...] it's extremely political, and at the same time, in practice, reality means it happens much more slowly.",
+          "partie": "2.1"
+        }
+      ]
+    },
+    {
+      "id": "julia",
+      "nom": "Julia",
+      "role": "Graphic designer in a cooperative",
+      "statut": "Employed then unemployed",
+      "porte": "Imposed by the employer",
+      "contribution": "None",
+      "ia": "Radical boycott",
+      "iaCamp": "contre",
+      "code": 0.22,
+      "politique": 0.78,
+      "etiquette": "frustration",
+      "verbatims": [
+        {
+          "texte": "There's an effort to be made to explain GitHub, GitLab and documentation that isn't made just for devs [...] because otherwise it's hell.",
+          "partie": "1.2"
+        },
+        {
+          "texte": "If I'm already against proprietary software, I can't be pro-AI, even if it's a free AI.",
+          "partie": "3.2"
+        }
+      ]
+    },
+    {
+      "id": "freecad",
+      "nom": "Anonymous engineer",
+      "role": "CAD engineer, FreeCAD Design Working Group",
+      "statut": "Industry employee (mechanical engineer)",
+      "porte": "Discovered as a student, came back out of a need to improve the tool",
+      "contribution": "UI/UX bug reports, functional framing (Design Working Group)",
+      "ia": "Allowed if mastered (lever for non-coders), ecological / political criticism",
+      "iaCamp": "usage",
+      "code": 0.12,
+      "politique": 0.14,
+      "etiquette": "",
+      "verbatims": [
+        {
+          "texte": "Well, I'm not a developer at all. [...] In the end I'm part of the design working group, so UI/UX.",
+          "partie": "1.1"
+        },
+        {
+          "texte": "There are even things that came into FreeCAD that wouldn't have been possible without artificial intelligence, because people who had ideas were able to implement them.",
+          "partie": "3.2"
+        }
+      ]
+    }
+  ]
+}

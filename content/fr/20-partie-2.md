@@ -6,6 +6,9 @@ Pour répondre à cette question, nous appelons « frontière » la limite ent
 
 Cette partie suit la chaîne de travail, de l'édition à la livraison, pour situer ces passages. La sous-partie 2.1 distingue les passages imposés par un outil (observation 1) de ceux imposés par un format (observation 2) ; la sous-partie 2.2 examine l'interface des outils eux-mêmes.
 
+:::chaine
+:::
+
 ### 2.1 Les points de rupture de la chaîne
 
 #### Observation 1 : Scribus est le maillon faible de l'impression. Julia, Julien et Adélaïde basculent vers HTML/CSS pour imprimer, faute de réponse satisfaisante de Scribus.
@@ -122,9 +125,9 @@ Installation sur macOS : Ghostscript (prérequis de Scribus), puis Inkscape.
 
 Superbloom, projet USER, *Literature Review: Research on Usability and Open Source Software* : l'ergonomie y est décrite comme reléguée après le code, de façon structurelle.
 
-#### Observation 2 : FreeCAD, une interface « jamais conçue »
+#### Observation 2 : FreeCAD, une interface sans cohérence d'ensemble
 
-Le cas FreeCAD montre comment une interface se fabrique. Notre interlocuteur, ingénieur mécanique dans l'aéronautique, contribue bénévolement depuis trois à quatre ans au groupe de travail sur l'interface, sans être ni développeur ni designer. Son diagnostic porte sur la cohérence : le logiciel a vingt-cinq ans, mais n'a jamais été conçu comme un ensemble. Une fonctionnalité est intégrée dès lors que le code passe, sans regard sur l'ensemble, au point que deux fonctions différentes créent le même objet sans faire la même chose. C'est le code qui décide, et personne ne chapeaute. Le groupe de travail tente de remettre de l'ordre, mais son rôle reste consultatif et entièrement bénévole ; un système de design « avec des tokens » est à l'étude, sans être intégré à ce jour.
+Le cas FreeCAD montre comment une interface se fabrique. Notre interlocuteur, ingénieur mécanique dans l'aéronautique, contribue bénévolement depuis trois à quatre ans au groupe de travail sur l'interface, sans être ni développeur ni designer. Son diagnostic porte sur la cohérence. FreeCAD a été *créé*, c'est-à-dire codé fonction après fonction depuis vingt-cinq ans, mais il n'a jamais été *conçu* : personne n'a dessiné de plan d'ensemble de l'interface avant de l'écrire. Une fonctionnalité est intégrée dès lors que le code passe, sans regard sur l'ensemble, au point que deux fonctions différentes créent le même objet sans faire la même chose. C'est le code qui décide, et personne ne chapeaute. Le groupe de travail tente de remettre de l'ordre, mais son rôle reste consultatif et entièrement bénévole ; un système de design « avec des tokens » est à l'étude, sans être intégré à ce jour.
 
 Les autres entretiens décrivent le même mécanisme : l'interface suit ce qui intéresse ceux qui codent. Julia suppose qu'il y a peu de designers dans les contributions, et Eriol observe que les projets open source parlent le langage de l'ingénierie. Face à cela, Anne-Sophie contourne le problème en modifiant elle-même le CSS ; Jan C mise plutôt sur la confiance à gagner auprès des développeurs.
 
@@ -143,6 +146,12 @@ Les autres entretiens décrivent le même mécanisme : l'interface suit ce qui 
 > — **Eriol Fox**
 
 ##### Appuis visuels
+
+:::figure
+![Interface de FreeCAD 1.x en 2026 (atelier Part Design)](images/freecad-1-interface-2026.jpg)
+
+Interface de FreeCAD 1.x en 2026, atelier Part Design : barres d'outils empilées, arborescence et panneau de propriétés à gauche, panneau de tâches à droite. Capture issue du dépôt GitHub officiel de FreeCAD.
+:::
 
 :::grille 06 07
 :::

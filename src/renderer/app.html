@@ -12,89 +12,55 @@
     <header class="bloc-entete">
       <div class="logo"><span class="logo-carre">LC</span><span id="logo-nom">LIBRE COURS</span></div>
       <nav class="onglets" id="onglets">
-        <button class="w95 petit actif" data-vue="carte">Cartographie</button>
-        <button class="w95 petit" data-vue="personnes">Enquêté·es</button>
-        <button class="w95 petit" data-vue="grille">Grille</button>
-        <button class="w95 petit" data-vue="dossier">Dossier</button>
-        <button class="w95 petit" data-vue="sources">Sources</button>
+        <button class="w95 petit" data-vue="dossier"></button>
+        <button class="w95 petit" data-vue="carte"></button>
+        <button class="w95 petit" data-vue="grille"></button>
+        <button class="w95 petit" data-vue="sources"></button>
+        <button class="w95 petit" data-vue="making"></button>
       </nav>
+      <button class="w95 petit" id="btn-langue"></button>
       <div class="fenetre-btns">
-        <button class="w95 carre" data-fenetre="reduire" title="Réduire">_</button>
-        <button class="w95 carre" data-fenetre="agrandir" title="Agrandir">□</button>
-        <button class="w95 carre" data-fenetre="fermer" title="Fermer">×</button>
+        <button class="w95 carre" data-fenetre="reduire" title="_">_</button>
+        <button class="w95 carre" data-fenetre="agrandir" title="□">□</button>
+        <button class="w95 carre" data-fenetre="fermer" title="×">×</button>
       </div>
     </header>
     <div class="vues">
-    <!-- Cartographie -->
-    <section class="vue" id="vue-carte">
-      <div class="carte-zone">
-        <div class="carte-entete">
-          <div>
-            <h1 class="titre-vt">Capital-code × politisation</h1>
-            <p class="sous-titre">Neuf designers, placé·es selon leur maîtrise du code et leur rapport politique au libre. Cliquez sur un nom.</p>
-          </div>
-          <div class="bascule" id="bascule-couleur">
-            <span class="etiquette">Couleur</span>
-            <button class="w95 petit actif" data-couleur="ia">IA</button>
-            <button class="w95 petit" data-couleur="statut">Statut</button>
-          </div>
-        </div>
-        <div class="carte-cadre"><svg id="carte" viewBox="0 0 760 520" preserveAspectRatio="xMidYMid meet"></svg></div>
-        <div class="carte-pied">
-          <div class="legende" id="legende"></div>
-          <span class="discret" id="note-carte"></span>
-        </div>
-      </div>
-      <aside class="fiche retro" id="fiche"></aside>
-    </section>
-
-    <!-- Enquêté·es -->
-    <section class="vue" id="vue-personnes" hidden>
-      <div class="personnes-zone scroll">
-        <h1 class="titre-vt">Les neuf entretiens</h1>
-        <p class="sous-titre">Grille de codage résumée : porte d'entrée, statut, forme de contribution et position sur l'IA.</p>
-        <div class="grille-personnes" id="grille-personnes"></div>
-      </div>
-    </section>
-
-    <!-- Grille de codage -->
-    <section class="vue" id="vue-grille" hidden>
-      <div class="personnes-zone scroll">
-        <h1 class="titre-vt">Grille de codage</h1>
-        <p class="sous-titre">Une même grille de douze dimensions, en trois blocs, appliquée aux neuf entretiens pour comparer les trajectoires, les usages et les points de friction.</p>
-        <div class="texte" id="grille-complete"></div>
-      </div>
-    </section>
-
-    <!-- Dossier -->
-    <section class="vue" id="vue-dossier" hidden>
-      <nav class="sommaire scroll" id="sommaire"></nav>
-      <article class="lecture scroll texte" id="lecture"></article>
-    </section>
-
-    <!-- Sources -->
-    <section class="vue" id="vue-sources" hidden>
-      <div class="sources-zone scroll">
-        <div class="sources-grille">
-          <article class="texte" id="annexes"></article>
-          <aside class="credits">
-            <div class="retro">
-              <div class="retro-barre"><span class="retro-btn">×</span><span class="retro-btn">□</span><span class="retro-btn">_</span><span class="titre">a-propos.txt</span></div>
-              <div class="credits-corps" id="credits"></div>
+      <section class="vue" id="vue-dossier">
+        <nav class="sommaire scroll" id="sommaire"></nav>
+        <article class="lecture scroll texte" id="lecture"></article>
+      </section>
+      <section class="vue" id="vue-carte" hidden>
+        <div class="carte-zone">
+          <div class="carte-entete">
+            <div><h1 class="titre-vt" id="carte-titre"></h1><p class="sous-titre" id="carte-chapo"></p></div>
+            <div class="bascule" id="bascule-couleur">
+              <span class="etiquette" id="lib-couleur"></span>
+              <button class="w95 petit actif" data-couleur="ia"></button>
+              <button class="w95 petit" data-couleur="statut"></button>
             </div>
-          </aside>
+          </div>
+          <div class="carte-cadre"><svg id="carte" viewBox="0 0 760 520" preserveAspectRatio="xMidYMid meet"></svg></div>
+          <div class="carte-pied"><div class="legende" id="legende"></div><span class="discret" id="note-carte"></span></div>
         </div>
-      </div>
-    </section>
+        <aside class="fiche scroll" id="fiche"></aside>
+      </section>
+      <section class="vue" id="vue-grille" hidden>
+        <div class="zone scroll"><h1 class="titre-vt" id="grille-titre"></h1><p class="sous-titre" id="grille-chapo"></p><div class="texte" id="grille-complete"></div></div>
+      </section>
+      <section class="vue" id="vue-sources" hidden>
+        <div class="zone scroll"><div class="zone-texte texte" id="sources"></div></div>
+      </section>
+      <section class="vue" id="vue-making" hidden>
+        <div class="zone scroll"><div class="zone-texte texte" id="making"></div></div>
+      </section>
     </div>
   </main>
 
-  <!-- Lecteur d'entretien -->
   <div class="lecteur" id="lecteur" hidden>
     <div class="lecteur-fenetre retro">
       <div class="retro-barre">
-        <button class="retro-btn" id="lecteur-fermer" title="Fermer">×</button>
-        <span class="retro-btn">□</span><span class="retro-btn">_</span>
+        <button class="retro-btn" id="lecteur-fermer" title="×">×</button>
         <span class="titre" id="lecteur-titre">entretiens/</span>
       </div>
       <article class="lecteur-texte scroll texte entretien" id="lecteur-texte"></article>

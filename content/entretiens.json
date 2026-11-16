@@ -1,0 +1,65 @@
+{
+  "adelaide": {
+    "date": "2026-10-01",
+    "mode": "visio",
+    "duree": "54 min",
+    "par": "Alec Mignot",
+    "langue": "fr"
+  },
+  "anne-sophie": {
+    "date": "2026-10-09",
+    "mode": "visio",
+    "duree": "32 min",
+    "par": "Arthur Chauvin",
+    "langue": "fr"
+  },
+  "julia": {
+    "date": "2026-10-09",
+    "mode": "visio",
+    "duree": "50 min",
+    "par": "Alec Mignot",
+    "langue": "fr"
+  },
+  "julien": {
+    "date": "2026-10-07",
+    "mode": "visio",
+    "duree": "1 h 16",
+    "par": "Alec Mignot",
+    "langue": "fr"
+  },
+  "eriol": {
+    "date": "2026-10-13",
+    "mode": "visio",
+    "duree": "1 h 09",
+    "par": "Bastien Meunier",
+    "langue": "en"
+  },
+  "louis": {
+    "date": "2026-10-07",
+    "mode": "visio",
+    "duree": "27 min",
+    "par": "Bastien Meunier",
+    "langue": "fr"
+  },
+  "jan-c": {
+    "date": "2026-10",
+    "mode": "visio",
+    "duree": "",
+    "par": "Joschka Mayer",
+    "langue": "en"
+  },
+  "jan-d": {
+    "date": "2026-10",
+    "mode": "ecrit",
+    "duree": "",
+    "par": "Joschka Mayer",
+    "langue": "en"
+  },
+  "freecad": {
+    "date": "2026-10",
+    "mode": "visio",
+    "duree": "",
+    "par": "Joschka Mayer",
+    "langue": "fr"
+  }
+}

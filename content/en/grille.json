@@ -1,0 +1,177 @@
+{
+  "_source": "Coding grid, SHS presentation (slides 13–14). The same grid applied to all 9 interviews.",
+  "blocs": [
+    {
+      "num": 1,
+      "titre": "Background and position",
+      "dimensions": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "num": 2,
+      "titre": "Workflow",
+      "dimensions": [
+        "05",
+        "06",
+        "07",
+        "08"
+      ]
+    },
+    {
+      "num": 3,
+      "titre": "Contribution and conditions",
+      "dimensions": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
+    }
+  ],
+  "dimensions": {
+    "01": "Entry point into free software",
+    "02": "Seniority in the free software world",
+    "03": "Code capital",
+    "04": "Degree of free / proprietary exclusivity",
+    "05": "Location of the free / proprietary boundary",
+    "06": "Breaking point in the chain",
+    "07": "Declared effect on form",
+    "08": "Relationship with clients and third parties",
+    "09": "Contribution to the commons",
+    "10": "Obstacle to contribution",
+    "11": "Position on AI",
+    "12": "Economic status"
+  },
+  "valeurs": {
+    "adelaide": {
+      "01": "tinkering / peers",
+      "02": "in the process of switching",
+      "03": "home-made scripts",
+      "04": "assumed mix",
+      "05": "InDesign",
+      "06": "Scribus",
+      "07": "on relationships",
+      "08": "invisible",
+      "09": "print documentation",
+      "10": "unpaid time / legitimacy",
+      "11": "unargued reluctance, tests only",
+      "12": "freelance"
+    },
+    "julien": {
+      "01": "technical-political",
+      "02": "converted",
+      "03": "developer",
+      "04": "almost total with exceptions",
+      "05": "code editor",
+      "06": "Scribus",
+      "07": "on form",
+      "08": "not documented",
+      "09": "published code / teaching",
+      "10": "not documented",
+      "11": "political boycott",
+      "12": "civil servant + clients"
+    },
+    "julia": {
+      "01": "imposed by the employer",
+      "02": "converted",
+      "03": "HTML-CSS",
+      "04": "total at work",
+      "05": "personal and voluntary",
+      "06": "Scribus",
+      "07": "on skills",
+      "08": "imposed by the employer",
+      "09": "none",
+      "10": "skills / opacity of forges",
+      "11": "radical boycott",
+      "12": "employed then unemployed"
+    },
+    "anne-sophie": {
+      "01": "ideological",
+      "02": "left then came back",
+      "03": "developer",
+      "04": "assumed mix",
+      "05": "Figma",
+      "06": "Penpot export",
+      "07": "negative",
+      "08": "not documented",
+      "09": "code fixes",
+      "10": "not documented",
+      "11": "very controlled use",
+      "12": "employed"
+    },
+    "louis": {
+      "01": "data ethics",
+      "02": "long-time convert",
+      "03": "developer",
+      "04": "almost total",
+      "05": "communication / speed",
+      "06": "Adobe compatibility",
+      "07": "not raised",
+      "08": "mentioned without insisting",
+      "09": "none",
+      "10": "not documented",
+      "11": "occasional use",
+      "12": "freelance"
+    },
+    "eriol": {
+      "01": "hired by an open source NGO",
+      "02": "converted",
+      "03": "HTML, CSS, Git",
+      "04": "assumed mix",
+      "05": "clients' security requirements vs speed requirements",
+      "06": "proprietary files for printing (stickers)",
+      "07": "shapes the structure",
+      "08": "always offers free software first but adapts to the client",
+      "09": "web (HTML/CSS), user research, graphic design, community upkeep",
+      "10": "contribution partly reserved for engineers",
+      "11": "ethical and security rejection, except summarising information",
+      "12": "missions for NGOs / freelance"
+    },
+    "jan-d": {
+      "01": "affinity with programming and research",
+      "02": "long-time convert",
+      "03": "high (plain-text formats, semantic structure)",
+      "04": "almost total (dedicated software organisations)",
+      "05": "checking exports to client formats (.fig, .ai)",
+      "06": "GIMP (toolbox) and client interoperability",
+      "07": "shifts attention to developer concerns (standards)",
+      "08": "clients' infrastructural pressure for closed tools",
+      "09": "usability research, Open Source Design network",
+      "10": "protection of professional territories (devs vs designers)",
+      "11": "not documented",
+      "12": "employed in software organisations"
+    },
+    "jan-c": {
+      "01": "volunteer translation (less intimidating than design)",
+      "02": "since 2009, co-founder of Open Source Design (2014)",
+      "03": "medium to high (GitHub, prototyping via AI / code)",
+      "04": "pragmatic mix (GIMP, Inkscape, Penpot + modern tools)",
+      "05": "complexity of advanced features (Figma / Sketch further ahead)",
+      "06": "menu ergonomics (no global search) and Penpot",
+      "07": "visual difference now almost invisible from proprietary",
+      "08": "direct, informal communication with developers",
+      "09": "design direction (Nextcloud), governance, job board, ToS;DR",
+      "10": "salary competition from Big Tech",
+      "11": "ambivalent: fear of isolation (\"islands\"), but very effective for UI",
+      "12": "employed (Design Lead at Nextcloud)"
+    },
+    "freecad": {
+      "01": "discovered as a student, came back out of a need to improve the tool",
+      "02": "professional proprietary user, free contributor for 3–4 years",
+      "03": "none in development, but strong CAD expertise",
+      "04": "mix (CATIA V5 at work, FreeCAD as contribution)",
+      "05": "industrial business features (aerospace requirements)",
+      "06": "lack of overall UI consistency (25 years of layering)",
+      "07": "interface close to, but better than, some old standards (CATIA V5)",
+      "08": "advisory role but always listened to by developers",
+      "09": "UI/UX bug reports, functional framing (Design Working Group)",
+      "10": "100% voluntary, dependent on developers or grants to code",
+      "11": "allowed if mastered (lever for non-coders), ecological / political criticism",
+      "12": "industry employee (mechanical engineer)"
+    }
+  }
+}

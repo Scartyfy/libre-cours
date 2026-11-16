@@ -44,7 +44,17 @@ Installation sur macOS : Ghostscript (prérequis de Scribus), Scribus, Inkscape
 
 ### Réseau de citations
 
-OSP / Open Source Publishing ; PrePostPrint ; Julie Blanc (thèse) ; Yann Trividic (Après le libre) ; Framasoft (association française de vulgarisation du libre) ; Designers Éthiques ; Open Source Initiative (OSI) ; Superbloom (projet USER) ; Aria.dog ; Andrew Abbott (1981) ; Open Source Design ; À la french (podcast).
+- OSP (Open Source Publishing), collectif de graphistes travaillant avec des outils libres : <https://osp.kitchen>
+- PrePostPrint, communauté autour des outils libres de publication : <https://prepostprint.org>
+- Julie Blanc, thèse sur la conception graphique avec les technologies du web
+- Yann Trividic, *Après le libre*
+- Framasoft, association française de vulgarisation du libre : <https://framasoft.org>
+- Designers Éthiques : <https://designersethiques.org>
+- Open Source Initiative (OSI) : <https://opensource.org>
+- Superbloom, projet USER, revue de littérature sur l'utilisabilité de l'open source : <https://user-project.superbloom.design/process/literature-review/>
+- Aria.dog, article sur GIMP cité par Jan D : <https://aria.dog/barks/gnu-imp-manipulation-program/>
+- Andrew Abbott (1981), sur les identités professionnelles
+- Open Source Design : <https://opensourcedesign.net>
+- À la french (podcast)
 
-Lien complémentaire : https://user-project.superbloom.design/process/literature-review/ — cette revue de littérature du projet USER (Superbloom) documente les failles systémiques de l'utilisabilité dans l'écosystème open source et appuie le constat que les logiciels libres sont structurellement pensés par et pour des ingénieurs.
-
+Les sources propres à la partie 3 (noyau Linux, Debian, curl, politiques IA) sont listées à la fin de la partie 3.

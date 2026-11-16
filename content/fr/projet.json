@@ -44,7 +44,7 @@
     },
     {
       "id": "annexes",
-      "titre": "Annexes et sources",
+      "titre": "Annexes : grille, benchmark, sources",
       "fichier": "95-annexes.md",
       "requis": false
     },
@@ -54,5 +54,7 @@
       "dossier": "transcriptions",
       "requis": false
     }
-  ]
+  ],
+  "ecole": "CY École de Design",
+  "makingOf": "99-making-of.md"
 }

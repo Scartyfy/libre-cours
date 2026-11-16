@@ -6,7 +6,7 @@ Version 1.0 — automne 2026. Veuillez lire attentivement les conditions suivant
 
 - **Auteur·ices :** Alann Samson, Alec Mignot, Arthur Chauvin, Bastien Meunier, Joschka Mayer, Théa Henny.
 - **Responsable :** Anthony Ferretti.
-- **Cadre :** cours de SHS — Axe 2, « Design avec les logiciels libres et les communs numériques ».
+- **Cadre :** travail étudiant réalisé à CY École de Design, cours de SHS — Axe 2, « Design avec les logiciels libres et les communs numériques ».
 - **Durée :** du 3 septembre 2026 au 4 janvier 2027.
 
 ### Article 2 — Méthode
@@ -35,6 +35,8 @@ L'enquête est fournie « en l'état », sans garantie d'exhaustivité. En par
 - **Pratiques déclarées :** nous n'avons pas observé en direct leur méthode de travail ; tout repose sur du déclaratif.
 - **Temps de fabrication :** le temps effectif de fabrication des outils par les communautés n'est pas documenté.
 - **Régime juridique :** les licences et droits sur les fichiers remis aux clients sont peu documentés.
+- **Temporalité :** l'enquête est un constat daté de l'automne 2026. Sur l'IA en particulier, le terrain change en quelques mois : la suite ArtCraft a été créée en moins d'un an, et la politique du noyau Linux sur l'IA a changé deux fois en 2026. Nos observations seront probablement dépassées dans quelques mois ou quelques années.
+- **Statut du travail :** il s'agit d'un travail étudiant, réalisé à CY École de Design ; il n'a pas la portée d'une recherche publiée.
 
 ### Article 5 — Vos libertés
 

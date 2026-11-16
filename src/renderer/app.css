@@ -1,91 +1,66 @@
-/* Libre Cours — application installée */
-.feuille { inset: 18px; display: flex; flex-direction: column; }
+/* Libre Cours — application */
+.feuille { inset: 16px; display: flex; flex-direction: column; }
 .vues { position: relative; flex: 1; min-height: 0; }
 .logo { display: flex; align-items: center; gap: 10px; font-family: var(--vt); font-size: 24px; color: var(--bleu); }
 .logo-carre { width: 28px; height: 28px; display: grid; place-items: center; background: var(--bleu); color: #fff; font-size: 20px; }
 .onglets { margin: 0 auto; display: flex; gap: 4px; }
-.onglets .w95 { min-width: 96px; }
-
+.onglets .w95 { min-width: 104px; }
 .vue { position: absolute; inset: 0; }
 .vue[hidden] { display: none !important; }
-.sous-titre { margin: 0; color: var(--encre-2); line-height: 1.55; max-width: 64ch; }
+.titre-vt { font-family: var(--vt); font-weight: 400; font-size: 42px; line-height: .95; color: var(--bleu); margin: 0 0 6px; }
+.sous-titre { margin: 0; font-family: var(--serif); font-size: 15.5px; color: var(--encre-2); line-height: 1.5; max-width: 64ch; }
+.zone { position: absolute; inset: 0; padding: 26px 32px 40px; }
+.zone-texte { max-width: 760px; margin: 0 auto; }
 
-/* ---------- Cartographie ---------- */
-#vue-carte { display: grid; grid-template-columns: 1fr 380px; }
-.carte-zone { display: flex; flex-direction: column; padding: 22px 24px 18px 28px; min-width: 0; min-height: 0; }
-.carte-entete { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 12px; }
-.bascule { display: flex; align-items: center; gap: 4px; flex: none; }
-.bascule .etiquette { margin-right: 6px; }
-.carte-cadre { flex: 1; min-height: 0; display: flex; }
-#carte { width: 100%; height: 100%; overflow: visible; font-family: var(--mono); }
-#carte .axe { stroke: var(--encre); stroke-width: 1.5; }
-#carte .grille { stroke: var(--trait); stroke-width: 1; stroke-dasharray: 2 5; }
-#carte .lib-axe { font-size: 10.5px; letter-spacing: .12em; fill: var(--encre-2); text-transform: uppercase; }
-#carte .point { cursor: pointer; }
-#carte .point text { font-size: 12px; pointer-events: none; }
-#carte .point .etq { font-size: 10px; }
-#carte .point:hover rect.fond { stroke: var(--encre); stroke-width: 1; }
-#carte .point.choisi rect.fond { stroke: var(--encre); stroke-width: 2; }
-#carte .pastille { stroke: #fff; stroke-width: 2; }
-.carte-pied { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 8px; }
-.legende { display: flex; flex-wrap: wrap; gap: 6px; }
-.legende .tag i { width: 8px; height: 8px; display: inline-block; }
-
-/* Fiche */
-.fiche { margin: 18px 18px 18px 0; display: flex; flex-direction: column; min-height: 0; }
-.fiche-corps { flex: 1; min-height: 0; padding: 20px; }
-.fiche-nom { font-family: var(--vt); font-weight: 400; font-size: 44px; line-height: .9; color: var(--bleu); margin: 0 0 6px; }
-.fiche-role { color: var(--encre-2); margin: 0 0 16px; line-height: 1.45; }
-.fiche-traits { display: grid; gap: 8px; margin-bottom: 18px; }
-.trait-bloc { margin-top: 8px; padding: 3px 6px; background: var(--bleu); color: #fff; font-family: var(--vt); font-size: 17px; }
-.trait { display: grid; grid-template-columns: 130px 1fr; gap: 8px; align-items: baseline; font-size: 12px; line-height: 1.45; }
-.trait .etiquette { font-size: 10px; }
-.fiche h3 { font-weight: 500; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-2); margin: 0 0 10px; }
-.citation { margin: 0 0 10px; padding: 12px 14px; background: var(--bleu-clair); border-left: 3px solid var(--bleu); font-size: 12.5px; line-height: 1.6; color: #1b1880; }
-.citation .lien-partie { margin-top: 10px; display: block; }
-.fiche-vide { margin: auto; text-align: center; padding: 30px; color: var(--encre-3); font-family: var(--vt); font-size: 24px; line-height: 1.1; }
-
-/* ---------- Enquêté·es ---------- */
-.personnes-zone { position: absolute; inset: 0; padding: 22px 28px 30px; }
-.grille-personnes { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
-.carte-personne { background: #fff; border: 1px solid var(--trait); padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 4px 0 transparent; transition: box-shadow .12s, border-color .12s; }
-.carte-personne:hover { border-color: var(--encre); box-shadow: 4px 4px 0 var(--bleu); }
-.cp-haut { display: flex; gap: 12px; align-items: center; }
-.initiales { width: 46px; height: 46px; flex: none; display: grid; place-items: center; background: var(--bleu); color: #fff; font-family: var(--vt); font-size: 28px; }
-.cp-nom { font-weight: 600; font-size: 14px; }
-.cp-role { font-size: 11.5px; color: var(--encre-2); line-height: 1.4; }
-.cp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.cp-tags .tag { font-size: 10.5px; }
-.cp-citation { font-size: 12px; line-height: 1.6; color: var(--encre-2); font-style: italic; border-top: 1px dashed var(--trait); padding-top: 10px; }
-
-/* ---------- Dossier ---------- */
-#vue-dossier { display: grid; grid-template-columns: 290px 1fr; }
-.sommaire { border-right: 1px solid var(--trait); background: var(--gris); padding: 20px 12px 22px 16px; }
-.sommaire .etiquette { display: block; margin: 0 0 12px 8px; }
-.sommaire a { display: block; text-decoration: none; color: var(--encre); padding: 5px 8px; font-size: 12px; line-height: 1.4; cursor: pointer; }
-.sommaire a:hover { background: #fff; }
-.sommaire a.niv2 { font-family: var(--vt); font-size: 20px; line-height: 1; color: var(--bleu); margin-top: 10px; }
+/* Dossier */
+#vue-dossier { display: grid; grid-template-columns: 280px 1fr; }
+.sommaire { border-right: 1px solid var(--encre); padding: 18px 10px 30px 16px; }
+.sommaire .etiquette { display: block; margin: 0 0 10px 8px; }
+.sommaire a { display: block; text-decoration: none; color: var(--encre); padding: 4px 8px; font-size: 12px; line-height: 1.4; }
+.sommaire a:hover { background: var(--bleu-clair); }
+.sommaire a.niv2 { font-family: var(--vt); font-size: 21px; line-height: 1; color: var(--bleu); margin-top: 12px; }
 .sommaire a.niv3 { padding-left: 18px; color: var(--encre-2); }
 .sommaire a.actif { background: var(--bleu); color: #fff; }
-.lecture { padding: 34px max(36px, calc((100% - 720px) / 2)) 80px; font-size: 13.5px; }
-.lecture h2 { font-size: 42px; margin-top: 36px; }
-.lecture .separateur { border: 0; border-top: 2px solid var(--encre); margin: 44px 0; }
-.surligne { animation: surligne 1.6s ease-out; }
-@keyframes surligne { 0%, 40% { background: #fff36b; } 100% { background: transparent; } }
+.lecture { padding: 34px max(40px, calc((100% - 720px) / 2)) 120px; }
+.lien-section { text-decoration: underline; }
+.flash { animation: flash 1.8s ease-out; }
+@keyframes flash { 0%, 40% { background: #fff36b; } 100% { background: transparent; } }
 
-/* ---------- Sources ---------- */
-.sources-zone { position: absolute; inset: 0; padding: 28px; }
-.sources-grille { display: grid; grid-template-columns: 1fr 340px; gap: 28px; max-width: 1100px; margin: 0 auto; }
-.credits-corps { padding: 18px; font-size: 12px; line-height: 1.6; }
-.credits-corps .etiquette { display: block; margin: 14px 0 4px; font-size: 10px; }
-.credits-corps .etiquette:first-child { margin-top: 0; }
-.credits-corps code { font-family: var(--mono); font-size: 11px; word-break: break-all; background: var(--gris); padding: 2px 5px; }
-.credits-corps .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+/* Cartographie */
+#vue-carte { display: grid; grid-template-columns: 1fr 380px; }
+.carte-zone { display: flex; flex-direction: column; padding: 22px 24px 16px 28px; min-width: 0; min-height: 0; }
+.carte-entete { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+.bascule { display: flex; align-items: center; gap: 4px; flex: none; }
+.bascule .etiquette { margin-right: 6px; }
+.carte-cadre { flex: 1; min-height: 0; display: flex; border-top: 2px solid var(--encre); }
+#carte { width: 100%; height: 100%; overflow: visible; font-family: var(--mono); }
+.carte-pied { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 8px; }
+.legende { display: flex; flex-wrap: wrap; gap: 6px; }
+.fiche { border-left: 1px solid var(--encre); padding: 22px 22px 30px; }
+.fiche-vide { margin-top: 40%; text-align: center; color: var(--encre-3); font-family: var(--vt); font-size: 24px; line-height: 1.1; }
+.fiche-nom { font-family: var(--vt); font-weight: 400; font-size: 46px; line-height: .9; color: var(--bleu); margin: 0 0 6px; }
+.fiche-role { font-family: var(--serif); font-size: 15.5px; color: var(--encre-2); margin: 0 0 6px; line-height: 1.4; }
+.fiche-entretien { font-size: 12px; margin: 0 0 16px; line-height: 1.5; }
+.fiche h3 { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); margin: 20px 0 8px; }
+.trait-bloc { margin-top: 10px; padding: 2px 0; border-bottom: 2px solid var(--bleu); color: var(--bleu); font-family: var(--vt); font-size: 18px; }
+.trait { display: grid; grid-template-columns: 128px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--trait); font-size: 12px; line-height: 1.45; }
+.trait .etiquette { font-size: 10px; letter-spacing: .06em; }
+.trait .valeur { font-family: var(--serif); font-size: 14px; }
+.citation { font-family: var(--serif); font-size: 15px; line-height: 1.5; margin: 0 0 14px; padding-left: 12px; border-left: 2px solid var(--encre); }
+.citation .meta { display: block; font-family: var(--mono); font-size: 11px; color: var(--encre-2); margin-top: 4px; }
 
-/* ---------- Lecteur d'entretien ---------- */
+/* Lecteur d'entretien */
 .lecteur { position: fixed; inset: 0; z-index: 40; background: rgba(10, 8, 80, .3); -webkit-app-region: no-drag; }
 .lecteur[hidden] { display: none; }
 .lecteur-fenetre { position: absolute; left: 8vw; top: 6vh; right: 8vw; bottom: 6vh; display: flex; flex-direction: column; }
 .lecteur-texte { flex: 1; min-height: 0; padding: 30px max(30px, calc((100% - 720px) / 2)) 60px; }
-.cp-actions { display: flex; gap: 6px; }
-.fiche-actions { margin: -4px 0 18px; }
+
+/* Sources */
+.liste-entretiens { list-style: none; padding: 0; margin: 0 0 1.4em; border-top: 2px solid var(--encre); }
+.liste-entretiens li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--trait); margin: 0; }
+.liste-entretiens .num { font-family: var(--vt); font-size: 22px; color: var(--bleu); line-height: 1; }
+.liste-entretiens .nom { font-weight: 600; }
+.liste-entretiens .meta { font-family: var(--mono); font-size: 12px; color: var(--encre-2); }
+.apropos { margin-top: 2em; padding-top: 1em; border-top: 2px solid var(--encre); font-family: var(--mono); font-size: 12.5px; line-height: 1.7; }
+.apropos .etiquette { display: block; margin-top: 10px; }
+.apropos code { font-family: var(--mono); background: var(--gris); padding: 1px 4px; word-break: break-all; }

@@ -21,34 +21,28 @@ Par Alann Samson, Alec Mignot, Arthur Chauvin, Bastien Meunier, Joschka Mayer, T
 
 ## Modifier le texte (sans coder)
 
-Tout le contenu est dans le dossier **`content/`**, en Markdown :
+Le contenu est dans **`content/`**, en deux langues : `content/fr/` et `content/en/` (mêmes noms de fichiers).
 
 | Fichier | Où il apparaît |
 |---|---|
-| `00-bienvenue.md` | Écran de bienvenue |
-| `01-licence.md` | Contrat de licence (le bloc `:::enquetes` affiche le tableau des personnes) |
-| `10-partie-1.md`, `20-partie-2.md`, `30-partie-3.md` | Composants (chaque titre `###` devient une sous-partie dans l'arbre) |
-| `90-conclusion.md` | Écran de fin + composant « Conclusion » |
-| `95-annexes.md` | Composant « Annexes » + onglet Sources |
-| `enquetes.json` | Les 9 personnes : position sur la carte (`code`, `politique` entre 0 et 1), statut, verbatims… |
-| `projet.json` | Nom du logiciel, version, auteur·ices, liste des composants |
+| `00-bienvenue.md` | Écran de bienvenue (court) et début du dossier |
+| `01-licence.md` | Contrat de licence : méthode, entretiens, limites |
+| `10-partie-1.md`, `20-partie-2.md`, `30-partie-3.md` | Plan dans l'installateur, texte complet dans l'app |
+| `90-conclusion.md`, `95-annexes.md` | App (dossier, sources) |
+| `99-making-of.md` | Onglet Making-of |
+| `enquetes.json`, `grille.json`, `projet.json` | Données (personnes, grille de codage, composants) |
+| `../entretiens.json` | Dates, durées et intervieweurs (commun aux deux langues) |
+| `../transcriptions/` | Les 9 transcriptions |
+| `../images/` | Captures et visuels |
 
-Repères de mise en forme :
-
-- `## Titre` = titre de partie, `### 2.2 Titre` = sous-partie, `#### Observation…`, `##### Verbatims`.
-- Un verbatim : `> « citation »` puis `>` puis `> — **Nom**`.
-- Un texte pas encore rédigé : entourer de `:::a-venir` et `:::` (affiché en orange « EN ATTENTE »).
-
-Le dossier est complet ; la grille de codage est dans `content/grille.json`, les images dans `content/images/`.
-
-Les transcriptions des entretiens sont dans `content/transcriptions/` (un fichier par personne, même identifiant que dans `enquetes.json`).
+Repères : `### 2.2 Titre` = sous-partie ; `#### Observation…` ; `##### Verbatims` ; une ligne `Question soulevée : …` et des puces `- Hypothèse 5 (H5) : …` sont mises en forme automatiquement. Un verbatim se termine par `> — **Nom**` : la date et le lien vers la transcription s'ajoutent tout seuls. Blocs : `:::grille 03 09`, `:::carte`, `:::chaine`, `:::figure`.
 
 ## Lancer en local
 
 ```bash
 npm install
 npm start                 # démarre (ou ouvre l'app si déjà installée)
-npm run start:reinstaller # force l'assistant d'installation
+npm run start:app        # ouvre directement l'application
 ```
 
 ## Fabriquer les installateurs

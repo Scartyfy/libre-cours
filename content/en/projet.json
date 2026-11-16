@@ -1,0 +1,60 @@
+{
+  "nom": "Libre Cours",
+  "sousTitre": "Design, free software and digital commons",
+  "version": "1.0.0",
+  "editeur": "SHS group · Axis 2",
+  "auteurs": [
+    "Alann Samson",
+    "Alec Mignot",
+    "Arthur Chauvin",
+    "Bastien Meunier",
+    "Joschka Mayer",
+    "Théa Henny"
+  ],
+  "responsable": "Anthony Ferretti",
+  "etapes": {
+    "bienvenue": "00-bienvenue.md",
+    "licence": "01-licence.md",
+    "fin": "90-conclusion.md"
+  },
+  "composants": [
+    {
+      "id": "p1",
+      "titre": "Entering free software, a matter of code?",
+      "fichier": "10-partie-1.md",
+      "requis": true
+    },
+    {
+      "id": "p2",
+      "titre": "The production chain, a fragile space",
+      "fichier": "20-partie-2.md",
+      "requis": true
+    },
+    {
+      "id": "p3",
+      "titre": "Conditions of contribution: time, status, AI",
+      "fichier": "30-partie-3.md",
+      "requis": true
+    },
+    {
+      "id": "conclusion",
+      "titre": "Conclusion",
+      "fichier": "90-conclusion.md",
+      "requis": true
+    },
+    {
+      "id": "annexes",
+      "titre": "Appendices: grid, benchmark, sources",
+      "fichier": "95-annexes.md",
+      "requis": false
+    },
+    {
+      "id": "transcriptions",
+      "titre": "Transcriptions of the 9 interviews",
+      "dossier": "transcriptions",
+      "requis": false
+    }
+  ],
+  "ecole": "CY École de Design",
+  "makingOf": "99-making-of.md"
+}

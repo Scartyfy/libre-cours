@@ -1,159 +1,149 @@
 /* Libre Cours — base commune
-   Deux polices seulement : VT323 (titres, écran VHS) et IBM Plex Mono (tout le reste).
-   Tout est carré, sauf les coins du grand bloc blanc. */
+   VT323 (titres, quelques codes graphiques), IBM Plex Mono (interface), IBM Plex Serif (cœur de l'enquête).
+   Bords droits, pas d'ombres, pas d'encadré dans l'encadré. */
 @font-face { font-family: 'VT323'; src: url(fonts/vt323-latin-400-normal.woff2) format('woff2'); }
-@font-face { font-family: 'VT323'; src: url(fonts/vt323-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF, U+2020, U+20A0-20AB, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'VT323'; src: url(fonts/vt323-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF; }
 @font-face { font-family: 'Plex Mono'; font-weight: 400; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Plex Mono'; font-weight: 400; src: url(fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF; }
-@font-face { font-family: 'Plex Mono'; font-weight: 400; font-style: italic; src: url(fonts/ibm-plex-mono-latin-400-italic.woff2) format('woff2'); }
 @font-face { font-family: 'Plex Mono'; font-weight: 500; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Plex Mono'; font-weight: 600; src: url(fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Serif'; font-weight: 400; src: url(fonts/ibm-plex-serif-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Serif'; font-weight: 400; src: url(fonts/ibm-plex-serif-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: 'Plex Serif'; font-weight: 400; font-style: italic; src: url(fonts/ibm-plex-serif-latin-400-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Plex Serif'; font-weight: 600; src: url(fonts/ibm-plex-serif-latin-600-normal.woff2) format('woff2'); }
 
 :root {
-  --bleu: #1d17ff;
-  --bleu-clair: #e9e8ff;
-  --papier: #fbfbf8;
-  --gris: #f0efeb;
-  --trait: #c9c8c2;
-  --encre: #101014;
-  --encre-2: #55555e;
-  --encre-3: #8b8b93;
-  --chrome: #cbc8ef;
-  --chrome-fonce: #7f7abf;
-  --rose: #e2457c;
-  --rose-clair: #fde7ef;
-  --orange: #f2661c;
-  --vert: #1a9a52;
-  --w95: #c3c3c3;
-  --mono: 'Plex Mono', monospace;
-  --vt: 'VT323', monospace;
-  --rayon-bloc: 22px;
+  --bleu: #1d17ff; --bleu-clair: #ecebff; --papier: #fbfbf8; --gris: #f1f0ec; --trait: #d4d3cd;
+  --encre: #111114; --encre-2: #4d4d55; --encre-3: #75757d;
+  --chrome: #cbc8ef; --chrome-fonce: #7f7abf; --orange: #c25113; --w95: #c3c3c3;
+  --mono: 'Plex Mono', monospace; --vt: 'VT323', monospace; --serif: 'Plex Serif', Georgia, serif;
 }
-
 * { box-sizing: border-box; border-radius: 0; }
 html, body { margin: 0; height: 100%; }
-body {
-  font-family: var(--mono); font-size: 13px; color: var(--encre);
-  background: var(--bleu); overflow: hidden;
-  -webkit-font-smoothing: antialiased; user-select: none;
-  -webkit-app-region: drag;
-}
-button, input, a, label, select, textarea, .scroll, [data-nodrag] { -webkit-app-region: no-drag; }
+body { font-family: var(--mono); font-size: 13px; color: var(--encre); background: var(--bleu); overflow: hidden; -webkit-font-smoothing: antialiased; user-select: none; -webkit-app-region: drag; }
+button, input, a, label, select, textarea, .scroll, [data-nodrag], svg { -webkit-app-region: no-drag; }
 ::selection { background: var(--bleu); color: #fff; }
+:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
 
-/* ---------- Le grand bloc (seul élément arrondi) ---------- */
-.bloc {
-  position: fixed; z-index: 2; background: var(--papier); border-radius: var(--rayon-bloc); overflow: hidden;
-  box-shadow: 0 40px 90px rgba(5, 3, 70, .5);
-}
-.bloc-entete {
-  display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 12px 0 22px;
-  border-bottom: 1px solid var(--trait); -webkit-app-region: drag;
-}
+/* ---------- Le bloc blanc : bords droits, sans ombre ---------- */
+.bloc { position: fixed; z-index: 2; background: var(--papier); overflow: hidden; }
+.bloc-entete { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 10px 0 22px; border-bottom: 1px solid var(--encre); -webkit-app-region: drag; }
 .bloc-entete .etiquette { white-space: nowrap; }
 .bloc-entete .fenetre-btns { margin-left: auto; display: flex; gap: 4px; }
 
-/* ---------- Fenêtre rétro (barre lavande) ---------- */
-.retro { background: var(--papier); border: 2px solid var(--chrome-fonce); box-shadow: 6px 6px 0 rgba(10, 8, 90, .3); }
-.retro-barre {
-  display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px;
-  background: var(--chrome); border-bottom: 2px solid var(--chrome-fonce);
-  font-family: var(--vt); font-size: 21px; color: #2a2670;
-}
+/* Barre de titre rétro (code graphique conservé) */
+.retro-barre { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; background: var(--chrome); border-bottom: 2px solid var(--chrome-fonce); font-family: var(--vt); font-size: 20px; color: #2a2670; }
 .retro-barre .titre { margin-left: auto; }
-.retro-btn {
-  width: 20px; height: 20px; display: grid; place-items: center; padding: 0; cursor: pointer;
-  border: 2px solid var(--chrome-fonce); background: var(--papier);
-  font-family: var(--vt); font-size: 18px; line-height: 1; color: #2a2670;
-}
+.retro-btn { width: 20px; height: 20px; display: grid; place-items: center; padding: 0; cursor: pointer; border: 2px solid var(--chrome-fonce); background: var(--papier); font-family: var(--vt); font-size: 18px; line-height: 1; color: #2a2670; }
+.retro { background: var(--papier); border: 2px solid var(--chrome-fonce); }
 
-/* ---------- Boutons : un seul style, Windows 95 ---------- */
-.w95 {
-  font-family: var(--mono); font-size: 12.5px; color: #000; white-space: nowrap; flex: none;
-  background: var(--w95); min-width: 104px; height: 32px; padding: 0 14px; cursor: pointer; border: 0; outline: 0;
-  box-shadow: inset -2px -2px 0 #404040, inset 2px 2px 0 #fff, inset -3px -3px 0 #808080, inset 3px 3px 0 #dfdfdf;
-}
+/* ---------- Boutons Windows 95 (code graphique conservé) ---------- */
+.w95 { font-family: var(--mono); font-size: 12.5px; color: #000; white-space: nowrap; flex: none; background: var(--w95); min-width: 104px; height: 32px; padding: 0 14px; cursor: pointer; border: 0; outline: 0;
+  box-shadow: inset -2px -2px 0 #404040, inset 2px 2px 0 #fff, inset -3px -3px 0 #808080, inset 3px 3px 0 #dfdfdf; }
 .w95.petit { min-width: 0; height: 26px; padding: 0 10px; font-size: 11.5px; }
 .w95.carre { min-width: 0; width: 28px; height: 26px; padding: 0; font-family: var(--vt); font-size: 20px; }
 .w95:active:not(:disabled) { box-shadow: inset 2px 2px 0 #404040, inset -2px -2px 0 #fff, inset 3px 3px 0 #808080; background: #d4d4d4; }
 .w95.actif { background: var(--bleu); color: #fff; box-shadow: inset 2px 2px 0 #0b0870, inset -2px -2px 0 #6f6bff; }
-.w95:focus-visible { outline: 1px dotted #000; outline-offset: -7px; }
 .w95.principal { box-shadow: 0 0 0 1px #000, inset -2px -2px 0 #404040, inset 2px 2px 0 #fff, inset -3px -3px 0 #808080, inset 3px 3px 0 #dfdfdf; }
 .w95:disabled { color: #8a8a8a; text-shadow: 1px 1px 0 #fff; cursor: default; }
-.creux { background: #fff; box-shadow: inset 2px 2px 0 #808080, inset -2px -2px 0 #fff, inset 3px 3px 0 #404040, inset -3px -3px 0 #dfdfdf; }
+.w95:focus-visible { outline: 1px dotted #000; outline-offset: -7px; }
 
-/* ---------- Étiquettes ---------- */
-.tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; font-size: 11.5px; background: var(--bleu-clair); color: var(--bleu); }
-.tag.gris { background: var(--gris); color: var(--encre-2); }
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 7px; font-size: 11.5px; background: var(--bleu-clair); color: var(--bleu); }
 .etiquette { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--encre-2); }
+.discret { color: var(--encre-3); font-size: 12px; }
 
-/* ---------- Défilement ---------- */
 .scroll { overflow: auto; user-select: text; }
-.scroll::-webkit-scrollbar { width: 16px; height: 16px; }
-.scroll::-webkit-scrollbar-track { background: repeating-conic-gradient(#e6e6e6 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
-.scroll::-webkit-scrollbar-thumb { background: var(--w95); box-shadow: inset -1px -1px 0 #404040, inset 1px 1px 0 #fff, inset -2px -2px 0 #808080; }
+.scroll::-webkit-scrollbar { width: 14px; height: 14px; }
+.scroll::-webkit-scrollbar-track { background: var(--gris); border-left: 1px solid var(--trait); }
+.scroll::-webkit-scrollbar-thumb { background: var(--w95); box-shadow: inset -1px -1px 0 #404040, inset 1px 1px 0 #fff; }
 
-/* ---------- Texte du dossier ---------- */
-.titre-vt { font-family: var(--vt); font-weight: 400; font-size: 40px; line-height: .95; color: var(--bleu); margin: 0 0 8px; }
-.texte { font-size: 13px; line-height: 1.7; color: var(--encre); }
-.texte h1 { font-family: var(--vt); font-weight: 400; font-size: 34px; line-height: 1; color: var(--encre); margin: 0 0 14px; }
-.texte h2 { font-family: var(--vt); font-weight: 400; font-size: 34px; line-height: 1; color: var(--bleu); margin: 4px 0 14px; }
-.texte h3 { font-weight: 600; font-size: 14px; margin: 26px 0 8px; }
-.texte h4 { font-weight: 600; font-size: 13px; margin: 22px 0 6px; padding-left: 10px; border-left: 3px solid var(--bleu); }
-.texte h5 { font-weight: 500; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--encre-2); margin: 20px 0 8px; }
-.texte p { margin: 0 0 12px; }
-.texte ul, .texte ol { margin: 0 0 12px; padding-left: 20px; }
-.texte li { margin: 0 0 6px; }
-.texte a { color: var(--bleu); }
+/* Liens : soulignés, toujours lisibles comme des liens */
+a { color: var(--bleu); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+a:hover { background: var(--bleu-clair); }
+
+/* ---------- Le cœur de l'enquête : serif, hiérarchie marquée ---------- */
+.texte { font-family: var(--serif); font-size: 16px; line-height: 1.55; color: var(--encre); }
+.texte p { margin: 0 0 .75em; }
+.texte ul, .texte ol { margin: 0 0 .8em; padding-left: 1.2em; }
+.texte li { margin: 0 0 .35em; }
+.texte li > p { margin: 0; }
 .texte strong { font-weight: 600; }
-.texte blockquote { margin: 10px 0 14px; padding: 12px 14px; background: var(--bleu-clair); border-left: 3px solid var(--bleu); color: #1b1880; }
-.texte blockquote p:last-child { margin: 0; }
-.texte table { border-collapse: collapse; width: 100%; font-size: 12px; margin: 8px 0 16px; }
-.texte th { text-align: left; font-weight: 500; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--encre-2); border-bottom: 2px solid var(--encre); padding: 6px 8px; }
-.texte td { border-bottom: 1px solid var(--trait); padding: 8px; vertical-align: top; }
-.texte td.num { font-family: var(--vt); font-size: 20px; color: var(--bleu); }
-.discret { color: var(--encre-3); font-size: 11.5px; }
-.a-venir { position: relative; margin: 18px 0; padding: 16px 16px 6px; border: 2px dashed var(--orange); background: #fff8f3; }
-.a-venir-tag { position: absolute; top: -11px; left: 12px; background: var(--orange); color: #fff; font-family: var(--vt); font-size: 17px; line-height: 1; padding: 3px 7px 2px; }
+.texte em { font-style: italic; }
+.texte h1 { font-family: var(--vt); font-weight: 400; font-size: 44px; line-height: .95; color: var(--bleu); margin: 0 0 .4em; }
+.texte h2 { font-family: var(--vt); font-weight: 400; font-size: 46px; line-height: .95; color: var(--bleu); margin: 1.6em 0 .5em; padding-top: .5em; border-top: 3px solid var(--encre); }
+.texte h2:first-child { margin-top: 0; }
+.texte h3 { font-family: var(--serif); font-weight: 600; font-size: 25px; line-height: 1.2; margin: 1.6em 0 .5em; }
+.texte h4 { font-family: var(--serif); font-weight: 600; font-size: 19px; line-height: 1.3; margin: 1.5em 0 .4em; padding-left: 12px; border-left: 4px solid var(--bleu); }
+.texte h5 { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--encre-2); margin: 1.4em 0 .5em; }
+.texte h2 + p > em:only-child, .texte h3 + p > em:only-child { color: var(--encre-2); font-size: 17px; }
 
-/* ---------- Dialogue ---------- */
+/* Verbatims : pas d'encadré, un filet et une attribution */
+.texte blockquote { margin: .7em 0 1em; padding: 0 0 0 16px; border-left: 2px solid var(--encre); font-size: 15.5px; }
+.texte blockquote p { margin: 0 0 .3em; }
+.texte blockquote .attribution { font-family: var(--mono); font-size: 11.5px; color: var(--encre-2); }
+.texte blockquote .attribution strong { font-weight: 600; color: var(--encre); }
+.date-verbatim { color: var(--encre-3); }
+.lien-entretien { font-family: var(--mono); }
+
+/* Question et hypothèses : identité propre */
+.texte p.question { font-style: italic; font-size: 17px; margin: .4em 0 .9em; }
+.question-etiquette { font-family: var(--vt); font-style: normal; font-size: 19px; color: #fff; background: var(--encre); padding: 0 6px; margin-right: 8px; }
+.texte ul.hypotheses { list-style: none; padding: 0; margin: .4em 0 1.2em; }
+.texte li.hypothese { position: relative; padding: 2px 0 2px 58px; margin: 0 0 .7em; min-height: 30px; }
+.texte li.hypothese::before { content: attr(data-h); position: absolute; left: 0; top: 2px; width: 46px; height: 26px; display: grid; place-items: center; background: var(--bleu); color: #fff; font-family: var(--vt); font-size: 21px; line-height: 1; }
+
+.texte table { border-collapse: collapse; width: 100%; font-family: var(--mono); font-size: 12px; margin: .4em 0 1em; }
+.texte th { text-align: left; font-weight: 500; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--encre-2); border-bottom: 2px solid var(--encre); padding: 5px 8px; vertical-align: bottom; }
+.texte td { border-bottom: 1px solid var(--trait); padding: 6px 8px; vertical-align: top; line-height: 1.45; }
+.texte td.num { font-family: var(--vt); font-size: 20px; color: var(--bleu); }
+.a-venir { margin: 1em 0; padding: 10px 0 2px 14px; border-left: 4px solid var(--orange); }
+
+/* Figures, grille, carte, schéma */
+.figure { margin: .6em 0 1.2em; }
+.figure figcaption { margin-top: 6px; font-family: var(--mono); font-size: 11.5px; color: var(--encre-2); line-height: 1.45; }
+.texte img { max-width: 100%; display: block; border: 1px solid var(--trait); margin-bottom: 6px; }
+.figure p { margin: 0; }
+.num-dim { font-family: var(--vt); font-size: 17px; color: var(--bleu); letter-spacing: 0; }
+.grille-defile { margin: .4em 0 1em; border-top: 2px solid var(--encre); }
+.texte table.grille-complete { width: max-content; margin: 0; }
+.texte table.grille-complete th, .texte table.grille-complete td { width: 150px; min-width: 150px; }
+.texte table.grille-complete td.dim, .texte table.grille-complete th:first-child { width: 190px; min-width: 190px; position: sticky; left: 0; background: var(--gris); z-index: 1; font-weight: 500; }
+.texte table.grille-complete tr.bloc-ligne td { background: var(--bleu); color: #fff; font-family: var(--vt); font-size: 18px; padding: 3px 8px; position: static; }
+.dimensions { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--encre); border-bottom: 1px solid var(--encre); margin: .4em 0 1em; font-family: var(--mono); font-size: 12px; }
+.dim-bloc { padding: 8px 10px 8px 0; line-height: 1.6; }
+.dim-titre { font-weight: 600; margin-bottom: 4px; }
+.carte-statique { width: 100%; height: auto; display: block; background: #fff; border-top: 2px solid var(--encre); font-family: var(--mono); }
+.carte-statique .axe, #carte .axe { stroke: var(--encre); stroke-width: 1.5; }
+.carte-statique .grille, #carte .grille { stroke: var(--trait); stroke-dasharray: 2 5; }
+.carte-statique .lib-axe, #carte .lib-axe { font-size: 10.5px; letter-spacing: .12em; fill: var(--encre-2); text-transform: uppercase; }
+.point { cursor: pointer; }
+.point text { font-size: 12px; pointer-events: none; }
+.point .etq { font-size: 10px; }
+.point:hover rect.fond, .point:focus rect.fond { stroke: var(--encre); stroke-width: 1; }
+.point.choisi rect.fond { stroke: var(--encre); stroke-width: 2; }
+.pastille { stroke: #fff; stroke-width: 2; }
+.legende-carte { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-family: var(--mono); }
+.lien-personne { cursor: pointer; }
+.chaine { display: flex; align-items: stretch; gap: 0; border-top: 2px solid var(--encre); border-bottom: 1px solid var(--encre); font-family: var(--mono); }
+.chaine-etape { flex: 1; padding: 10px 10px 10px 0; }
+.chaine-etape.passage .chaine-nom { color: var(--orange); }
+.chaine-num { font-family: var(--vt); font-size: 20px; color: var(--bleu); }
+.chaine-nom { font-weight: 600; font-size: 13px; }
+.chaine-outils { font-size: 12px; color: var(--encre-2); margin-top: 2px; }
+.chaine-note { margin-top: 6px; font-size: 11px; color: var(--orange); border-top: 1px solid var(--orange); padding-top: 4px; }
+.chaine-fleche { align-self: center; font-family: var(--vt); font-size: 26px; color: var(--encre-3); padding: 0 8px; }
+
+/* Transcriptions */
+.entretien { font-size: 15px; }
+.entretien p > em:only-child { color: var(--encre-2); }
+.entretien code { font-family: var(--mono); font-size: 10.5px; color: var(--encre-3); background: none; }
+.entretien p > strong:first-child { font-family: var(--mono); font-size: 12px; color: var(--bleu); }
+.surligne { background: #fff36b; }
+
+/* Dialogue */
 .voile { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(10, 8, 80, .35); -webkit-app-region: no-drag; }
 .voile[hidden] { display: none; }
 .dialogue { width: 420px; }
 .dialogue .corps { padding: 20px 20px 16px; display: flex; gap: 16px; line-height: 1.5; }
 .dialogue .actions { display: flex; justify-content: flex-end; gap: 8px; padding: 0 16px 16px; }
 .icone-alerte { flex: none; width: 38px; height: 38px; background: var(--bleu); color: #fff; display: grid; place-items: center; font-family: var(--vt); font-size: 30px; }
-
-/* Transcriptions d'entretiens */
-.entretien h1 { color: var(--bleu); }
-.entretien p > em:only-child { color: var(--encre-2); }
-.entretien code { font-family: var(--mono); font-size: 10.5px; color: var(--encre-3); background: none; }
-.entretien p strong:first-child { color: var(--bleu); }
-
-/* ---------- Figures, grille de codage, carte ---------- */
-.figure { margin: 14px 0 18px; padding: 0; }
-.figure figcaption { margin-top: 6px; font-size: 11px; color: var(--encre-3); }
-.texte img { max-width: 100%; display: block; border: 1px solid var(--trait); background: #fff; }
-.figure p { margin: 0 0 8px; }
-.texte table.grille { font-size: 11.5px; line-height: 1.45; }
-.texte table.grille th { font-size: 10px; vertical-align: bottom; }
-.texte table.grille td { padding: 6px 8px; }
-.num-dim { font-family: var(--vt); font-size: 17px; color: var(--bleu); letter-spacing: 0; }
-.grille-defile { margin: 10px 0 18px; border: 1px solid var(--trait); background: #fff; }
-.texte table.grille-complete { width: max-content; margin: 0; }
-.texte table.grille-complete th, .texte table.grille-complete td { width: 150px; min-width: 150px; }
-.texte table.grille-complete td.dim, .texte table.grille-complete th:first-child { width: 190px; min-width: 190px; position: sticky; left: 0; background: var(--gris); z-index: 1; font-weight: 500; }
-.texte table.grille-complete tr.bloc-ligne td { background: var(--bleu); color: #fff; font-family: var(--vt); font-size: 18px; padding: 4px 8px; position: static; }
-.dimensions { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--encre); margin: 10px 0 16px; font-size: 11.5px; }
-.dim-bloc { padding: 10px 12px; border-right: 1px solid var(--encre); line-height: 1.6; }
-.dim-bloc:last-child { border-right: 0; }
-.dim-titre { font-weight: 600; margin-bottom: 4px; }
-.carte-statique { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--trait); font-family: var(--mono); }
-.carte-statique .axe { stroke: var(--encre); stroke-width: 1.5; }
-.carte-statique .grille { stroke: var(--trait); stroke-dasharray: 2 5; }
-.carte-statique .lib-axe { font-size: 10.5px; letter-spacing: .12em; fill: var(--encre-2); text-transform: uppercase; }
-.carte-statique .point text { font-size: 12px; }
-.carte-statique .point .etq { font-size: 10px; }
-.carte-statique .pastille { stroke: #fff; stroke-width: 2; }
-.legende-carte { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.texte .figure img + img { margin-top: 8px; }

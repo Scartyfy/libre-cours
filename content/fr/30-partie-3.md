@@ -33,7 +33,7 @@ Le temps pèse aussi sur celles et ceux qui adoptent. Adélaïde situe son expé
 :::grille 10
 :::
 
-À consulter : les demandes de financement (« grants ») de FreeCAD sur GitHub, le job board d’Open Source Design (opensourcedesign.net/jobs) et la page de sponsors GitHub de Jan C. Borchardt.
+À consulter : les demandes de financement (« grants ») de FreeCAD sur GitHub, le job board d’Open Source Design (<https://opensourcedesign.net/jobs/>) et la page de sponsors GitHub de Jan C. Borchardt.
 
 ##### Bibliographie
 
@@ -76,6 +76,8 @@ Question soulevée : quelles sont les conditions socio-économiques favorables 
 
 L’arrivée de l’IA générative divise l’écosystème libre d’une manière que ses acteurs décrivent eux-mêmes comme sans précédent. Jan C. Borchardt, design lead chez Nextcloud et cofondateur d’Open Source Design, le formule ainsi : « I haven’t seen a thing before, in the years that I’ve been working on open source, that has split the community so much. » Cinq des neuf personnes interrogées n’ont pas d’usage courant de l’IA générative, et les politiques de projets se partagent de la même façon : sur 120 politiques publiées recensées en août 2026, 72 autorisent l’assistance par IA sous conditions, 37 l’interdisent et 11 n’ont pas tranché. Nous documentons ici deux cas contraires.
 
+Deux précautions s'imposent. D'abord, l'IA ne fait peut-être pas que révéler un clivage existant : elle pourrait le créer, en forçant chaque contributeur et chaque projet à prendre position sur un outil que personne ne leur demandait d'adopter il y a deux ans. Ensuite, le marché évolue plus vite que l'enquête : la suite ArtCraft est passée de zéro à sept applications en moins d'un an, et le noyau Linux a inscrit en janvier 2026 l'obligation de déclarer l'usage de l'IA (étiquette « Assisted-by »), avant de l'abandonner dès octobre, ses mainteneurs jugeant les outils d'IA désormais utiles pour trouver de vrais bugs ([The Register, 14 octobre 2026](https://www.theregister.com/ai-and-ml/2026/10/14/linux-kernel-devs-drop_obligatory_confession_of_ai_tool_usage/5303140) ; [The Next Web](https://thenextweb.com/news/torvalds-ai-assisted-by-tag-utterly-stupid-open-source-summit)). Ce que nous décrivons est un état du terrain à l'automne 2026, probablement dépassé dans quelques mois.
+
 #### Observation 1 : pour l’IA, un levier de code, de composants et de clonage
 
 L’IA permet d’abord de franchir la barrière du code identifiée en partie 1. L’ingénieur-contributeur de FreeCAD, qui n’est ni développeur ni designer de formation, affirme que certaines évolutions n’auraient pas été possibles sans elle. Jan C. Borchardt décrit la même ouverture du côté du design : avec les composants et les règles d’interface fournis en entrée, un modèle fait un meilleur travail visuel qu’un développeur seul. Plusieurs projets suivent : le noyau Linux autorise le code assisté par IA tant que le contributeur le comprend et en répond, et Debian, par sa résolution 2026-002, n’approuve ni n’interdit mais fixe un cadre de responsabilité individuelle.
@@ -104,7 +106,7 @@ L’IA devient enfin un argument pour le libre. Eriol Fox travaille pour des cli
 La même cartographie, colorée selon la position face à l’IA : le refus ne recoupe ni le capital-code ni la politisation.
 :::
 
-À consulter : ArtCraft (PhotoCraft face à Photoshop), les outils d’Étienne Mineur (etienne.design/tools), les politiques IA du noyau Linux (docs.kernel.org/process/coding-assistants.html) et de Debian (debian.org/vote/2026/vote_002).
+À consulter : ArtCraft (PhotoCraft face à Photoshop), les outils d’Étienne Mineur (<https://etienne.design/tools>), les politiques IA du noyau Linux (<https://docs.kernel.org/process/coding-assistants.html>) et de Debian (<https://www.debian.org/vote/2026/vote_002>).
 
 ##### Bibliographie
 
@@ -149,7 +151,7 @@ La fermeture gagne enfin les projets eux-mêmes. GIMP, que plusieurs de nos inte
 :::grille 11
 :::
 
-À consulter : le modèle de merge request de GIMP, qui exclut tout contenu généré par IA, et l’annonce de Daniel Stenberg sur la fin du bug bounty de curl (daniel.haxx.se).
+À consulter : le modèle de merge request de GIMP, qui exclut tout contenu généré par IA, et l’annonce de Daniel Stenberg sur la fin du bug bounty de curl (<https://daniel.haxx.se/blog/>).
 
 ##### Bibliographie
 
@@ -166,6 +168,17 @@ Question soulevée : l’IA ouvre-t-elle ou referme-t-elle la contribution au l
 - Hypothèse 13 (H13) : la capacité à refuser l’IA se distribue comme la capacité à contribuer bénévolement, c’est-à-dire selon le statut économique.
 
 - Hypothèse 14 (H14) : la fermeture du commun ne résulte pas de la captation mais d’une asymétrie du consentement, le partage exigeant l’unanimité là où le refus suffit d’une voix.
+
+- Hypothèse 15 (H15) : l’IA accélère la production du libre plus vite que les communautés ne se dotent de règles, et crée ainsi le clivage autant qu’elle le révèle. Le noyau Linux, qui a autorisé puis allégé en quelques mois l’encadrement du code assisté par IA, en est l’exemple le plus net.
+
+##### Sources des hypothèses
+
+- Documentation du noyau Linux, *Coding assistants* : <https://docs.kernel.org/process/coding-assistants.html>
+- The Register, *Linux kernel devs drop obligatory confession of AI tool usage*, 14 octobre 2026 : <https://www.theregister.com/ai-and-ml/2026/10/14/linux-kernel-devs-drop_obligatory_confession_of_ai_tool_usage/5303140>
+- The Next Web, *Torvalds calls AI disclosure rules « utterly stupid » as Linux drops its tag*, octobre 2026 : <https://thenextweb.com/news/torvalds-ai-assisted-by-tag-utterly-stupid-open-source-summit>
+- Debian, résolution générale 2026-002 : <https://www.debian.org/vote/2026/vote_002>
+- Catalogue des politiques IA des projets open source : <https://github.com/melissawm/open-source-ai-contribution-policies>
+- Daniel Stenberg, *The end of the curl bug-bounty*, 26 janvier 2026 : <https://daniel.haxx.se/blog/>
 
 ##### Note sur les sources
 

@@ -1,323 +1,250 @@
-/* Libre Cours — logique de l'assistant d'installation */
+/* Libre Cours — assistant d'installation */
 (async function () {
-  const { api, rendre, sections, mots, echapper, trame, dessinGlobe, dessinLibertes, mdTranscriptions } = window.LC;
+  const LC = window.LC;
+  const { api, rendre, planPartie, echapper, trame, dessinGlobe, dessinCopyleft } = LC;
   const $ = s => document.querySelector(s);
-  const data = await api.contenu();
-  const { projet, enquetes, grille, fichiers, transcriptions } = data;
-  const ctx = { enquetes, grille, transcriptions };
-  // Les composants « dossier » (transcriptions) sont lus comme un fichier virtuel
-  for (const c of projet.composants) if (c.dossier === 'transcriptions') { c.fichier = '__transcriptions.md'; fichiers[c.fichier] = mdTranscriptions(enquetes, transcriptions); }
+  const T = k => LC.T(k);
 
-  const ETAPES = [
-    { id: 'bienvenue', nom: 'Bienvenue' },
-    { id: 'licence', nom: 'Licence' },
-    { id: 'dossier', nom: 'Dossier' },
-    { id: 'composants', nom: 'Composants' },
-    { id: 'installation', nom: 'Installation' },
-    { id: 'fin', nom: 'Terminé' },
-  ];
+  // ---------- 0. Choix de la langue ----------
+  const etatPrecedent = await api.etat();
+  if (etatPrecedent?.langue === 'en') document.querySelector('input[name=langue][value=en]').checked = true;
+  const qs = new URLSearchParams(location.search);
+  if (qs.get('langue')) document.querySelector(`input[name=langue][value=${qs.get('langue')}]`).checked = true;
+  if (!qs.get('langue')) await new Promise(res => {
+    $('#langue-ok').onclick = res;
+    document.addEventListener('keydown', function k(e) { if (e.key === 'Enter' && !$('#choix-langue').hidden) { document.removeEventListener('keydown', k); res(); } });
+  });
+  const langue = document.querySelector('input[name=langue]:checked').value;
+  LC.setLangue(langue);
+  await api.langue(langue);
+  $('#choix-langue').hidden = true;
+  $('#assistant').hidden = false;
+
+  const data = await api.contenu(langue);
+  const { projet, enquetes, fichiers } = data;
+  const ctx = data;
+  const ETAPES = ['bienvenue', 'licence', 'dossier', 'composants', 'installation', 'fin'];
   const etat = {
-    i: 0,
-    licenceLue: false,
-    licenceAcceptee: false,
+    i: 0, max: 0, licenceLue: false, licenceAcceptee: false,
     dossier: await api.dossierDefaut(),
     composants: new Set(projet.composants.map(c => c.id)),
-    selection: { comp: projet.composants[0].id, sec: null },
-    installee: false,
-    resultat: null,
-    ouvrirDossier: false,
-    lancer: true,
+    selection: projet.composants[0].id,
+    enCours: false, installee: false, resultat: null, lancer: true, ouvrirDossier: false,
   };
+  document.title = projet.nom;
+  $('#entete').textContent = `${T('installation')} — ${projet.nom} ${projet.version}`;
+  $('#btn-annuler').textContent = T('annuler');
+  $('#q-quitter').textContent = T('quitter'); $('#q-quitter-note').textContent = T('quitterNote');
+  $('#annuler-oui').textContent = T('oui'); $('#annuler-non').textContent = T('non');
 
-  document.title = `Installation — ${projet.nom}`;
-  $('#entete-version').textContent = `Installation — ${projet.nom} ${projet.version}`;
-
-  // ---------- Barre d'étapes ----------
+  // ---------- Étapes cliquables ----------
+  const accessible = k => !etat.enCours && (etat.installee ? k >= 4 : k <= etat.max && k < 4);
   function dessinerEtapes() {
-    $('#etapes').innerHTML = ETAPES.map((e, k) =>
-      `<span class="etape ${k === etat.i ? 'active' : ''} ${k < etat.i ? 'faite' : ''}"><span class="num">${String(k + 1).padStart(2, '0')}</span>${e.nom}</span>`).join('');
+    $('#etapes').innerHTML = T('etapes').map((nom, k) =>
+      `<button class="etape ${k === etat.i ? 'active' : ''} ${accessible(k) && k !== etat.i ? 'accessible' : ''}" data-k="${k}" ${accessible(k) ? '' : 'disabled'}><span class="num">${String(k + 1).padStart(2, '0')}</span>${nom}</button>`).join('');
+    $('#etapes').querySelectorAll('.etape.accessible').forEach(b => b.onclick = () => aller(+b.dataset.k));
   }
 
   // ---------- Visuels tramés ----------
-  let animGlobe = null;
-  function visuel(type, legende) {
-    return `<div class="visuel">
-      <div class="retro">
-        <div class="retro-barre"><span class="retro-btn">×</span><span class="retro-btn">□</span><span class="retro-btn">_</span><span class="titre">${type}.png</span></div>
-        <canvas data-visuel="${type}" width="460" height="560"></canvas>
-      </div>
-      <div class="legende">${legende}</div>
-    </div>`;
-  }
-  function dessinDossier(t, w, h) {
-    t.fillStyle = '#ffffff'; t.fillRect(0, 0, w, h);
-    const x = w * 0.16, y = h * 0.34, W = w * 0.68, H = h * 0.36;
-    t.fillStyle = '#5a5a5a'; t.fillRect(x, y - H * 0.14, W * 0.42, H * 0.2);
-    let g = t.createLinearGradient(x, y, x, y + H); g.addColorStop(0, '#111'); g.addColorStop(1, '#555');
-    t.fillStyle = g; t.fillRect(x, y, W, H);
-    // feuilles qui dépassent
-    t.fillStyle = '#fff'; t.fillRect(x + W * 0.08, y - H * 0.08, W * 0.7, H * 0.4);
-    t.fillStyle = '#eee'; t.fillRect(x + W * 0.16, y - H * 0.18, W * 0.66, H * 0.4);
-    g = t.createLinearGradient(x, y + H * 0.2, x, y + H); g.addColorStop(0, '#444'); g.addColorStop(1, '#999');
-    t.fillStyle = g; t.beginPath(); t.moveTo(x - W * 0.04, y + H * 0.22); t.lineTo(x + W * 1.04, y + H * 0.22); t.lineTo(x + W, y + H); t.lineTo(x, y + H); t.fill();
-    t.fillStyle = '#fff'; t.font = `bold ${Math.round(H * 0.22)}px monospace`; t.fillText('{ }', x + W * 0.38, y + H * 0.75);
-  }
-  function peindreVisuels() {
-    if (animGlobe) { clearInterval(animGlobe); animGlobe = null; }
+  let anim = null;
+  const visuel = (type, legende) => `<div class="visuel"><canvas data-visuel="${type}" width="440" height="560"></canvas><div class="legende">${legende}</div></div>`;
+  function peindre() {
+    if (anim) { clearInterval(anim); anim = null; }
     document.querySelectorAll('canvas[data-visuel]').forEach(c => {
-      const type = c.dataset.visuel;
-      if (type === 'globe') {
-        let r = 0;
-        const peindre = () => { trame(c, dessinGlobe(r), { pixel: 3 }); r += 0.06; };
-        peindre(); animGlobe = setInterval(peindre, 140);
-      } else if (type === 'copyleft') trame(c, dessinLibertes, { pixel: 3 });
-      else if (type === 'dossier') trame(c, dessinDossier, { pixel: 3 });
+      if (c.dataset.visuel === 'globe') { let r = 0; const f = () => { trame(c, dessinGlobe(r)); r += 0.06; }; f(); anim = setInterval(f, 140); }
+      else trame(c, dessinCopyleft);
     });
   }
 
-  // ---------- Rendu de chaque étape ----------
   const corps = $('#corps');
-
   const vues = {
     bienvenue() {
       corps.className = 'corps-etape';
-      corps.innerHTML = visuel('globe', 'BIENVENUE<br>DANS LE COMMUN') + `
+      corps.innerHTML = visuel('globe', langue === 'fr' ? 'BIENVENUE<br>DANS LE COMMUN' : 'WELCOME<br>TO THE COMMONS') + `
         <div class="colonne">
-          <h1 class="titre-vt">Bienvenue dans l'installation de ${echapper(projet.nom)}</h1>
-          <p class="chapo">Cet assistant va installer sur votre ordinateur une enquête sur les designers et les logiciels libres. Lisez chaque étape : c'est le dossier lui-même.</p>
-          <div class="boite cadre scroll texte">${rendre(fichiers[projet.etapes.bienvenue], ctx)}</div>
+          <h1 class="titre-vt">${echapper(T('bienvenueTitre')(projet.nom))}</h1>
+          <p class="chapo">${T('bienvenueChapo')}</p>
+          <div class="lecture-zone scroll texte">${rendre(fichiers[projet.etapes.bienvenue], ctx)}</div>
         </div>`;
-      $('#pied-info').textContent = `Par ${projet.auteurs.join(', ')}`;
+      $('#pied-info').textContent = projet.auteurs.join(', ');
     },
-
     licence() {
-      corps.className = 'corps-etape';
-      corps.innerHTML = visuel('copyleft', 'UTILISER · ÉTUDIER<br>MODIFIER · PARTAGER') + `
+      corps.className = 'corps-etape pleine';
+      corps.innerHTML = `
         <div class="colonne">
-          <h1 class="titre-vt">Contrat de licence</h1>
-          <p class="chapo">Veuillez lire le contrat suivant. Vous devez l'accepter pour poursuivre l'installation.</p>
-          <div class="boite creux scroll licence texte" id="licence">${rendre(fichiers[projet.etapes.licence], ctx)}</div>
+          <h1 class="titre-vt">${T('licenceTitre')}</h1>
+          <p class="chapo">${T('licenceChapo')}</p>
+          <div class="lecture-zone scroll texte" id="licence">${rendre(fichiers[projet.etapes.licence], ctx)}</div>
           <div class="choix">
-            <label class="${etat.licenceLue ? '' : 'desactive'}" id="lab-ok"><input type="radio" name="lic" value="ok" ${etat.licenceAcceptee ? 'checked' : ''} ${etat.licenceLue ? '' : 'disabled'}> J'accepte les termes du contrat de licence
-              ${etat.licenceLue ? '' : '<span class="indice" id="indice">Lire jusqu\'en bas</span>'}</label>
-            <label><input type="radio" name="lic" value="non" ${etat.licenceAcceptee ? '' : 'checked'}> Je n'accepte pas les termes du contrat de licence</label>
+            <label class="${etat.licenceLue ? '' : 'desactive'}" id="lab-ok"><input type="radio" name="lic" value="ok" ${etat.licenceAcceptee ? 'checked' : ''} ${etat.licenceLue ? '' : 'disabled'}> ${T('accepte')}
+              ${etat.licenceLue ? '' : `<span class="indice" id="indice">${T('lireBas')} ↓</span>`}</label>
+            <label><input type="radio" name="lic" value="non" ${etat.licenceAcceptee ? '' : 'checked'}> ${T('refuse')}</label>
           </div>
         </div>`;
       const box = $('#licence');
       const verifier = () => {
         if (!etat.licenceLue && box.scrollTop + box.clientHeight >= box.scrollHeight - 24) {
-          etat.licenceLue = true;
-          $('#lab-ok').classList.remove('desactive');
-          $('#lab-ok input').disabled = false;
-          $('#indice')?.remove();
+          etat.licenceLue = true; $('#lab-ok').classList.remove('desactive'); $('#lab-ok input').disabled = false; $('#indice')?.remove();
         }
       };
       box.addEventListener('scroll', verifier); verifier();
-      corps.querySelectorAll('input[name=lic]').forEach(r => r.addEventListener('change', () => {
-        etat.licenceAcceptee = r.value === 'ok' && r.checked; boutons();
-      }));
-      $('#pied-info').textContent = `${enquetes.personnes.length} entretiens · 12 dimensions · 3 blocs`;
+      corps.querySelectorAll('input[name=lic]').forEach(r => r.addEventListener('change', () => { etat.licenceAcceptee = r.value === 'ok' && r.checked; boutons(); }));
+      $('#pied-info').textContent = projet.ecole || '';
     },
-
     dossier() {
-      corps.className = 'corps-etape';
-      corps.innerHTML = visuel('dossier', 'OÙ DÉPOSER<br>LE COMMUN ?') + `
+      corps.className = 'corps-etape pleine';
+      corps.innerHTML = `
         <div class="colonne">
-          <h1 class="titre-vt">Dossier de destination</h1>
-          <p class="chapo">${echapper(projet.nom)} va être installé dans le dossier suivant. Pour choisir un autre dossier, cliquez sur Parcourir.</p>
-          <div class="champ"><div class="valeur creux" id="valeur-dossier">${echapper(etat.dossier)}</div><button class="w95" id="parcourir">Parcourir…</button></div>
+          <h1 class="titre-vt">${T('dossierTitre')}</h1>
+          <p class="chapo">${echapper(T('dossierChapo')(projet.nom))}</p>
+          <div class="champ"><div class="valeur" id="valeur-dossier">${echapper(etat.dossier)}</div><button class="w95" id="parcourir">${T('parcourir')}</button></div>
           <div class="mesures">
-            <div class="mesure"><div class="chiffre">${enquetes.personnes.length}</div><span class="etiquette">entretiens</span></div>
-            <div class="mesure"><div class="chiffre">12</div><span class="etiquette">dimensions d'analyse</span></div>
-            <div class="mesure"><div class="chiffre">4</div><span class="etiquette">libertés incluses</span></div>
+            <div class="mesure"><div class="chiffre">${enquetes.personnes.length}</div><span class="etiquette">${T('entretiens')}</span></div>
+            <div class="mesure"><div class="chiffre">12</div><span class="etiquette">${T('dimensions')}</span></div>
+            <div class="mesure"><div class="chiffre">4</div><span class="etiquette">${T('libertes')}</span></div>
           </div>
-          <p class="note-dossier">Contrairement à beaucoup d'installateurs, celui-ci copie vraiment ses <strong>sources</strong> sur votre disque : les textes de l'enquête en Markdown (<code>.md</code>) et les données des entretiens (<code>.json</code>). Vous pourrez les ouvrir, les lire, les modifier et les redistribuer.</p>
+          <p class="note-dossier">${T('dossierNote')}</p>
         </div>`;
-      $('#parcourir').onclick = async () => {
-        const d = await api.choisirDossier(etat.dossier);
-        if (d) { etat.dossier = d; $('#valeur-dossier').textContent = d; }
-      };
-      $('#pied-info').textContent = 'Espace requis : un peu d’attention';
-    },
-
-    composants() {
-      corps.className = 'corps-etape pleine';
-      const arbre = projet.composants.map(c => {
-        const md = fichiers[c.fichier] || '';
-        const s = sections(md);
-        const coche = etat.composants.has(c.id);
-        const sel = etat.selection.comp === c.id && !etat.selection.sec;
-        const sous = s.sections.map((x, k) => {
-          const selS = etat.selection.comp === c.id && etat.selection.sec === k;
-          return `<div class="noeud sous ${selS ? 'choisi' : ''}" data-comp="${c.id}" data-sec="${k}"><span class="lib">${echapper(x.titre)}</span></div>`;
-        }).join('');
-        return `<div class="noeud ${sel ? 'choisi' : ''}" data-comp="${c.id}">
-            <input type="checkbox" data-coche="${c.id}" ${coche ? 'checked' : ''} ${c.requis ? 'disabled title="Composant requis"' : ''}>
-            <span class="lib">${echapper(c.titre)}</span><span class="poids">${c.requis ? 'requis' : 'facultatif'}</span>
-          </div>${sous}`;
-      }).join('');
-      const comp = projet.composants.find(c => c.id === etat.selection.comp);
-      const md = fichiers[comp.fichier] || '';
-      const contenu = etat.selection.sec == null ? md : sections(md).sections[etat.selection.sec].md;
-      const titre = etat.selection.sec == null ? comp.titre : sections(md).sections[etat.selection.sec].titre;
-      corps.innerHTML = `
-        <div class="colonne">
-          <h1 class="titre-vt">Choisir les composants</h1>
-          <p class="chapo">Sélectionnez une partie pour lire sa description complète. Les trois parties et la conclusion sont requises ; les annexes et les transcriptions sont facultatives.</p>
-          <div class="composants">
-            <div class="arbre creux scroll">${arbre}</div>
-            <div class="description">
-              <div class="description-barre"><span class="etiquette">Description · ${echapper(titre)}</span><button class="w95 petit" id="agrandir">Lire en grand</button></div>
-              <article class="texte scroll ${comp.dossier ? 'entretien' : ''}" id="desc">${rendre(contenu, ctx)}</article>
-            </div>
-          </div>
-        </div>`;
-      corps.querySelectorAll('.noeud').forEach(n => n.addEventListener('click', e => {
-        if (e.target.matches('input')) return;
-        etat.selection = { comp: n.dataset.comp, sec: n.dataset.sec == null ? null : +n.dataset.sec };
-        vues.composants(); corps.querySelectorAll('.corps-etape > *').forEach(x => x.style.animation = 'none');
-      }));
-      corps.querySelectorAll('input[data-coche]').forEach(c => c.addEventListener('change', () => {
-        c.checked ? etat.composants.add(c.dataset.coche) : etat.composants.delete(c.dataset.coche);
-        vues.composants();
-      }));
-      $('#agrandir').onclick = () => ouvrirLecteur(titre, contenu);
-      $('#pied-info').textContent = `${projet.composants.filter(c => etat.composants.has(c.id)).length} composants sur ${projet.composants.length} sélectionnés`;
-    },
-
-    installation() {
-      corps.className = 'corps-etape pleine';
-      corps.innerHTML = `
-        <div class="installation">
-          <h1 class="titre-vt">Installation de ${echapper(projet.nom)}</h1>
-          <p class="chapo" style="margin-bottom:10px">Veuillez patienter pendant que l'enquête est installée sur votre ordinateur.</p>
-          <div class="statut" id="statut">Préparation…</div>
-          <div class="progression creux" id="barre">${'<span class="bloc-p"></span>'.repeat(32)}</div>
-          <div class="temps"><span id="pourcent">0 %</span><span>Temps restant estimé : <span id="restant">non déterminé…</span></span></div>
-          <div class="verbatim">
-            <div class="haut"><span id="v-num">VERBATIM 01</span><span id="v-partie"></span></div>
-            <blockquote id="v-texte"></blockquote>
-            <div class="qui" id="v-qui"></div>
-          </div>
-          <div class="commandes-install">
-            <button class="w95 petit" id="details">Afficher les détails</button>
-            <button class="w95 petit" id="avance">Avance rapide</button>
-          </div>
-          <div class="journal creux scroll" id="journal"></div>
-        </div>`;
-      $('#details').onclick = () => { const j = $('#journal'); j.classList.toggle('visible'); document.querySelector('.installation').classList.toggle('details', j.classList.contains('visible')); $('#details').textContent = j.classList.contains('visible') ? 'Masquer les détails' : 'Afficher les détails'; };
-      lancerInstallation();
+      $('#parcourir').onclick = async () => { const d = await api.choisirDossier(etat.dossier); if (d) { etat.dossier = d; $('#valeur-dossier').textContent = d; } };
       $('#pied-info').textContent = '';
     },
-
+    composants() {
+      corps.className = 'corps-etape pleine';
+      const liste = projet.composants.map((c, k) => `
+        <div class="noeud ${etat.selection === c.id ? 'choisi' : ''}" data-comp="${c.id}">
+          <input type="checkbox" data-coche="${c.id}" ${etat.composants.has(c.id) ? 'checked' : ''} ${c.requis ? 'disabled' : ''}>
+          <span class="num-partie">${k < 3 ? k + 1 : '·'}</span>
+          <span class="lib">${echapper(c.titre)}</span><span class="poids">${c.requis ? T('requis') : T('facultatif')}</span>
+        </div>`).join('');
+      corps.innerHTML = `
+        <div class="colonne">
+          <h1 class="titre-vt">${T('composantsTitre')}</h1>
+          <p class="chapo">${T('composantsChapo')}</p>
+          <div class="plan"><div class="plan-liste">${liste}</div><div class="plan-detail scroll" id="plan-detail"></div></div>
+        </div>`;
+      detailComposant();
+      corps.querySelectorAll('.noeud').forEach(n => n.addEventListener('click', e => {
+        if (e.target.matches('input')) return;
+        etat.selection = n.dataset.comp;
+        corps.querySelectorAll('.noeud').forEach(x => x.classList.toggle('choisi', x === n));
+        detailComposant();
+      }));
+      corps.querySelectorAll('input[data-coche]').forEach(c => c.addEventListener('change', () => {
+        c.checked ? etat.composants.add(c.dataset.coche) : etat.composants.delete(c.dataset.coche); infoComposants();
+      }));
+      infoComposants();
+    },
+    installation() {
+      corps.className = 'corps-etape pleine';
+      const phases = langue === 'fr' ? ['Préparation', 'Textes', 'Données', 'Images', 'Transcriptions', 'Fin'] : ['Preparing', 'Texts', 'Data', 'Images', 'Transcriptions', 'Done'];
+      corps.innerHTML = `
+        <div class="installation">
+          <h1 class="titre-vt">${echapper(T('installTitre')(projet.nom))}</h1>
+          <p class="chapo">${T('installChapo')}</p>
+          <div class="phases" id="phases">${phases.map((p, k) => `<div class="phase" data-p="${k}">${String(k + 1).padStart(2, '0')} ${p}</div>`).join('')}</div>
+          <div class="statut"><span id="statut-fichier">…</span><span id="compteur"></span></div>
+          <div class="journal" id="journal"></div>
+          <div class="commandes-install"><button class="w95 petit" id="avance">${T('avance')}</button></div>
+        </div>`;
+      $('#pied-info').textContent = '';
+      lancerInstallation();
+    },
     fin() {
       corps.className = 'corps-etape';
-      corps.innerHTML = visuel('globe', 'INSTALLATION<br>TERMINÉE') + `
+      const comp = projet.composants.filter(c => etat.composants.has(c.id)).map(c => `<li>${echapper(c.titre)}</li>`).join('');
+      corps.innerHTML = visuel('globe', langue === 'fr' ? 'INSTALLATION<br>TERMINÉE' : 'SETUP<br>COMPLETE') + `
         <div class="colonne">
-          <h1 class="titre-vt">Fin de l'installation de ${echapper(projet.nom)}</h1>
-          <p class="chapo">${echapper(projet.nom)} a été installé dans <strong>${echapper(etat.dossier)}</strong>. Voici ce que l'enquête vous laisse.</p>
-          <div class="fin-texte scroll texte">${rendre(fichiers[projet.etapes.fin], ctx)}</div>
+          <h1 class="titre-vt">${echapper(T('finTitre')(projet.nom))}</h1>
+          <p class="chapo">${echapper(T('finChapo')(etat.dossier))}</p>
+          <ul class="fin-liste">${comp}</ul>
+          <p class="chapo">${T('finSuite')}</p>
           <div class="fin-options">
-            <label><input type="checkbox" id="opt-lancer" ${etat.lancer ? 'checked' : ''}> Lancer ${echapper(projet.nom)}</label>
-            <label><input type="checkbox" id="opt-dossier" ${etat.ouvrirDossier ? 'checked' : ''}> Ouvrir le dossier installé</label>
+            <label><input type="checkbox" id="opt-lancer" ${etat.lancer ? 'checked' : ''}> ${echapper(T('lancer')(projet.nom))}</label>
+            <label><input type="checkbox" id="opt-dossier" ${etat.ouvrirDossier ? 'checked' : ''}> ${T('ouvrirDossier')}</label>
           </div>
         </div>`;
       $('#opt-lancer').onchange = e => { etat.lancer = e.target.checked; };
       $('#opt-dossier').onchange = e => { etat.ouvrirDossier = e.target.checked; };
-      $('#pied-info').textContent = 'Merci aux neuf personnes enquêtées.';
+      $('#pied-info').textContent = T('merci');
     },
   };
 
-  // ---------- Installation : écriture réelle + mise en scène ----------
-  async function lancerInstallation() {
-    const citations = enquetes.personnes.flatMap(p => p.verbatims.map(v => ({ ...v, nom: p.nom })));
-    for (let k = citations.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [citations[k], citations[j]] = [citations[j], citations[k]]; }
-    let resultat;
-    try {
-      resultat = await api.installer({ dossier: etat.dossier, composants: [...etat.composants] });
-    } catch (err) {
-      $('#statut').textContent = 'Erreur : ' + (err.message || err);
+  function infoComposants() { $('#pied-info').textContent = T('selectionnes')(etat.composants.size, projet.composants.length); }
+
+  function detailComposant() {
+    const c = projet.composants.find(x => x.id === etat.selection);
+    const el = $('#plan-detail');
+    if (c.dossier === 'transcriptions') {
+      el.innerHTML = `<h3>${echapper(c.titre)}</h3><div class="resume-texte">${enquetes.personnes.map(p => `<div class="sous-partie"><h4>${echapper(p.nom)}</h4><div class="discret">${echapper(LC.infosEntretien(p.id, ctx))}</div></div>`).join('')}</div>`;
       return;
     }
-    etat.resultat = resultat;
-    const fichiersEcrits = resultat.ecrits.length ? resultat.ecrits : [{ fichier: 'aperçu (navigateur)', octets: 0 }];
-    const DUREE = 42000; // ms, durée de la mise en scène à vitesse normale
-    let vitesse = 1, ecoule = 0, dernier = performance.now(), vIndex = -1, journalIndex = 0;
-    $('#avance').onclick = () => { vitesse = vitesse === 1 ? 5 : 1; $('#avance').textContent = vitesse === 1 ? 'Avance rapide' : 'Vitesse normale'; };
-    const blocs = [...document.querySelectorAll('#barre .bloc-p')];
-    const journal = $('#journal');
-    const ajouterJournal = l => { journal.insertAdjacentHTML('beforeend', `<div>${echapper(l)}</div>`); journal.scrollTop = journal.scrollHeight; };
-    ajouterJournal(`Dossier de destination : ${etat.dossier}`);
-
-    function montrerCitation(k) {
-      const c = citations[k % citations.length];
-      const els = ['#v-texte', '#v-qui'].map(s => $(s));
-      els.forEach(e => e.classList.add('fondu'));
-      setTimeout(() => {
-        if (!$('#v-texte')) return;
-        $('#v-texte').textContent = `« ${c.texte} »`;
-        $('#v-qui').textContent = `— ${c.nom}`;
-        $('#v-num').textContent = `VERBATIM ${String(k % citations.length + 1).padStart(2, '0')}/${citations.length}`;
-        $('#v-partie').textContent = `PARTIE ${c.partie}`;
-        els.forEach(e => e.classList.remove('fondu'));
-      }, k === 0 ? 0 : 420);
+    const md = fichiers[c.fichier] || '';
+    const plan = planPartie(md);
+    if (!plan.sous.some(s => s.question)) {
+      el.innerHTML = `<h3>${echapper(plan.titre || c.titre)}</h3>` + plan.sous.map(s => `<div class="sous-partie"><h4>${echapper(s.titre)}</h4></div>`).join('');
+      return;
     }
-
-    function tick(now) {
-      if (etat.i !== 4) return; // l'utilisateur a quitté l'étape
-      ecoule += (now - dernier) * vitesse; dernier = now;
-      const p = Math.min(1, ecoule / DUREE);
-      blocs.forEach((b, k) => b.classList.toggle('plein', k < Math.round(p * blocs.length)));
-      $('#pourcent').textContent = `${Math.floor(p * 100)} %`;
-      $('#restant').textContent = p < 0.15 ? 'non déterminé…' : `${Math.ceil((DUREE - ecoule) / 1000 / vitesse)} s`;
-      const vi = Math.floor(ecoule / 4200);
-      if (vi !== vIndex) { vIndex = vi; montrerCitation(vi); }
-      const ji = Math.min(fichiersEcrits.length, Math.floor(p * (fichiersEcrits.length + 1)));
-      while (journalIndex < ji) {
-        const f = fichiersEcrits[journalIndex++];
-        $('#statut').textContent = `Copie : ${f.fichier}`;
-        ajouterJournal(`Extraction : ${f.fichier} … ${(f.octets / 1024).toFixed(1)} Ko … OK`);
-      }
-      if (p < 1) requestAnimationFrame(tick);
-      else {
-        $('#statut').textContent = 'Installation terminée.';
-        ajouterJournal('Terminé. Le commun est installé.');
-        etat.installee = true; dessinerEtapes(); boutons();
-        $('#restant').textContent = '0 s';
-      }
-    }
-    requestAnimationFrame(t => { dernier = t; tick(t); });
+    el.innerHTML = `<h3>${echapper(plan.titre)}</h3>${plan.intro ? `<p class="intro">${echapper(plan.intro)}</p>` : ''}` +
+      plan.sous.map(s => `<div class="sous-partie"><h4>${echapper(s.titre)}</h4>
+        ${s.question ? `<p class="q"><span class="question-etiquette">${T('question')}</span>${echapper(s.question)}</p>` : ''}
+        ${s.hypotheses.length ? `<div class="badges">${s.hypotheses.map(h => `<span class="badge-h">${h}</span>`).join('')}</div>` : ''}</div>`).join('');
   }
 
-  // ---------- Lecteur ----------
-  function ouvrirLecteur(titre, md) {
-    $('#lecteur-titre').textContent = `libre-cours/${titre.toLowerCase().replace(/[^a-z0-9àâäéèêëïîôöùûüç]+/gi, '-').replace(/^-|-$/g, '')}.md`;
-    $('#lecteur-texte').innerHTML = rendre(md, ctx);
-    $('#lecteur-texte').scrollTop = 0;
-    $('#lecteur').hidden = false;
+  // ---------- Installation réelle, journal affiché en grand ----------
+  async function lancerInstallation() {
+    etat.enCours = true; dessinerEtapes(); boutons();
+    const j = $('#journal');
+    const ligne = (cls, txt) => { j.insertAdjacentHTML('beforeend', `<div class="${cls}">${echapper(txt)}</div>`); j.scrollTop = j.scrollHeight; };
+    ligne('l-cmd', `$ libre-cours install --lang ${langue} --target "${etat.dossier}"`);
+    let res;
+    try { res = await api.installer({ dossier: etat.dossier, composants: [...etat.composants], langue }); }
+    catch (err) { ligne('l-apercu', 'ERREUR / ERROR : ' + (err.message || err)); etat.enCours = false; boutons(); return; }
+    etat.resultat = res;
+    const fichiersE = res.ecrits;
+    const phaseDe = f => f.startsWith('transcriptions/') ? 4 : f.startsWith('images/') ? 3 : f.startsWith('donnees/') ? 2 : /^(LISEZMOI|LICENCE)/.test(f) ? 0 : 1;
+    let vitesse = 1;
+    $('#avance').onclick = () => { vitesse = vitesse === 1 ? 6 : 1; $('#avance').textContent = vitesse === 1 ? T('avance') : T('normale'); };
+    const attendre = ms => new Promise(r => setTimeout(r, ms / vitesse));
+    const ko = o => `${(o / 1024).toFixed(1).replace('.', langue === 'fr' ? ',' : '.')} ${langue === 'fr' ? 'Ko' : 'KB'}`;
+    for (let k = 0; k < fichiersE.length; k++) {
+      if (etat.i !== 4) return;
+      const f = fichiersE[k], ph = phaseDe(f.fichier);
+      document.querySelectorAll('.phase').forEach(p => { const n = +p.dataset.p; p.classList.toggle('faite', n < ph); p.classList.toggle('en-cours', n === ph); });
+      $('#statut-fichier').textContent = `${T('ecriture')} : ${f.fichier}`;
+      $('#compteur').textContent = `${T('fichier')} ${k + 1}/${fichiersE.length} · ${Math.round(((k + 1) / fichiersE.length) * 100)} %`;
+      ligne('l-fichier', `→ ${f.fichier}  (${ko(f.octets)})`);
+      if (f.apercu) for (const l of f.apercu) { ligne('l-apercu', '  │ ' + l.slice(0, 110)); await attendre(55); }
+      else { ligne('l-apercu', '  │ [binaire / binary]'); await attendre(140); }
+      ligne('l-ok', '  ✓ OK');
+      await attendre(120);
+    }
+    document.querySelectorAll('.phase').forEach(p => { p.classList.remove('en-cours'); p.classList.add('faite'); });
+    ligne('l-cmd', `$ ${T('termine')} ${fichiersE.length} ${T('fichier')}s → ${etat.dossier}`);
+    $('#statut-fichier').textContent = T('termine');
+    etat.enCours = false; etat.installee = true; dessinerEtapes(); boutons();
   }
-  $('#lecteur-fermer').onclick = () => { $('#lecteur').hidden = true; };
-  $('#lecteur').addEventListener('click', e => { if (e.target.id === 'lecteur') $('#lecteur').hidden = true; });
 
   // ---------- Navigation ----------
   function boutons() {
-    const id = ETAPES[etat.i].id;
+    const id = ETAPES[etat.i];
     const prec = $('#btn-precedent'), suiv = $('#btn-suivant'), ann = $('#btn-annuler');
+    prec.textContent = T('precedent');
+    suiv.textContent = id === 'composants' ? T('installer') : id === 'fin' ? T('terminer') : T('suivant');
     prec.disabled = etat.i === 0 || id === 'installation' || id === 'fin';
-    suiv.textContent = id === 'composants' ? 'Installer' : id === 'fin' ? 'Terminer' : 'Suivant >';
     suiv.disabled = (id === 'licence' && !etat.licenceAcceptee) || (id === 'installation' && !etat.installee);
-    ann.disabled = id === 'fin' || (id === 'installation' && !etat.installee);
+    ann.disabled = id === 'fin' || etat.enCours;
   }
   function aller(i) {
     etat.i = Math.max(0, Math.min(ETAPES.length - 1, i));
-    vues[ETAPES[etat.i].id]();
-    dessinerEtapes(); boutons(); peindreVisuels();
+    etat.max = Math.max(etat.max, etat.i);
+    vues[ETAPES[etat.i]]();
+    dessinerEtapes(); boutons(); peindre();
   }
   async function terminer() {
     if (etat.ouvrirDossier && etat.resultat) await api.ouvrirDossier(etat.dossier);
     if (etat.lancer) api.lancerApp(); else api.fenetre('fermer');
   }
-  $('#btn-suivant').onclick = () => { if ($('#btn-suivant').disabled) return; ETAPES[etat.i].id === 'fin' ? terminer() : aller(etat.i + 1); };
+  $('#btn-suivant').onclick = () => { if ($('#btn-suivant').disabled) return; ETAPES[etat.i] === 'fin' ? terminer() : aller(etat.i + 1); };
   $('#btn-precedent').onclick = () => { if (!$('#btn-precedent').disabled) aller(etat.i - 1); };
   const demanderAnnulation = () => { if (etat.installee) { api.fenetre('fermer'); return; } $('#voile-annuler').hidden = false; };
   $('#btn-annuler').onclick = demanderAnnulation;
@@ -325,13 +252,11 @@
   $('#annuler-non').onclick = () => { $('#voile-annuler').hidden = true; };
   $('#annuler-oui').onclick = () => api.fenetre('fermer');
   document.addEventListener('keydown', e => {
-    if (!$('#lecteur').hidden) { if (e.key === 'Escape') $('#lecteur').hidden = true; return; }
-    if (e.key === 'Enter' && !e.target.matches('button')) $('#btn-suivant').click();
+    if (e.key === 'Enter' && !e.target.matches('button, input')) $('#btn-suivant').click();
     if (e.key === 'Escape') $('#btn-precedent').click();
   });
 
-  // Aperçu : ?etape=3 pour ouvrir directement une étape
   const q = new URLSearchParams(location.search);
-  if (q.has('etape')) { etat.licenceLue = etat.licenceAcceptee = true; }
+  if (q.has('etape')) { etat.licenceLue = etat.licenceAcceptee = true; etat.max = 3; }
   aller(+(q.get('etape') || 0));
 })();

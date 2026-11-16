@@ -6,25 +6,34 @@ const os = require('os');
 
 const CONTENT_DIR = path.join(__dirname, '..', 'content');
 const STATE_FILE = () => path.join(app.getPath('userData'), 'installation.json');
+const LANGUES = ['fr', 'en'];
 
-function readContent() {
-  const projet = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'projet.json'), 'utf8'));
-  const enquetes = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'enquetes.json'), 'utf8'));
-  const grille = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'grille.json'), 'utf8'));
+const lireJSON = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+
+function readContent(langue = 'fr') {
+  if (!LANGUES.includes(langue)) langue = 'fr';
+  const dir = path.join(CONTENT_DIR, langue);
   const fichiers = {};
-  for (const f of fs.readdirSync(CONTENT_DIR)) {
-    if (f.endsWith('.md')) fichiers[f] = fs.readFileSync(path.join(CONTENT_DIR, f), 'utf8');
-  }
+  for (const f of fs.readdirSync(dir)) if (f.endsWith('.md')) fichiers[f] = fs.readFileSync(path.join(dir, f), 'utf8');
   const transcriptions = {};
   const TDIR = path.join(CONTENT_DIR, 'transcriptions');
-  if (fs.existsSync(TDIR)) for (const f of fs.readdirSync(TDIR)) {
-    if (f.endsWith('.md')) transcriptions[f.replace(/\.md$/, '')] = fs.readFileSync(path.join(TDIR, f), 'utf8');
-  }
-  return { projet, enquetes, grille, fichiers, transcriptions, plateforme: process.platform };
+  for (const f of fs.readdirSync(TDIR)) if (f.endsWith('.md')) transcriptions[f.replace(/\.md$/, '')] = fs.readFileSync(path.join(TDIR, f), 'utf8');
+  return {
+    langue,
+    projet: lireJSON(path.join(dir, 'projet.json')),
+    enquetes: lireJSON(path.join(dir, 'enquetes.json')),
+    grille: lireJSON(path.join(dir, 'grille.json')),
+    entretiens: lireJSON(path.join(CONTENT_DIR, 'entretiens.json')),
+    fichiers, transcriptions, plateforme: process.platform,
+  };
 }
 
 function readState() {
-  try { return JSON.parse(fs.readFileSync(STATE_FILE(), 'utf8')); } catch { return null; }
+  try { return lireJSON(STATE_FILE()); } catch { return null; }
+}
+function writeState(etat) {
+  fs.mkdirSync(app.getPath('userData'), { recursive: true });
+  fs.writeFileSync(STATE_FILE(), JSON.stringify(etat, null, 2));
 }
 
 let installerWin = null;
@@ -32,17 +41,14 @@ let appWin = null;
 
 function baseWindow(opts) {
   return new BrowserWindow({
-    frame: false,
-    backgroundColor: '#1d17ff',
-    show: false,
-    autoHideMenuBar: true,
+    frame: false, backgroundColor: '#1d17ff', show: false, autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: false },
     ...opts,
   });
 }
 
 function openInstaller() {
-  installerWin = baseWindow({ width: 980, height: 680, minWidth: 860, minHeight: 600, title: 'Installation' });
+  installerWin = baseWindow({ width: 1000, height: 700, minWidth: 880, minHeight: 620, title: 'Libre Cours' });
   installerWin.loadFile(path.join(__dirname, 'renderer', 'installer.html'));
   installerWin.once('ready-to-show', () => installerWin.show());
   installerWin.on('closed', () => { installerWin = null; });
@@ -50,27 +56,27 @@ function openInstaller() {
 
 function openApp() {
   if (appWin) { appWin.focus(); return; }
-  appWin = baseWindow({ width: 1240, height: 800, minWidth: 980, minHeight: 640, title: 'Libre Cours' });
+  appWin = baseWindow({ width: 1280, height: 820, minWidth: 1000, minHeight: 640, title: 'Libre Cours' });
   appWin.loadFile(path.join(__dirname, 'renderer', 'app.html'));
   appWin.once('ready-to-show', () => appWin.show());
   appWin.on('closed', () => { appWin = null; });
 }
 
 app.whenReady().then(() => {
-  const state = readState();
-  const forceInstall = process.argv.includes('--reinstaller');
-  if (state && !forceInstall) openApp(); else openInstaller();
+  // L'installation EST le rendu : elle se lance à chaque ouverture.
+  // (lancer avec --app pour ouvrir directement l'application finale)
+  if (process.argv.includes('--app') && readState()) openApp(); else openInstaller();
 });
 app.on('window-all-closed', () => app.quit());
 
 // ---------- IPC ----------
-ipcMain.handle('contenu', () => readContent());
+ipcMain.handle('contenu', (e, langue) => readContent(langue));
 ipcMain.handle('etat', () => readState());
+ipcMain.handle('langue', (e, langue) => { const s = readState() || {}; s.langue = langue; writeState(s); return s; });
 ipcMain.handle('dossier-defaut', () => path.join(app.getPath('documents'), 'Libre Cours'));
 
 ipcMain.handle('choisir-dossier', async (e, actuel) => {
   const res = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), {
-    title: 'Choisir le dossier d’installation',
     defaultPath: actuel || app.getPath('documents'),
     properties: ['openDirectory', 'createDirectory'],
   });
@@ -78,36 +84,40 @@ ipcMain.handle('choisir-dossier', async (e, actuel) => {
   return path.join(res.filePaths[0], 'Libre Cours');
 });
 
-// Installation réelle : on copie les sources du dossier (le « code source » de l'enquête)
-// dans le dossier choisi. Chaque fichier écrit est renvoyé au renderer pour la barre de progression.
-ipcMain.handle('installer', async (e, { dossier, composants }) => {
-  const { projet, transcriptions } = readContent();
-  const choisis = projet.composants.filter(c => composants.includes(c.id) && c.fichier);
-  const avecTranscriptions = composants.includes('transcriptions');
+// Installation réelle : on copie les sources de l'enquête (textes, données, images,
+// transcriptions) dans le dossier choisi. Le renderer reçoit la liste des fichiers et leur contenu
+// pour afficher le journal d'installation.
+ipcMain.handle('installer', async (e, { dossier, composants, langue }) => {
+  const c = readContent(langue);
+  const dir = path.join(CONTENT_DIR, c.langue);
   const plan = [
-    ['LISEZMOI.md', lisezMoi(projet)],
+    ['LISEZMOI.md', lisezMoi(c.projet)],
     ['LICENCE.txt', fs.readFileSync(path.join(__dirname, '..', 'LICENSE'), 'utf8')],
-    ['00-introduction.md', fs.readFileSync(path.join(CONTENT_DIR, projet.etapes.bienvenue), 'utf8')],
-    ['01-contrat-de-licence.md', fs.readFileSync(path.join(CONTENT_DIR, projet.etapes.licence), 'utf8')],
-    ...choisis.map(c => [`composants/${c.fichier}`, fs.readFileSync(path.join(CONTENT_DIR, c.fichier), 'utf8')]),
-    ['donnees/enquetes.json', fs.readFileSync(path.join(CONTENT_DIR, 'enquetes.json'), 'utf8')],
-    ['donnees/grille-de-codage.json', fs.readFileSync(path.join(CONTENT_DIR, 'grille.json'), 'utf8')],
-    ['donnees/projet.json', fs.readFileSync(path.join(CONTENT_DIR, 'projet.json'), 'utf8')],
-    ...(avecTranscriptions ? Object.entries(transcriptions).map(([id, md]) => [`transcriptions/${id}.md`, md]) : []),
+    [c.projet.etapes.bienvenue, c.fichiers[c.projet.etapes.bienvenue]],
+    [c.projet.etapes.licence, c.fichiers[c.projet.etapes.licence]],
   ];
+  for (const comp of c.projet.composants) {
+    if (!composants.includes(comp.id)) continue;
+    if (comp.fichier) plan.push([`composants/${comp.fichier}`, c.fichiers[comp.fichier]]);
+    if (comp.dossier === 'transcriptions') for (const [id, md] of Object.entries(c.transcriptions)) plan.push([`transcriptions/${id}.md`, md]);
+  }
+  if (c.projet.makingOf) plan.push([`making-of/${c.projet.makingOf}`, c.fichiers[c.projet.makingOf]]);
+  for (const f of ['enquetes.json', 'grille.json', 'projet.json']) plan.push([`donnees/${f}`, fs.readFileSync(path.join(dir, f), 'utf8')]);
+  plan.push(['donnees/entretiens.json', fs.readFileSync(path.join(CONTENT_DIR, 'entretiens.json'), 'utf8')]);
   const IMG = path.join(CONTENT_DIR, 'images');
-  if (fs.existsSync(IMG)) for (const f of fs.readdirSync(IMG)) plan.push([`images/${f}`, fs.readFileSync(path.join(IMG, f))]);
+  for (const f of fs.readdirSync(IMG)) plan.push([`images/${f}`, fs.readFileSync(path.join(IMG, f))]);
+
   fs.mkdirSync(dossier, { recursive: true });
   const ecrits = [];
   for (const [rel, contenu] of plan) {
     const cible = path.join(dossier, rel);
     fs.mkdirSync(path.dirname(cible), { recursive: true });
     fs.writeFileSync(cible, contenu);
-    ecrits.push({ fichier: rel, octets: Buffer.byteLength(contenu) });
+    const texte = typeof contenu === 'string';
+    ecrits.push({ fichier: rel, octets: Buffer.byteLength(contenu), apercu: texte ? contenu.split('\n').filter(l => l.trim()).slice(0, 6) : null });
   }
-  const etat = { dossier, composants, date: new Date().toISOString(), version: projet.version, machine: os.hostname() };
-  fs.mkdirSync(app.getPath('userData'), { recursive: true });
-  fs.writeFileSync(STATE_FILE(), JSON.stringify(etat, null, 2));
+  const etat = { dossier, composants, langue: c.langue, date: new Date().toISOString(), version: c.projet.version, machine: os.hostname() };
+  writeState(etat);
   return { ecrits, etat };
 });
 
@@ -124,7 +134,7 @@ ipcMain.on('fenetre', (e, action) => {
 });
 
 function lisezMoi(projet) {
-  return `# ${projet.nom}\n\n${projet.sousTitre}\n\nPar ${projet.auteurs.join(', ')}.\nResponsable : ${projet.responsable}.\n\n` +
-    `Ce dossier contient les sources de l'enquête, installées par le programme ${projet.nom}.\n` +
-    `Comme pour un logiciel libre, vous pouvez les lire, les étudier, les modifier et les redistribuer.\n`;
+  return `# ${projet.nom}\n\n${projet.sousTitre}\n\n${projet.auteurs.join(', ')}.\n${projet.responsable}.\n${projet.ecole || ''}\n\n` +
+    `Sources installées par ${projet.nom} : textes (Markdown), données (JSON), images et transcriptions.\n` +
+    `Installed sources: texts (Markdown), data (JSON), images and transcriptions.\n`;
 }
