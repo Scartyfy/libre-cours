@@ -1,0 +1,18 @@
+PAGE DE TÉLÉCHARGEMENT — LIBRE COURS
+
+Contenu
+  index.html              la page (autonome : polices et image intégrées)
+  telechargements/        les fichiers proposés au téléchargement
+
+Avant de mettre la page en ligne, placez dans le dossier telechargements/ :
+  Libre-Cours-Setup.zip   (Windows)
+  Libre-Cours-Mac.zip     (macOS, puce Apple)
+  Libre-Cours.AppImage    (Linux)
+  libre-cours-sources.zip (déjà présent)
+
+Les noms doivent rester exactement ceux-ci. Si vous hébergez les fichiers ailleurs
+(par exemple dans une « Release » GitHub, car GitHub Pages refuse les fichiers de plus de 100 Mo),
+remplacez dans index.html les liens href="telechargements/..." par les adresses complètes.
+
+Pour modifier la page : éditez index.src.html, puis lancez « python3 build.py »
+depuis le dossier du projet complet (il réintègre les polices et recalcule les tailles).
