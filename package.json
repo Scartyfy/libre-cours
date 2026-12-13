@@ -98,6 +98,11 @@
     "appImage": {
       "artifactName": "Libre-Cours.AppImage"
     },
-    "publish": null
+    "publish": null,
+    "electronLanguages": [
+      "fr",
+      "en-US"
+    ],
+    "compression": "maximum"
   }
 }

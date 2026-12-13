@@ -115,29 +115,29 @@ footer { padding: 24px max(20px, calc((100% - 1000px) / 2)) 32px; border-top: 1p
         <span class="badge-reco" data-t="reco">Recommandé</span>
         <span class="nom">Windows</span>
         <span class="req" data-t="reqWin">Windows 10 ou 11, 64 bits</span>
-        <span class="fichier" data-t="fWin">Libre-Cours-Setup.zip · 110 Mo</span>
-        <a class="w95 principal" href="https://github.com/Scartyfy/libre-cours/releases/download/v1.0.0/Libre-Cours-Setup.zip" download data-t="dlWin">Télécharger pour Windows</a>
+        <span class="fichier" data-t="fWin">Libre-Cours-Setup.exe · 103 Mo</span>
+        <a class="w95 principal" href="https://github.com/Scartyfy/libre-cours/raw/main/telechargements/Libre-Cours-Setup.exe" download data-t="dlWin">Télécharger pour Windows</a>
       </div>
       <div class="systeme" data-os="mac">
         <svg class="icone" viewBox="0 0 28 28" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="5" width="20" height="14" fill="#fff" stroke="#111114" stroke-width="2"/><rect x="6" y="7" width="16" height="10" fill="#1d17ff"/><rect x="9" y="10" width="2" height="2" fill="#fff"/><rect x="17" y="10" width="2" height="2" fill="#fff"/><rect x="10" y="14" width="8" height="1" fill="#fff"/><rect x="1" y="20" width="26" height="3" fill="#111114"/></svg>
         <span class="badge-reco" data-t="reco">Recommandé</span>
         <span class="nom">macOS</span>
         <span class="req" data-t="reqMac">Mac avec puce Apple (M1 ou plus récent)</span>
-        <span class="fichier" data-t="fMac">Libre-Cours-Mac.zip · 118 Mo</span>
-        <a class="w95 principal" href="https://github.com/Scartyfy/libre-cours/releases/download/v1.0.0/Libre-Cours-Mac.zip" download data-t="dlMac">Télécharger pour macOS</a>
+        <span class="fichier" data-t="fMac">Libre-Cours-Mac.tar.xz · 81 Mo</span>
+        <a class="w95 principal" href="https://github.com/Scartyfy/libre-cours/raw/main/telechargements/Libre-Cours-Mac.tar.xz" download data-t="dlMac">Télécharger pour macOS</a>
       </div>
       <div class="systeme" data-os="linux">
         <svg class="icone" viewBox="0 0 28 28" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="4" width="24" height="20" fill="#111114"/><rect x="5" y="8" width="2" height="2" fill="#9e9bff"/><rect x="7" y="10" width="2" height="2" fill="#9e9bff"/><rect x="5" y="12" width="2" height="2" fill="#9e9bff"/><rect x="11" y="13" width="7" height="2" fill="#fff"/></svg>
         <span class="badge-reco" data-t="reco">Recommandé</span>
         <span class="nom">Linux</span>
         <span class="req" data-t="reqLinux">Distribution 64 bits (format AppImage)</span>
-        <span class="fichier" data-t="fLinux">Libre-Cours.AppImage · 126 Mo</span>
-        <a class="w95 principal" href="https://github.com/Scartyfy/libre-cours/releases/download/v1.0.0/Libre-Cours.AppImage" download data-t="dlLinux">Télécharger pour Linux</a>
+        <span class="fichier" data-t="fLinux">Libre-Cours.AppImage · 100 Mo</span>
+        <a class="w95 principal" href="https://github.com/Scartyfy/libre-cours/raw/main/telechargements/Libre-Cours.AppImage" download data-t="dlLinux">Télécharger pour Linux</a>
       </div>
     </div>
     <div class="sources-dl">
-      <a class="w95" href="https://github.com/Scartyfy/libre-cours/releases/download/v1.0.0/libre-cours-sources.zip" download data-t="dlSources">Code source (.zip)</a>
-      <span class="discret" data-t="sourcesNote">1,4 Mo · le code et les textes, à étudier, modifier et redistribuer.</span>
+      <a class="w95" href="https://github.com/Scartyfy/libre-cours" data-t="dlSources">Code source sur GitHub</a>
+      <span class="discret" data-t="sourcesNote">Le code et les textes, à étudier, modifier et redistribuer.</span>
     </div>
   </section>
 
@@ -153,18 +153,18 @@ footer { padding: 24px max(20px, calc((100% - 1000px) / 2)) 32px; border-top: 1p
 
     <div class="guide" id="guide-mac">
       <ol class="etapes">
-        <li><div><h3 data-t="m1t">Télécharger et décompresser</h3><p data-t="m1">Téléchargez <strong>Libre-Cours-Mac.zip</strong>, puis double-cliquez dessus dans votre dossier Téléchargements. L'application <strong>Libre Cours</strong> apparaît à côté.</p></div></li>
+        <li><div><h3 data-t="m1t">Télécharger</h3><p data-t="m1">Téléchargez <strong>Libre-Cours-Mac.tar.xz</strong> et laissez-le dans votre dossier Téléchargements, sans l'ouvrir.</p></div></li>
         <li><div><h3 data-t="m2t">Ouvrir le Terminal</h3><p data-t="m2">Appuyez sur <kbd>⌘</kbd> + <kbd>Espace</kbd>, tapez <strong>Terminal</strong> puis <kbd>Entrée</kbd>.</p></div></li>
         <li><div><h3 data-t="m3t">Copier-coller cette commande</h3><p data-t="m3">Cliquez sur « Copier », collez la commande dans le Terminal avec <kbd>⌘</kbd> + <kbd>V</kbd>, puis appuyez sur <kbd>Entrée</kbd>.</p>
-          <div class="commande"><code id="cmd-mac"><span class="invite">$ </span>cd ~/Downloads &amp;&amp; xattr -cr "Libre Cours.app" &amp;&amp; codesign --force --deep -s - "Libre Cours.app"</code><button class="w95" data-copier="cmd-mac" data-t="copier">Copier</button></div>
-          <p class="explication" data-t="m3exp">Ce que fait la commande : elle va dans votre dossier Téléchargements, retire l'étiquette « téléchargé depuis Internet » (<code>xattr</code>) et signe l'application localement, sans compte Apple (<code>codesign</code>). Rien n'est envoyé sur Internet.</p></div></li>
-        <li><div><h3 data-t="m4t">Lancer l'installation</h3><p data-t="m4">Double-cliquez sur <strong>Libre Cours</strong>. Si macOS affiche encore un message, faites un clic droit sur l'application, puis <strong>Ouvrir</strong>, puis à nouveau <strong>Ouvrir</strong>. Vous pouvez ensuite la ranger dans le dossier Applications.</p></div></li>
+          <div class="commande"><code id="cmd-mac"><span class="invite">$ </span>cd ~/Downloads &amp;&amp; tar -xf Libre-Cours-Mac.tar.xz &amp;&amp; xattr -cr "Libre Cours.app" &amp;&amp; codesign --force --deep -s - "Libre Cours.app" &amp;&amp; open "Libre Cours.app"</code><button class="w95" data-copier="cmd-mac" data-t="copier">Copier</button></div>
+          <p class="explication" data-t="m3exp">Ce que fait la commande : elle va dans votre dossier Téléchargements, décompresse l'archive (<code>tar</code>), retire l'étiquette « téléchargé depuis Internet » (<code>xattr</code>), signe l'application localement, sans compte Apple (<code>codesign</code>), puis l'ouvre. Rien n'est envoyé sur Internet.</p></div></li>
+        <li><div><h3 data-t="m4t">Suivre l'assistant</h3><p data-t="m4">L'installation démarre. Si macOS affiche encore un message, faites un clic droit sur <strong>Libre Cours</strong> dans Téléchargements, puis <strong>Ouvrir</strong>, puis à nouveau <strong>Ouvrir</strong>. Vous pouvez ensuite ranger l'application dans le dossier Applications.</p></div></li>
       </ol>
     </div>
 
     <div class="guide" id="guide-windows" hidden>
       <ol class="etapes">
-        <li><div><h3 data-t="w1t">Télécharger et extraire</h3><p data-t="w1">Téléchargez <strong>Libre-Cours-Setup.zip</strong>, faites un clic droit dessus, puis <strong>Extraire tout…</strong> et <strong>Extraire</strong>.</p></div></li>
+        <li><div><h3 data-t="w1t">Télécharger</h3><p data-t="w1">Téléchargez <strong>Libre-Cours-Setup.exe</strong>. Si le navigateur signale un fichier peu courant, choisissez <strong>Conserver</strong>.</p></div></li>
         <li><div><h3 data-t="w2t">Lancer l'installateur</h3><p data-t="w2">Double-cliquez sur <strong>Libre-Cours-Setup.exe</strong>. Le premier lancement prend quelques secondes.</p></div></li>
         <li><div><h3 data-t="w3t">Passer l'avertissement SmartScreen</h3><p data-t="w3">Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p></div></li>
         <li><div><h3 data-t="w4t">Suivre l'assistant</h3><p data-t="w4">Choisissez la langue, lisez et acceptez la licence, puis laissez-vous guider jusqu'au bouton <strong>Lancer</strong>.</p></div></li>
@@ -202,16 +202,16 @@ footer { padding: 24px max(20px, calc((100% - 1000px) / 2)) 32px; border-top: 1p
     chapo: 'A survey about designers and free software, delivered as an installer. Choose the version that matches your computer.',
     meta: 'Version 1.0.0 · December 2026 · French and English · free software (GPL-3.0, CC BY-SA 4.0)',
     reco: 'Recommended', reqWin: 'Windows 10 or 11, 64-bit', reqMac: 'Mac with Apple silicon (M1 or later)', reqLinux: '64-bit distribution (AppImage format)',
-    dlWin: 'Download for Windows', dlMac: 'Download for macOS', dlLinux: 'Download for Linux', dlSources: 'Source code (.zip)',
-    sourcesNote: '1.4 MB · the code and texts, to study, modify and redistribute.',
+    dlWin: 'Download for Windows', dlMac: 'Download for macOS', dlLinux: 'Download for Linux', dlSources: 'Source code on GitHub',
+    sourcesNote: 'The code and texts, to study, modify and redistribute.',
     guideTitre: 'Installation guide',
     guideChapo: 'Libre Cours is not signed by Apple or Microsoft: signing software costs money. Your system will therefore warn you the first time you open it. Here is how to open it anyway, safely.',
-    m1t: 'Download and unzip', m1: 'Download <strong>Libre-Cours-Mac.zip</strong>, then double-click it in your Downloads folder. The <strong>Libre Cours</strong> application appears next to it.',
+    m1t: 'Download', m1: 'Download <strong>Libre-Cours-Mac.tar.xz</strong> and leave it in your Downloads folder, without opening it.',
     m2t: 'Open Terminal', m2: 'Press <kbd>⌘</kbd> + <kbd>Space</kbd>, type <strong>Terminal</strong> and press <kbd>Return</kbd>.',
     m3t: 'Copy and paste this command', m3: 'Click "Copy", paste the command into Terminal with <kbd>⌘</kbd> + <kbd>V</kbd>, then press <kbd>Return</kbd>.',
-    m3exp: 'What the command does: it goes to your Downloads folder, removes the "downloaded from the Internet" flag (<code>xattr</code>) and signs the application locally, without an Apple account (<code>codesign</code>). Nothing is sent over the Internet.',
-    m4t: 'Run the setup', m4: 'Double-click <strong>Libre Cours</strong>. If macOS still shows a message, right-click the application, then <strong>Open</strong>, then <strong>Open</strong> again. You can then move it to your Applications folder.',
-    w1t: 'Download and extract', w1: 'Download <strong>Libre-Cours-Setup.zip</strong>, right-click it, then <strong>Extract All…</strong> and <strong>Extract</strong>.',
+    m3exp: 'What the command does: it goes to your Downloads folder, unpacks the archive (<code>tar</code>), removes the "downloaded from the Internet" flag (<code>xattr</code>), signs the application locally, without an Apple account (<code>codesign</code>), then opens it. Nothing is sent over the Internet.',
+    m4t: 'Follow the wizard', m4: 'The setup starts. If macOS still shows a message, right-click <strong>Libre Cours</strong> in Downloads, then <strong>Open</strong>, then <strong>Open</strong> again. You can then move the application to your Applications folder.',
+    w1t: 'Download', w1: 'Download <strong>Libre-Cours-Setup.exe</strong>. If the browser flags an uncommon file, choose <strong>Keep</strong>.',
     w2t: 'Run the installer', w2: 'Double-click <strong>Libre-Cours-Setup.exe</strong>. The first launch takes a few seconds.',
     w3t: 'Get past the SmartScreen warning', w3: 'If Windows shows "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>.',
     w4t: 'Follow the wizard', w4: 'Choose your language, read and accept the licence, then follow the steps up to the <strong>Launch</strong> button.',
@@ -219,9 +219,9 @@ footer { padding: 24px max(20px, calc((100% - 1000px) / 2)) 32px; border-top: 1p
     l2t: 'Make the file executable', l2: 'In a terminal:',
     l2exp: 'Or, without a terminal: right-click the file, Properties, Permissions, tick "Allow executing file as program", then double-click.',
     l3t: 'Follow the wizard', l3: 'Choose your language, accept the licence, then follow the steps up to the <strong>Launch</strong> button.',
-    fWin: 'Libre-Cours-Setup.zip · 110 MB',
-    fMac: 'Libre-Cours-Mac.zip · 118 MB',
-    fLinux: 'Libre-Cours.AppImage · 126 MB',
+    fWin: 'Libre-Cours-Setup.exe · 103 MB',
+    fMac: 'Libre-Cours-Mac.tar.xz · 81 MB',
+    fLinux: 'Libre-Cours.AppImage · 100 MB',
     copier: 'Copy', copie: 'Copied',
     pourquoiT: 'Why these warnings?', pourquoi: 'Apple and Microsoft charge for signing software (about $99 a year at Apple). Like many free and student projects, Libre Cours is not signed. In return, its source code is public: anyone can check what it does.',
     pied: 'Student work carried out at CY École de Design · social sciences course, axis 2 · supervisor: Anthony Ferretti'
