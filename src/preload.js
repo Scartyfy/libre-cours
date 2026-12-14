@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('api', {
   installer: (opts) => ipcRenderer.invoke('installer', opts),
   lancerApp: () => ipcRenderer.invoke('lancer-app'),
   reinstaller: () => ipcRenderer.invoke('reinstaller'),
+  desinstaller: () => ipcRenderer.invoke('desinstaller'),
   ouvrirDossier: (p) => ipcRenderer.invoke('ouvrir-dossier', p),
   ouvrirLien: (u) => ipcRenderer.invoke('ouvrir-lien', u),
   fenetre: (a) => ipcRenderer.send('fenetre', a),

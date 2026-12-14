@@ -122,6 +122,16 @@ ipcMain.handle('installer', async (e, { dossier, composants, langue }) => {
 });
 
 ipcMain.handle('lancer-app', () => { openApp(); if (installerWin) installerWin.close(); });
+// Désinstallation : le dossier installé part à la corbeille (récupérable), l'état d'installation est effacé.
+ipcMain.handle('desinstaller', async () => {
+  const etat = readState();
+  let corbeille = false;
+  if (etat?.dossier && fs.existsSync(etat.dossier)) {
+    try { await shell.trashItem(etat.dossier); corbeille = true; } catch (e) { return { ok: false, erreur: String(e.message || e), dossier: etat.dossier }; }
+  }
+  try { fs.rmSync(STATE_FILE(), { force: true }); } catch {}
+  return { ok: true, corbeille, dossier: etat?.dossier || null };
+});
 ipcMain.handle('reinstaller', () => { if (appWin) appWin.close(); openInstaller(); });
 ipcMain.handle('ouvrir-dossier', (e, p) => shell.openPath(p));
 ipcMain.handle('ouvrir-lien', (e, url) => { if (/^https?:\/\//.test(url)) shell.openExternal(url); });

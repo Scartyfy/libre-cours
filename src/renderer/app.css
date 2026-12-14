@@ -65,3 +65,12 @@
 .apropos { margin-top: 2em; padding-top: 1em; border-top: 2px solid var(--encre); font-family: var(--mono); font-size: 12.5px; line-height: 1.7; }
 .apropos .etiquette { display: block; margin-top: 10px; }
 .apropos code { font-family: var(--mono); background: var(--gris); padding: 1px 4px; word-break: break-all; }
+
+/* Désinstaller */
+.adieu { max-width: 640px; margin: 0 auto; padding: 30px 0 60px; text-align: center; }
+#adieu-globe { width: 180px; height: 180px; image-rendering: pixelated; border: 1px solid var(--encre); }
+.titre-adieu { font-family: var(--vt); font-weight: 400; font-size: 64px; line-height: .95; color: var(--bleu); margin: 22px 0 16px; }
+.adieu-texte { font-size: 14px; line-height: 1.65; margin: 0 auto 12px; max-width: 58ch; }
+.adieu-credits { font-size: 12px; color: var(--encre-2); margin: 18px 0 0; line-height: 1.7; }
+.adieu-action { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--encre); }
+#onglets button[data-vue=desinstaller] { margin-left: 10px; }

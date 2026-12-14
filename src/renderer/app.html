@@ -17,6 +17,7 @@
         <button class="w95 petit" data-vue="grille"></button>
         <button class="w95 petit" data-vue="sources"></button>
         <button class="w95 petit" data-vue="making"></button>
+        <button class="w95 petit" data-vue="desinstaller"></button>
       </nav>
       <button class="w95 petit" id="btn-langue"></button>
       <div class="fenetre-btns">
@@ -51,6 +52,9 @@
       <section class="vue" id="vue-sources" hidden>
         <div class="zone scroll"><div class="zone-texte texte" id="sources"></div></div>
       </section>
+      <section class="vue" id="vue-desinstaller" hidden>
+        <div class="zone scroll"><div class="adieu" id="adieu"></div></div>
+      </section>
       <section class="vue" id="vue-making" hidden>
         <div class="zone scroll"><div class="zone-texte texte" id="making"></div></div>
       </section>
@@ -64,6 +68,14 @@
         <span class="titre" id="lecteur-titre">entretiens/</span>
       </div>
       <article class="lecteur-texte scroll texte entretien" id="lecteur-texte"></article>
+    </div>
+  </div>
+
+  <div class="voile" id="voile-desinst" hidden>
+    <div class="dialogue retro">
+      <div class="retro-barre"><span class="titre">Libre Cours</span></div>
+      <div class="corps"><div class="icone-alerte">?</div><div><span id="q-desinst"></span><br><span class="discret" id="q-desinst-note"></span></div></div>
+      <div class="actions"><button class="w95" id="desinst-oui"></button><button class="w95 principal" id="desinst-non"></button></div>
     </div>
   </div>
 

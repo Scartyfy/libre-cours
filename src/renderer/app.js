@@ -1,4 +1,4 @@
-/* Libre Cours — application : dossier, cartographie, grille, sources, making-of */
+/* Libre Cours — application : dossier, cartographie, grille, sources, documentation, désinstallation */
 (async function () {
   const LC = window.LC;
   const { api, rendre, echapper, infosEntretien, carteSVG, IA, STATUT, categorieStatut, libelle } = LC;
@@ -159,6 +159,34 @@
 
   // ---------- Making-of ----------
   $('#making').innerHTML = rendre(fichiers[projet.makingOf] || '', ctx);
+
+  // ---------- Désinstaller : remerciements, puis désinstallation réelle ----------
+  function vueAdieu() {
+    $('#adieu').innerHTML = `
+      <canvas id="adieu-globe" width="360" height="360"></canvas>
+      <h1 class="titre-adieu">${T('merciTitre')}</h1>
+      <p class="adieu-texte">${T('merciTexte')}</p>
+      <p class="adieu-texte discret">${T('merciLibre')}</p>
+      <p class="adieu-credits">${echapper(projet.auteurs.join(' · '))}<br>${echapper(projet.ecole || '')}</p>
+      <div class="adieu-action">
+        <p class="adieu-texte">${echapper(T('desinstTexte')(installation?.dossier))}</p>
+        <button class="w95 principal" id="btn-desinstaller">${T('desinstBtn')}</button>
+      </div>`;
+    LC.trame($('#adieu-globe'), LC.dessinGlobe(0.4));
+    $('#btn-desinstaller').onclick = () => { $('#voile-desinst').hidden = false; };
+  }
+  $('#q-desinst').textContent = T('desinstConfirme'); $('#q-desinst-note').textContent = T('desinstNote');
+  $('#desinst-oui').textContent = T('oui'); $('#desinst-non').textContent = T('non');
+  $('#desinst-non').onclick = () => { $('#voile-desinst').hidden = true; };
+  $('#desinst-oui').onclick = async () => {
+    $('#voile-desinst').hidden = true;
+    const r = await api.desinstaller();
+    if (!r.ok) { $('.adieu-action').innerHTML = `<p class="adieu-texte">${echapper(r.erreur || '')}</p>`; return; }
+    document.querySelectorAll('#onglets button').forEach(b => { b.disabled = true; });
+    $('#adieu').innerHTML = `<h1 class="titre-adieu">${T('auRevoir')}</h1><p class="adieu-texte">${T('auRevoirTexte')}</p>
+      <div class="adieu-action"><button class="w95 principal" data-fenetre="fermer">${T('fermer')}</button></div>`;
+  };
+  vueAdieu();
 
   montrer(q.get('vue') || 'dossier');
   if (q.get('choisir')) { montrer('carte'); choisir(q.get('choisir')); }
